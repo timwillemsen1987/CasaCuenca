@@ -9,16 +9,26 @@ from html import escape
 ROOT = Path(__file__).parent
 LANGS = ["nl", "en", "es"]
 LANG_NAMES = {"nl": "Nederlands", "en": "English", "es": "Español"}
-PAGES = ["index", "house", "trips", "contact"]
+PAGES = ["index", "house", "trips", "book", "contact"]
+SITE_URL = "https://timwillemsen1987.github.io/CasaCuenca"
 
 # Contactgegevens: vul hier je e-mailadres in (leeg = er staat "volgt binnenkort").
 EMAIL = "timwillemsen1987@hotmail.com"
+# WhatsApp-nummer met landcode, alleen cijfers, bijv. "31612345678". Leeg = geen knop.
+WHATSAPP = ""
+PRICE_PER_NIGHT = 80  # in US-dollars
+MAX_GUESTS = 6
+
+# Reviews van echte gasten. Voorbeeld:
+# {"name": "Anna en Peter", "from": "Utrecht", "date": "2026-11", "stars": 5,
+#  "text": "Prachtig huis ...", "lang": "nl"}
+REVIEWS = []
+
+# Bezette data staan in assets/bezet.json (van = aankomst, tot = vertrekdag).
 
 GALLERY = [
     ("huis-voorkant", {"nl": "De voorkant van het huis", "en": "The front of the house", "es": "La fachada de la casa"}),
     ("woonkamer", {"nl": "Woon- en eetkamer", "en": "Living and dining room", "es": "Sala y comedor"}),
-    ("terras", {"nl": "Overdekt terras met uitzicht", "en": "Covered terrace with a view", "es": "Terraza cubierta con vista"}),
-    ("woonkamer-2", {"nl": "Zithoek bij de grote ramen", "en": "Seating by the large windows", "es": "Sala junto a los ventanales"}),
     ("raam-uitzicht", {"nl": "Uitzicht vanuit het raam", "en": "The view from the window", "es": "La vista desde la ventana"}),
     ("slaapkamer", {"nl": "Slaapkamer", "en": "Bedroom", "es": "Dormitorio"}),
     ("badkamer", {"nl": "Badkamer", "en": "Bathroom", "es": "Baño"}),
@@ -142,7 +152,62 @@ T = {
     "location": {"nl": "Omgeving Cuenca, provincie Azuay, Ecuador", "en": "Cuenca area, Azuay province, Ecuador", "es": "Alrededores de Cuenca, provincia del Azuay, Ecuador"},
     "lang_label": {"nl": "Taal", "en": "Language", "es": "Idioma"},
     "close": {"nl": "Sluiten", "en": "Close", "es": "Cerrar"},
+    "book_title": {"nl": "Prijzen & beschikbaarheid", "en": "Rates & availability", "es": "Precios y disponibilidad"},
+    "per_night": {"nl": "per nacht", "en": "per night", "es": "por noche"},
+    "price_notes": {
+        "nl": [f"Voor het hele huis, tot {MAX_GUESTS} gasten", "3 slaapkamers en 2 badkamers", "Prijs in Amerikaanse dollars (de munteenheid van Ecuador)"],
+        "en": [f"For the whole house, up to {MAX_GUESTS} guests", "3 bedrooms and 2 bathrooms", "Price in US dollars (Ecuador's currency)"],
+        "es": [f"Por toda la casa, hasta {MAX_GUESTS} huéspedes", "3 dormitorios y 2 baños", "Precio en dólares estadounidenses"],
+    },
+    "cal_title": {"nl": "Beschikbaarheid", "en": "Availability", "es": "Disponibilidad"},
+    "cal_help": {
+        "nl": "Klik op je aankomstdag en daarna op je vertrekdag; de data worden dan in het formulier hieronder ingevuld.",
+        "en": "Click your arrival day and then your departure day; the dates will be filled in on the form below.",
+        "es": "Haga clic en el día de llegada y luego en el de salida; las fechas se completarán en el formulario de abajo.",
+    },
+    "cal_free": {"nl": "Beschikbaar", "en": "Available", "es": "Disponible"},
+    "cal_busy": {"nl": "Bezet", "en": "Booked", "es": "Ocupado"},
+    "cal_sel": {"nl": "Jouw selectie", "en": "Your selection", "es": "Su selección"},
+    "prev": {"nl": "Vorige", "en": "Previous", "es": "Anterior"},
+    "next": {"nl": "Volgende", "en": "Next", "es": "Siguiente"},
+    "form_title": {"nl": "Reservering aanvragen of vraag stellen", "en": "Request a booking or ask a question", "es": "Solicitar una reserva o hacer una pregunta"},
+    "f_name": {"nl": "Naam", "en": "Name", "es": "Nombre"},
+    "f_email": {"nl": "E-mailadres", "en": "Email address", "es": "Correo electrónico"},
+    "f_arrive": {"nl": "Aankomst", "en": "Arrival", "es": "Llegada"},
+    "f_depart": {"nl": "Vertrek", "en": "Departure", "es": "Salida"},
+    "f_guests": {"nl": "Aantal gasten", "en": "Number of guests", "es": "Número de huéspedes"},
+    "f_msg": {"nl": "Bericht", "en": "Message", "es": "Mensaje"},
+    "f_send": {"nl": "Versturen", "en": "Send", "es": "Enviar"},
+    "f_optional": {"nl": "optioneel", "en": "optional", "es": "opcional"},
+    "f_total": {"nl": "nachten · totaal", "en": "nights · total", "es": "noches · total"},
+    "f_note": {
+        "nl": "Een aanvraag is nog geen boeking: we bevestigen je verblijf per e-mail.",
+        "en": "A request is not yet a booking: we'll confirm your stay by email.",
+        "es": "Una solicitud aún no es una reserva: confirmaremos su estadía por correo.",
+    },
+    "f_err_dates": {"nl": "De vertrekdatum moet na de aankomstdatum liggen.", "en": "The departure date must be after the arrival date.", "es": "La fecha de salida debe ser posterior a la de llegada."},
+    "f_err_busy": {"nl": "In deze periode is het huis (deels) bezet.", "en": "The house is (partly) booked during this period.", "es": "La casa está (parcialmente) ocupada en estas fechas."},
+    "thanks_title": {"nl": "Bedankt!", "en": "Thank you!", "es": "¡Gracias!"},
+    "thanks_text": {
+        "nl": "Je bericht is verstuurd. We nemen zo snel mogelijk contact met je op.",
+        "en": "Your message has been sent. We'll get back to you as soon as possible.",
+        "es": "Su mensaje ha sido enviado. Le responderemos lo antes posible.",
+    },
+    "thanks_back": {"nl": "Terug naar de homepage", "en": "Back to the homepage", "es": "Volver al inicio"},
+    "reviews_title": {"nl": "Ervaringen van gasten", "en": "Guest reviews", "es": "Opiniones de huéspedes"},
+    "reviews_empty": {
+        "nl": "Hier verschijnen binnenkort de ervaringen van onze eerste gasten. Ben je bij ons geweest? We horen graag hoe je het vond.",
+        "en": "Reviews from our first guests will appear here soon. Have you stayed with us? We'd love to hear what you thought.",
+        "es": "Pronto aparecerán aquí las opiniones de nuestros primeros huéspedes. ¿Se ha alojado con nosotros? Nos encantaría saber su opinión.",
+    },
+    "review_cta": {"nl": "Deel je ervaring", "en": "Share your experience", "es": "Comparta su experiencia"},
+    "wa_label": {"nl": "Stuur ons een WhatsApp-bericht", "en": "Send us a WhatsApp message", "es": "Envíenos un WhatsApp"},
+    "wa_text": {"nl": "Hallo! Ik heb een vraag over Casa Cuenca.", "en": "Hello! I have a question about Casa Cuenca.", "es": "¡Hola! Tengo una pregunta sobre Casa Cuenca."},
+    "book_cta": {"nl": "Prijzen & beschikbaarheid", "en": "Rates & availability", "es": "Precios y disponibilidad"},
 }
+T["nav"]["nl"]["book"] = "Prijzen"
+T["nav"]["en"]["book"] = "Rates"
+T["nav"]["es"]["book"] = "Precios"
 
 
 def nav(lang, page):
@@ -184,11 +249,67 @@ def page_shell(lang, page, title, body, desc):
 <footer class="foot">
   <p>Casa Cuenca · {T["location"][lang]}</p>
 </footer>
+{whatsapp_button(lang)}
 <div class="lightbox" hidden><button class="lb-close" aria-label="{T["close"][lang]}">×</button><img alt=""><p class="lb-cap"></p></div>
 <script src="../assets/site.js"></script>
 </body>
 </html>
 '''
+
+
+WA_ICON = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>'
+
+
+def whatsapp_button(lang):
+    if not WHATSAPP:
+        return ""
+    from urllib.parse import quote
+    return (f'<a class="wa-btn" href="https://wa.me/{WHATSAPP}?text={quote(T["wa_text"][lang])}" '
+            f'target="_blank" rel="noopener" aria-label="{T["wa_label"][lang]}" title="{T["wa_label"][lang]}">{WA_ICON}</a>')
+
+
+def contact_form(lang):
+    if not EMAIL:
+        return ""
+    return f'''<form class="booking-form" action="https://formsubmit.co/{EMAIL}" method="POST"
+      data-price="{PRICE_PER_NIGHT}" data-err-dates="{escape(T["f_err_dates"][lang])}" data-err-busy="{escape(T["f_err_busy"][lang])}">
+  <h2>{T["form_title"][lang]}</h2>
+  <input type="hidden" name="_subject" value="Casa Cuenca – nieuw bericht via de website ({lang.upper()})">
+  <input type="hidden" name="_next" value="{SITE_URL}/{lang}/thanks.html">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+  <div class="row">
+    <label>{T["f_name"][lang]}<input type="text" name="naam" required autocomplete="name"></label>
+    <label>{T["f_email"][lang]}<input type="email" name="email" required autocomplete="email"></label>
+  </div>
+  <div class="row three">
+    <label>{T["f_arrive"][lang]} <small>({T["f_optional"][lang]})</small><input type="date" name="aankomst" id="f-arrive"></label>
+    <label>{T["f_depart"][lang]} <small>({T["f_optional"][lang]})</small><input type="date" name="vertrek" id="f-depart"></label>
+    <label>{T["f_guests"][lang]}<select name="gasten">{"".join(f"<option>{i}</option>" for i in range(1, MAX_GUESTS + 1))}</select></label>
+  </div>
+  <p class="total" aria-live="polite" data-label="{T["f_total"][lang]}"></p>
+  <p class="form-error" role="alert" hidden></p>
+  <label>{T["f_msg"][lang]}<textarea name="bericht" rows="5"></textarea></label>
+  <button class="btn" type="submit">{T["f_send"][lang]}</button>
+  <p class="form-note">{T["f_note"][lang]}</p>
+</form>'''
+
+
+def reviews_section(lang):
+    if REVIEWS:
+        items = "".join(f'''<blockquote class="review">
+  <p class="stars" aria-label="{r.get("stars", 5)}/5">{"★" * r.get("stars", 5)}{"☆" * (5 - r.get("stars", 5))}</p>
+  <p lang="{r.get("lang", lang)}">“{escape(r["text"])}”</p>
+  <footer>{escape(r["name"])}{", " + escape(r["from"]) if r.get("from") else ""}{" · " + escape(r["date"]) if r.get("date") else ""}</footer>
+</blockquote>''' for r in REVIEWS)
+        inner = f'<div class="reviews">{items}</div>'
+    else:
+        inner = f'<p class="lead">{T["reviews_empty"][lang]}</p>'
+    return f'''<section class="wrap reviews-wrap" id="reviews">
+  <h2>{T["reviews_title"][lang]}</h2>
+  {inner}
+  <p><a class="btn btn-outline" href="contact.html">{T["review_cta"][lang]}</a></p>
+</section>'''
 
 
 def trip_cards(lang, trips):
@@ -213,14 +334,19 @@ def build_index(lang):
   <div class="cards">{cards}</div>
 </section>
 <section class="split">
-  <img src="../images/terras.jpg" alt="{GALLERY[2][1][lang]}" loading="lazy">
-  <img src="../images/raam-uitzicht.jpg" alt="{GALLERY[4][1][lang]}" loading="lazy">
+  <img src="../images/woonkamer.jpg" alt="{dict(GALLERY)["woonkamer"][lang]}" loading="lazy">
+  <img src="../images/raam-uitzicht.jpg" alt="{dict(GALLERY)["raam-uitzicht"][lang]}" loading="lazy">
 </section>
 <section class="wrap">
   <h2>{T["home_trips_title"][lang]}</h2>
   <div class="trips">{trip_cards(lang, [TRIPS[0], TRIPS[4], TRIPS[7]])}</div>
   <p class="center"><a class="btn btn-outline" href="trips.html">{T["home_trips_cta"][lang]}</a></p>
-</section>'''
+</section>
+<section class="price-band">
+  <p><strong>${PRICE_PER_NIGHT}</strong> {T["per_night"][lang]} · {T["price_notes"][lang][0]}</p>
+  <a class="btn" href="book.html">{T["book_cta"][lang]}</a>
+</section>
+{reviews_section(lang)}'''
     return page_shell(lang, "index", "Casa Cuenca", body, T["tagline"][lang])
 
 
@@ -228,7 +354,7 @@ def build_house(lang):
     feats = "".join(f"<li>{f}</li>" for f in T["house_features"][lang])
     gal = "".join(f'''<figure><a href="../images/{n}.jpg" data-caption="{escape(c[lang])}"><img src="../images/{n}-klein.jpg" alt="{escape(c[lang])}" loading="lazy"></a><figcaption>{c[lang]}</figcaption></figure>'''
                   for n, c in GALLERY)
-    body = f'''<section class="page-head" style="background-image:url('../images/huis-voorkant.jpg')"><h1>{T["house_title"][lang]}</h1></section>
+    body = f'''<section class="page-head" style="background-image:url('../images/huis-zijkant.jpg')"><h1>{T["house_title"][lang]}</h1></section>
 <section class="wrap house-intro">
   <p class="lead">{T["house_intro"][lang]}</p>
   <div class="features"><h2>{T["house_features_title"][lang]}</h2><ul>{feats}</ul></div>
@@ -251,15 +377,47 @@ def build_trips(lang):
 
 def build_contact(lang):
     email = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else T["email_soon"][lang]
+    wa = (f'<dt>WhatsApp</dt><dd><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">+{WHATSAPP}</a></dd>'
+          if WHATSAPP else "")
     body = f'''<section class="page-head" style="background-image:url('../images/uitzicht-dak.jpg')"><h1>{T["contact_title"][lang]}</h1></section>
 <section class="wrap contact">
   <p class="lead">{T["contact_intro"][lang]}</p>
   <dl>
     <dt>{T["email_label"][lang]}</dt><dd>{email}</dd>
+    {wa}
     <dt>{T["location_label"][lang]}</dt><dd>{T["location"][lang]}</dd>
   </dl>
+  {contact_form(lang)}
 </section>'''
     return page_shell(lang, "contact", T["contact_title"][lang], body, T["contact_intro"][lang])
+
+
+def build_book(lang):
+    notes = "".join(f"<li>{n}</li>" for n in T["price_notes"][lang])
+    body = f'''<section class="page-head" style="background-image:url('../images/huis-tuin.jpg')"><h1>{T["book_title"][lang]}</h1></section>
+<section class="wrap book">
+  <div class="price-card">
+    <p class="price"><span>${PRICE_PER_NIGHT}</span> {T["per_night"][lang]}</p>
+    <ul>{notes}</ul>
+  </div>
+  <div class="cal-wrap">
+    <h2>{T["cal_title"][lang]}</h2>
+    <p class="cal-help">{T["cal_help"][lang]}</p>
+    <div class="calendar" data-lang="{lang}" data-prev="{T["prev"][lang]}" data-next="{T["next"][lang]}"></div>
+    <p class="legend"><span class="lg free"></span>{T["cal_free"][lang]} <span class="lg busy"></span>{T["cal_busy"][lang]} <span class="lg sel"></span>{T["cal_sel"][lang]}</p>
+  </div>
+</section>
+<section class="wrap form-wrap">{contact_form(lang)}</section>'''
+    return page_shell(lang, "book", T["book_title"][lang], body, f"${PRICE_PER_NIGHT} {T['per_night'][lang]} · {T['price_notes'][lang][0]}")
+
+
+def build_thanks(lang):
+    body = f'''<section class="wrap thanks">
+  <h1>{T["thanks_title"][lang]}</h1>
+  <p class="lead">{T["thanks_text"][lang]}</p>
+  <a class="btn" href="index.html">{T["thanks_back"][lang]}</a>
+</section>'''
+    return page_shell(lang, "thanks", T["thanks_title"][lang], body, T["thanks_text"][lang])
 
 
 ROOT_INDEX = '''<!DOCTYPE html>
@@ -283,7 +441,8 @@ if(["nl","en","es"].indexOf(l)<0)l="en";location.replace(l+"/index.html");})();
 '''
 
 if __name__ == "__main__":
-    builders = {"index": build_index, "house": build_house, "trips": build_trips, "contact": build_contact}
+    builders = {"index": build_index, "house": build_house, "trips": build_trips,
+                "book": build_book, "contact": build_contact, "thanks": build_thanks}
     for lang in LANGS:
         d = ROOT / lang
         d.mkdir(exist_ok=True)

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prijzen &amp; beschikbaarheid · Casa Cuenca</title>
+<meta name="description" content="$80 per nacht · Voor het hele huis, tot 6 gasten">
+<link rel="alternate" hreflang="nl" href="../nl/book.html"><link rel="alternate" hreflang="en" href="../en/book.html"><link rel="alternate" hreflang="es" href="../es/book.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-book">
+<header class="top">
+  <a class="brand" href="index.html">Casa <span>Cuenca</span></a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="main-nav"><a href="index.html">Home</a><a href="house.html">Het huis</a><a href="trips.html">Uitstapjes</a><a href="book.html" aria-current="page">Prijzen</a><a href="contact.html">Contact</a></nav>
+  <nav class="langs" aria-label="Taal"><a href="../nl/book.html" lang="nl" hreflang="nl" aria-current="true" title="Nederlands">NL</a><a href="../en/book.html" lang="en" hreflang="en" title="English">EN</a><a href="../es/book.html" lang="es" hreflang="es" title="Español">ES</a></nav>
+</header>
+<main>
+<section class="page-head" style="background-image:url('../images/huis-tuin.jpg')"><h1>Prijzen & beschikbaarheid</h1></section>
+<section class="wrap book">
+  <div class="price-card">
+    <p class="price"><span>$80</span> per nacht</p>
+    <ul><li>Voor het hele huis, tot 6 gasten</li><li>3 slaapkamers en 2 badkamers</li><li>Prijs in Amerikaanse dollars (de munteenheid van Ecuador)</li></ul>
+  </div>
+  <div class="cal-wrap">
+    <h2>Beschikbaarheid</h2>
+    <p class="cal-help">Klik op je aankomstdag en daarna op je vertrekdag; de data worden dan in het formulier hieronder ingevuld.</p>
+    <div class="calendar" data-lang="nl" data-prev="Vorige" data-next="Volgende"></div>
+    <p class="legend"><span class="lg free"></span>Beschikbaar <span class="lg busy"></span>Bezet <span class="lg sel"></span>Jouw selectie</p>
+  </div>
+</section>
+<section class="wrap form-wrap"><form class="booking-form" action="https://formsubmit.co/timwillemsen1987@hotmail.com" method="POST"
+      data-price="80" data-err-dates="De vertrekdatum moet na de aankomstdatum liggen." data-err-busy="In deze periode is het huis (deels) bezet.">
+  <h2>Reservering aanvragen of vraag stellen</h2>
+  <input type="hidden" name="_subject" value="Casa Cuenca – nieuw bericht via de website (NL)">
+  <input type="hidden" name="_next" value="https://timwillemsen1987.github.io/CasaCuenca/nl/thanks.html">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+  <div class="row">
+    <label>Naam<input type="text" name="naam" required autocomplete="name"></label>
+    <label>E-mailadres<input type="email" name="email" required autocomplete="email"></label>
+  </div>
+  <div class="row three">
+    <label>Aankomst <small>(optioneel)</small><input type="date" name="aankomst" id="f-arrive"></label>
+    <label>Vertrek <small>(optioneel)</small><input type="date" name="vertrek" id="f-depart"></label>
+    <label>Aantal gasten<select name="gasten"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  </div>
+  <p class="total" aria-live="polite" data-label="nachten · totaal"></p>
+  <p class="form-error" role="alert" hidden></p>
+  <label>Bericht<textarea name="bericht" rows="5"></textarea></label>
+  <button class="btn" type="submit">Versturen</button>
+  <p class="form-note">Een aanvraag is nog geen boeking: we bevestigen je verblijf per e-mail.</p>
+</form></section>
+</main>
+<footer class="foot">
+  <p>Casa Cuenca · Omgeving Cuenca, provincie Azuay, Ecuador</p>
+</footer>
+
+<div class="lightbox" hidden><button class="lb-close" aria-label="Sluiten">×</button><img alt=""><p class="lb-cap"></p></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
