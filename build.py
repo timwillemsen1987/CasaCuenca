@@ -12,7 +12,7 @@ LANG_NAMES = {"nl": "Nederlands", "en": "English", "es": "Español"}
 PAGES = ["index", "house", "trips", "contact"]
 
 # Contactgegevens: vul hier je e-mailadres in (leeg = er staat "volgt binnenkort").
-EMAIL = ""
+EMAIL = "timwillemsen1987@hotmail.com"
 
 GALLERY = [
     ("huis-voorkant", {"nl": "De voorkant van het huis", "en": "The front of the house", "es": "La fachada de la casa"}),
@@ -113,15 +113,15 @@ T = {
     "home_trips_cta": {"nl": "Alle uitstapjes", "en": "All trips", "es": "Todas las excursiones"},
     "house_title": {"nl": "Het huis", "en": "The house", "es": "La casa"},
     "house_intro": {
-        "nl": "Het huis is gebouwd met warme baksteen, houten balken en een dak van rode dakpannen, in de stijl van de streek. Alles ligt op één verdieping. De woon- en eetkamer loopt via grote glazen deuren over in een overdekt terras, met daarvoor een grote grasvlakte en het uitzicht over de vallei.",
-        "en": "The house is built with warm brick, wooden beams and a red tiled roof, in the style of the region. Everything is on one floor. The living and dining room opens through large glass doors onto a covered terrace, with a big lawn in front and the view over the valley beyond.",
-        "es": "La casa está construida con ladrillo, vigas de madera y techo de teja roja, al estilo de la región. Todo está en una sola planta. La sala y el comedor se abren con grandes puertas de vidrio a una terraza cubierta, con un amplio jardín de césped delante y la vista del valle al fondo.",
+        "nl": "Het huis is gebouwd met warme baksteen, houten balken en een dak van rode dakpannen, in de stijl van de streek. Alles ligt op één verdieping, met 3 slaapkamers en 2 badkamers, en er is plaats voor maximaal 6 gasten. De woon- en eetkamer loopt via grote glazen deuren over in een overdekt terras, met daarvoor een grote grasvlakte en het uitzicht over de vallei.",
+        "en": "The house is built with warm brick, wooden beams and a red tiled roof, in the style of the region. Everything is on one floor, with 3 bedrooms and 2 bathrooms, and it sleeps up to 6 guests. The living and dining room opens through large glass doors onto a covered terrace, with a big lawn in front and the view over the valley beyond.",
+        "es": "La casa está construida con ladrillo, vigas de madera y techo de teja roja, al estilo de la región. Todo está en una sola planta, con 3 dormitorios y 2 baños, y tiene capacidad para hasta 6 huéspedes. La sala y el comedor se abren con grandes puertas de vidrio a una terraza cubierta, con un amplio jardín de césped delante y la vista del valle al fondo.",
     },
     "house_features_title": {"nl": "Wat je er vindt", "en": "What you'll find", "es": "Qué encontrará"},
     "house_features": {
-        "nl": ["Uitzicht over de bergen en de vallei", "Lichte woon- en eetkamer met houten balkenplafond", "Overdekt terras", "Grote grastuin", "Slaapkamers met uitzicht", "Moderne badkamer", "Parkeerplaats op eigen terrein"],
-        "en": ["Views over the mountains and the valley", "Bright living and dining room with wooden beamed ceiling", "Covered terrace", "Large lawn", "Bedrooms with a view", "Modern bathroom", "Private parking"],
-        "es": ["Vista a las montañas y al valle", "Sala y comedor luminosos con techo de vigas de madera", "Terraza cubierta", "Amplio jardín de césped", "Dormitorios con vista", "Baño moderno", "Estacionamiento privado"],
+        "nl": ["3 slaapkamers en 2 badkamers", "Plaats voor maximaal 6 gasten", "Uitzicht over de bergen en de vallei", "Lichte woon- en eetkamer met houten balkenplafond", "Overdekt terras", "Grote grastuin", "Slaapkamers met uitzicht", "Moderne badkamers", "Parkeerplaats op eigen terrein"],
+        "en": ["3 bedrooms and 2 bathrooms", "Sleeps up to 6 guests", "Views over the mountains and the valley", "Bright living and dining room with wooden beamed ceiling", "Covered terrace", "Large lawn", "Bedrooms with a view", "Modern bathrooms", "Private parking"],
+        "es": ["3 dormitorios y 2 baños", "Capacidad para 6 huéspedes como máximo", "Vista a las montañas y al valle", "Sala y comedor luminosos con techo de vigas de madera", "Terraza cubierta", "Amplio jardín de césped", "Dormitorios con vista", "Baños modernos", "Estacionamiento privado"],
     },
     "gallery_title": {"nl": "Foto's", "en": "Photos", "es": "Fotos"},
     "trips_title": {"nl": "Uitstapjes rond Cuenca", "en": "Trips around Cuenca", "es": "Excursiones cerca de Cuenca"},
