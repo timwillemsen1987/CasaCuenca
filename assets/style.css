@@ -175,3 +175,12 @@ a{color:var(--terracotta)}
 .privacy h2{font-size:1.25rem;margin:2rem 0 .4rem}
 .privacy .updated{color:var(--muted);font-size:.9rem;margin-top:0}
 .foot a{color:#fff}
+
+/* kaart */
+.map{height:clamp(360px,55vh,560px);border-radius:var(--radius);margin-top:2rem;box-shadow:0 2px 14px rgba(60,40,20,.08);z-index:0}
+.map-legend{font-size:.9rem;color:var(--muted)}
+.leaflet-tooltip.house-tip{background:var(--terracotta);color:#fff;border:0;font-weight:600}
+.leaflet-tooltip.house-tip::before{border-top-color:var(--terracotta)!important}
+.wrap.tight{padding-top:0}
+.main-nav{gap:1.1rem}
+@media (max-width:1060px){ .main-nav{gap:.8rem;font-size:.95rem} }

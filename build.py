@@ -9,7 +9,7 @@ from html import escape
 ROOT = Path(__file__).parent
 LANGS = ["nl", "en", "es"]
 LANG_NAMES = {"nl": "Nederlands", "en": "English", "es": "Español"}
-PAGES = ["index", "house", "trips", "food", "book", "contact"]
+PAGES = ["index", "house", "location", "trips", "food", "book", "contact"]
 SITE_URL = "https://timwillemsen1987.github.io/CasaCuenca"
 
 # Contactgegevens: vul hier je e-mailadres in (leeg = er staat "volgt binnenkort").
@@ -207,6 +207,9 @@ T = {
 }
 T["nav"]["nl"]["book"] = "Prijzen"
 T["nav"]["nl"]["food"] = "Eten"
+T["nav"]["nl"]["location"] = "Ligging"
+T["nav"]["en"]["location"] = "Location"
+T["nav"]["es"]["location"] = "Ubicación"
 T["nav"]["en"]["food"] = "Food"
 T["nav"]["es"]["food"] = "Comida"
 T["nav"]["en"]["book"] = "Rates"
@@ -471,6 +474,119 @@ FOOD = [
               "es": "Ecuador es famoso por su cacao fino de aroma. Una barra de chocolate local es el regalo perfecto."}},
 ]
 
+# Ligging: globaal gebied (bewust niet het exacte huis) + punten op de kaart
+HOUSE_AREA = (-2.8556, -78.8808)   # iets verschoven t.o.v. het echte huis
+MAP_POINTS = [
+    # (lat, lng, soort, {taal: naam})
+    (-2.8895, -78.9844, "air", {"nl": "Vliegveld Mariscal Lamar", "en": "Mariscal Lamar Airport", "es": "Aeropuerto Mariscal Lamar"}),
+    (-2.8975, -79.0045, "trip", {"nl": "Historisch centrum Cuenca", "en": "Historic centre of Cuenca", "es": "Centro histórico de Cuenca"}),
+    (-2.9236, -79.0050, "trip", {"nl": "Mirador de Turi", "en": "Mirador de Turi", "es": "Mirador de Turi"}),
+    (-2.9200, -79.0640, "trip", {"nl": "Warmwaterbronnen van Baños", "en": "Baños hot springs", "es": "Aguas termales de Baños"}),
+    (-2.7790, -79.2240, "trip", {"nl": "Nationaal Park Cajas", "en": "Cajas National Park", "es": "Parque Nacional Cajas"}),
+    (-2.8920, -78.7780, "trip", {"nl": "Gualaceo", "en": "Gualaceo", "es": "Gualaceo"}),
+    (-2.9200, -78.7740, "trip", {"nl": "Chordeleg", "en": "Chordeleg", "es": "Chordeleg"}),
+    (-3.1550, -79.1400, "trip", {"nl": "Waterval van Girón", "en": "Girón waterfall", "es": "Cascada de Girón"}),
+    (-2.5430, -78.8750, "trip", {"nl": "Ingapirca", "en": "Ingapirca", "es": "Ingapirca"}),
+]
+
+LOC = {
+    "title": {"nl": "Ligging & praktische info", "en": "Location & practical info", "es": "Ubicación e información práctica"},
+    "intro": {
+        "nl": "Het huis ligt op een heuvel op ongeveer 15 kilometer ten oosten van het centrum van Cuenca: rustig en met uitzicht, maar met de auto of taxi in ongeveer een half uur in de stad. Het exacte adres sturen we je na je boeking.",
+        "en": "The house sits on a hillside about 15 kilometres east of the centre of Cuenca: quiet and with a view, yet about half an hour from town by car or taxi. We'll send you the exact address after you book.",
+        "es": "La casa está en una colina a unos 15 kilómetros al este del centro de Cuenca: tranquila y con vista, pero a una media hora de la ciudad en auto o taxi. Le enviaremos la dirección exacta después de su reserva.",
+    },
+    "map_house": {"nl": "Hier ligt het huis (globaal)", "en": "The house is here (approx.)", "es": "Aquí está la casa (aprox.)"},
+    "legend": {"nl": "Oranje gebied: het huis · Blauw: vliegveld · Groen: uitstapjes", "en": "Orange area: the house · Blue: airport · Green: trips", "es": "Zona naranja: la casa · Azul: aeropuerto · Verde: excursiones"},
+    "getting_title": {"nl": "Zo kom je er", "en": "Getting here", "es": "Cómo llegar"},
+    "getting": {
+        "nl": [
+            ("✈️", "Vlieg naar Quito of Guayaquil", "Internationale vluchten landen in Quito of Guayaquil. Het vliegveld van Cuenca (Mariscal Lamar) heeft rechtstreekse binnenlandse vluchten vanuit beide steden."),
+            ("🛬", "Door naar Cuenca", "Vanuit Quito is het ongeveer een uur vliegen, vanuit Guayaquil zo'n 50 minuten. Vanuit Guayaquil kun je ook met de bus, een gedeelde shuttlebus of een privéchauffeur rijden: reken op 3,5 à 4 uur, via een prachtige route door de bergen."),
+            ("🚕", "Van het vliegveld naar het huis", "Het vliegveld van Cuenca ligt aan de oostkant van de stad, en dus aan onze kant. Met de taxi ben je in ongeveer 20 tot 30 minuten bij het huis. Laat ons je aankomsttijd weten, dan helpen we je met vervoer."),
+            ("🚗", "Een auto huren?", "Voor de uitstapjes in de omgeving is een huurauto handig. Die kun je ophalen op het vliegveld van Cuenca. Voor de stad zelf zijn taxi's goedkoop en makkelijk."),
+        ],
+        "en": [
+            ("✈️", "Fly to Quito or Guayaquil", "International flights land in Quito or Guayaquil. Cuenca's airport (Mariscal Lamar) has direct domestic flights from both cities."),
+            ("🛬", "On to Cuenca", "From Quito it's about an hour's flight, from Guayaquil about 50 minutes. From Guayaquil you can also go by bus, shared shuttle van or private driver: allow 3.5 to 4 hours on a beautiful mountain route."),
+            ("🚕", "From the airport to the house", "Cuenca's airport is on the east side of the city, which is our side. A taxi takes about 20 to 30 minutes to the house. Let us know your arrival time and we'll help you arrange transport."),
+            ("🚗", "Renting a car?", "A rental car is handy for trips in the area; you can pick one up at Cuenca airport. In the city itself, taxis are cheap and easy."),
+        ],
+        "es": [
+            ("✈️", "Vuele a Quito o Guayaquil", "Los vuelos internacionales llegan a Quito o Guayaquil. El aeropuerto de Cuenca (Mariscal Lamar) tiene vuelos nacionales directos desde ambas ciudades."),
+            ("🛬", "Hacia Cuenca", "Desde Quito el vuelo dura aproximadamente una hora, desde Guayaquil unos 50 minutos. Desde Guayaquil también puede ir en bus, furgoneta compartida o chofer privado: cuente con 3,5 a 4 horas por una ruta de montaña preciosa."),
+            ("🚕", "Del aeropuerto a la casa", "El aeropuerto de Cuenca está en el lado este de la ciudad, nuestro lado. En taxi se llega a la casa en unos 20 a 30 minutos. Avísenos su hora de llegada y le ayudamos con el transporte."),
+            ("🚗", "¿Alquilar un auto?", "Para las excursiones conviene un auto de alquiler, que puede recoger en el aeropuerto de Cuenca. En la ciudad, los taxis son baratos y prácticos."),
+        ],
+    },
+    "practical_title": {"nl": "Goed om te weten", "en": "Good to know", "es": "Bueno saber"},
+    "practical": {
+        "nl": [
+            ("🌤️", "Klimaat", "Cuenca heeft het hele jaar door een lenteklimaat: overdag vaak rond de 20 °C, 's nachts koel, rond de 10 °C. Een buitje kan altijd. Neem laagjes mee en een warme trui voor de avond."),
+            ("⛰️", "Hoogte", "Je zit hier op ongeveer 2.500 meter. Doe het de eerste dag rustig aan en drink genoeg water. In Nationaal Park Cajas kom je nog hoger, tot boven de 4.000 meter."),
+            ("😎", "Zon", "Dicht bij de evenaar en op deze hoogte is de zon fel, ook als het bewolkt is. Zonnebrand en een hoed of pet zijn echt nodig."),
+            ("💵", "Geld", "Ecuador gebruikt de Amerikaanse dollar. Neem kleine biljetten mee: briefjes van 50 en 100 dollar worden vaak geweigerd. Op markten en in taxi's betaal je contant."),
+            ("🔌", "Stroom", "110 volt met Amerikaanse stekkers (plat, type A/B). Neem een reisadapter mee en controleer of je apparaten 110 V aankunnen."),
+            ("🗣️", "Taal", "Er wordt Spaans gesproken. In toeristische plekken redt men zich met Engels, daarbuiten helpen een paar woorden Spaans enorm."),
+            ("🕐", "Tijdverschil", "Ecuador ligt in tijdzone UTC−5, zonder zomertijd. Nederland ligt 6 uur voor, in de Nederlandse zomer 7 uur."),
+            ("🚨", "Noodnummer", "Voor politie, ambulance en brandweer bel je 911."),
+            ("🛂", "Inreizen", "Controleer voor vertrek de actuele inreisregels voor jouw nationaliteit, bijvoorbeeld bij het ministerie van Buitenlandse Zaken."),
+        ],
+        "en": [
+            ("🌤️", "Climate", "Cuenca has spring-like weather all year round: often around 20 °C during the day and cool nights around 10 °C. A shower is always possible. Bring layers and a warm sweater for the evening."),
+            ("⛰️", "Altitude", "You're at about 2,500 metres here. Take it easy on the first day and drink plenty of water. In Cajas National Park you'll go even higher, above 4,000 metres."),
+            ("😎", "Sun", "Close to the equator and at this altitude the sun is strong, even when it's cloudy. Sunscreen and a hat are a must."),
+            ("💵", "Money", "Ecuador uses the US dollar. Bring small notes: 50 and 100 dollar bills are often refused. At markets and in taxis you pay in cash."),
+            ("🔌", "Power", "110 volts with American plugs (flat pins, type A/B). Bring a travel adapter and check that your devices handle 110 V."),
+            ("🗣️", "Language", "Spanish is spoken. English works in tourist spots; elsewhere a few words of Spanish go a long way."),
+            ("🕐", "Time zone", "Ecuador is on UTC−5, with no daylight saving time."),
+            ("🚨", "Emergencies", "For police, ambulance and fire brigade, call 911."),
+            ("🛂", "Entry", "Before you travel, check the current entry requirements for your nationality."),
+        ],
+        "es": [
+            ("🌤️", "Clima", "Cuenca tiene un clima primaveral todo el año: de día suele rondar los 20 °C y las noches son frescas, alrededor de 10 °C. Siempre puede llover. Traiga ropa en capas y un abrigo para la noche."),
+            ("⛰️", "Altura", "Aquí está a unos 2.500 metros. Tómelo con calma el primer día y beba suficiente agua. En el Parque Nacional Cajas se sube aún más, a más de 4.000 metros."),
+            ("😎", "Sol", "Cerca de la línea ecuatorial y a esta altura el sol es fuerte, incluso con nubes. Protector solar y sombrero son imprescindibles."),
+            ("💵", "Dinero", "Ecuador usa el dólar estadounidense. Traiga billetes pequeños: los de 50 y 100 dólares a menudo no se aceptan. En mercados y taxis se paga en efectivo."),
+            ("🔌", "Electricidad", "110 voltios con enchufes americanos (tipo A/B)."),
+            ("🗣️", "Idioma", "Se habla español; en lugares turísticos también algo de inglés."),
+            ("🕐", "Hora", "Ecuador está en la zona horaria UTC−5, sin horario de verano."),
+            ("🚨", "Emergencias", "Para policía, ambulancia y bomberos, llame al 911."),
+            ("🛂", "Ingreso al país", "Antes de viajar, consulte los requisitos de ingreso vigentes para su nacionalidad."),
+        ],
+    },
+}
+
+
+def info_cards(items):
+    return "".join(f'''<article class="trip">
+  <div class="trip-icon" aria-hidden="true">{i}</div>
+  <div><h3>{h}</h3><p>{p}</p></div>
+</article>''' for i, h, p in items)
+
+
+def build_location(lang):
+    import json
+    pts = [{"lat": a, "lng": b, "kind": k, "name": n[lang]} for a, b, k, n in MAP_POINTS]
+    data = escape(json.dumps({"house": HOUSE_AREA, "houseLabel": LOC["map_house"][lang], "points": pts}, ensure_ascii=False))
+    body = f'''<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<section class="page-head" style="background-image:url('../images/uitzicht-dak.jpg')"><h1>{LOC["title"][lang]}</h1></section>
+<section class="wrap">
+  <p class="lead">{LOC["intro"][lang]}</p>
+  <div id="map" class="map" data-map="{data}"></div>
+  <p class="map-legend">{LOC["legend"][lang]}</p>
+</section>
+<section class="wrap tight">
+  <h2>{LOC["getting_title"][lang]}</h2>
+  <div class="trips">{info_cards(LOC["getting"][lang])}</div>
+</section>
+<section class="wrap tight">
+  <h2>{LOC["practical_title"][lang]}</h2>
+  <div class="trips">{info_cards(LOC["practical"][lang])}</div>
+</section>
+<script src="../assets/leaflet/leaflet.js"></script>'''
+    return page_shell(lang, "location", LOC["title"][lang], body, LOC["intro"][lang][:155])
+
 
 PRIVACY = {
     "title": {"nl": "Privacyverklaring", "en": "Privacy statement", "es": "Política de privacidad"},
@@ -481,7 +597,7 @@ PRIVACY = {
             ("Welke gegevens verzamelen we?", "Alleen de gegevens die je zelf invult in het contact- of reserveringsformulier: je naam, e-mailadres, gewenste aankomst- en vertrekdatum, het aantal gasten en je bericht. Stuur je ons een e-mail of WhatsApp-bericht, dan ontvangen we ook de gegevens die je daarin deelt."),
             ("Waarvoor gebruiken we ze?", "Uitsluitend om je vraag te beantwoorden en, als je wilt boeken, om je reservering af te handelen. De grondslag is je verzoek om contact of de uitvoering van een (toekomstige) overeenkomst. We gebruiken je gegevens niet voor reclame en verkopen ze nooit aan anderen."),
             ("Wie verwerken de gegevens nog meer?", "Het formulier wordt verstuurd via de dienst FormSubmit (formsubmit.co), die het bericht doorstuurt naar ons e-mailadres. De website zelf draait op GitHub Pages van GitHub, Inc.; GitHub kan voor beveiliging technische gegevens zoals je IP-adres vastleggen. Beide partijen zijn gevestigd in de Verenigde Staten. Gebruik je de WhatsApp-knop, dan geldt daarnaast het privacybeleid van WhatsApp."),
-            ("Cookies en statistieken", "Deze website gebruikt geen cookies, geen advertenties en geen bezoekersstatistieken. Ook de lettertypes worden vanaf deze website zelf geladen, niet via Google."),
+            ("Cookies en statistieken", "Deze website gebruikt geen cookies, geen advertenties en geen bezoekersstatistieken. Ook de lettertypes worden vanaf deze website zelf geladen, niet via Google. Alleen de kaart op de pagina Ligging laadt kaartbeelden van OpenStreetMap; daarbij ziet OpenStreetMap je IP-adres."),
             ("Hoe lang bewaren we je gegevens?", "Niet langer dan nodig: berichten zonder boeking verwijderen we binnen een jaar, gegevens van een boeking bewaren we zolang dat voor de afhandeling of wettelijk nodig is."),
             ("Jouw rechten", "Je hebt het recht om je gegevens in te zien, te laten corrigeren of verwijderen, en om bezwaar te maken tegen het gebruik ervan. Stuur daarvoor een e-mail naar het adres hierboven. Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de toezichthouder in je land, in Nederland de Autoriteit Persoonsgegevens."),
             ("Welke wetten gelden?", "Wij houden ons aan de Algemene Verordening Gegevensbescherming (AVG) van de Europese Unie en aan de Ecuadoraanse wet op de bescherming van persoonsgegevens (Ley Orgánica de Protección de Datos Personales)."),
@@ -491,7 +607,7 @@ PRIVACY = {
             ("What data do we collect?", "Only the data you enter yourself in the contact or booking form: your name, email address, preferred arrival and departure dates, number of guests and your message. If you send us an email or WhatsApp message, we also receive the data you share there."),
             ("What do we use it for?", "Only to answer your question and, if you want to book, to handle your reservation. The legal basis is your request for contact or the performance of a (future) agreement. We do not use your data for advertising and never sell it to anyone."),
             ("Who else processes the data?", "The form is sent via the service FormSubmit (formsubmit.co), which forwards the message to our email address. The website itself runs on GitHub Pages by GitHub, Inc.; GitHub may log technical data such as your IP address for security purposes. Both are based in the United States. If you use the WhatsApp button, WhatsApp's privacy policy also applies."),
-            ("Cookies and statistics", "This website uses no cookies, no advertising and no visitor statistics. The fonts are also loaded from this website itself, not from Google."),
+            ("Cookies and statistics", "This website uses no cookies, no advertising and no visitor statistics. The fonts are also loaded from this website itself, not from Google. Only the map on the Location page loads map tiles from OpenStreetMap, which can see your IP address."),
             ("How long do we keep your data?", "No longer than necessary: messages that do not lead to a booking are deleted within a year; booking data is kept as long as needed to handle the stay or as required by law."),
             ("Your rights", "You have the right to access, correct or delete your data, and to object to its use. To do so, send an email to the address above. If you are not satisfied with how we handle your data, you can file a complaint with the data protection authority in your country."),
             ("Which laws apply?", "We comply with the European Union's General Data Protection Regulation (GDPR) and Ecuador's personal data protection law (Ley Orgánica de Protección de Datos Personales)."),
@@ -501,7 +617,7 @@ PRIVACY = {
             ("¿Qué datos recopilamos?", "Solo los datos que usted ingresa en el formulario de contacto o de reserva: su nombre, correo electrónico, fechas de llegada y salida, número de huéspedes y su mensaje. Si nos escribe por correo o WhatsApp, también recibimos los datos que comparta allí."),
             ("¿Para qué los usamos?", "Únicamente para responder a su consulta y, si desea reservar, para gestionar su reserva. La base legal es su solicitud de contacto o la ejecución de un (futuro) contrato. No usamos sus datos para publicidad y nunca los vendemos a terceros."),
             ("¿Quién más trata los datos?", "El formulario se envía a través del servicio FormSubmit (formsubmit.co), que reenvía el mensaje a nuestro correo. El sitio web funciona en GitHub Pages de GitHub, Inc.; GitHub puede registrar datos técnicos como su dirección IP por motivos de seguridad. Ambos están establecidos en Estados Unidos. Si usa el botón de WhatsApp, también se aplica la política de privacidad de WhatsApp."),
-            ("Cookies y estadísticas", "Este sitio no utiliza cookies, publicidad ni estadísticas de visitantes. Las fuentes tipográficas también se cargan desde este mismo sitio, no desde Google."),
+            ("Cookies y estadísticas", "Este sitio no utiliza cookies, publicidad ni estadísticas de visitantes. Las fuentes tipográficas también se cargan desde este mismo sitio, no desde Google. Solo el mapa de la página Ubicación carga imágenes de OpenStreetMap, que puede ver su dirección IP."),
             ("¿Cuánto tiempo guardamos sus datos?", "No más de lo necesario: los mensajes que no terminan en una reserva se eliminan en un plazo de un año; los datos de una reserva se conservan el tiempo necesario para gestionarla o según lo exija la ley."),
             ("Sus derechos", "Tiene derecho a acceder, rectificar o eliminar sus datos, y a oponerse a su uso. Para ello, escríbanos al correo indicado arriba. Si no está conforme con el tratamiento de sus datos, puede presentar un reclamo ante la autoridad de protección de datos de su país; en Ecuador, la Superintendencia de Protección de Datos Personales."),
             ("¿Qué leyes se aplican?", "Cumplimos con la Ley Orgánica de Protección de Datos Personales del Ecuador y con el Reglamento General de Protección de Datos (RGPD) de la Unión Europea."),
@@ -567,7 +683,7 @@ if(["nl","en","es"].indexOf(l)<0)l="en";location.replace(l+"/index.html");})();
 if __name__ == "__main__":
     builders = {"index": build_index, "house": build_house, "trips": build_trips,
                 "book": build_book, "contact": build_contact, "thanks": build_thanks,
-                "privacy": build_privacy, "food": build_food}
+                "privacy": build_privacy, "food": build_food, "location": build_location}
     for lang in LANGS:
         d = ROOT / lang
         d.mkdir(exist_ok=True)

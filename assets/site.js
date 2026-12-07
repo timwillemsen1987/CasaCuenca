@@ -118,3 +118,25 @@ if (lb) {
     .catch(function () {})
     .then(render);
 })();
+
+// ---------- Kaart (Leaflet + OpenStreetMap) ----------
+(function () {
+  var el = document.getElementById('map');
+  if (!el || !window.L) return;
+  var d = JSON.parse(el.dataset.map);
+  var map = L.map(el, { scrollWheelZoom: false }).setView(d.house, 10);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  var colors = { air: '#1f3a5f', trip: '#3f7d3a' };
+  var all = [d.house];
+  d.points.forEach(function (p) {
+    L.circleMarker([p.lat, p.lng], { radius: 8, color: '#fff', weight: 2, fillColor: colors[p.kind], fillOpacity: 1 })
+      .addTo(map).bindTooltip(p.name);
+    all.push([p.lat, p.lng]);
+  });
+  L.circle(d.house, { radius: 1200, color: '#b4532a', weight: 2, fillColor: '#b4532a', fillOpacity: .25 })
+    .addTo(map).bindTooltip(d.houseLabel, { permanent: true, direction: 'top', className: 'house-tip' });
+  map.fitBounds(all, { padding: [30, 30] });
+})();
