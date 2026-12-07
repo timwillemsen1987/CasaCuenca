@@ -92,9 +92,9 @@ TRIPS = [
 T = {
     "site": {l: "Casa Cuenca" for l in LANGS},
     "nav": {
-        "nl": {"index": "Home", "house": "Het huis", "trips": "Uitstapjes", "contact": "Contact"},
-        "en": {"index": "Home", "house": "The house", "trips": "Trips", "contact": "Contact"},
-        "es": {"index": "Inicio", "house": "La casa", "trips": "Excursiones", "contact": "Contacto"},
+        "nl": {"index": "Home", "house": "Het huis", "trips": "Ervaringen", "contact": "Contact"},
+        "en": {"index": "Home", "house": "The house", "trips": "Experiences", "contact": "Contact"},
+        "es": {"index": "Inicio", "house": "La casa", "trips": "Experiencias", "contact": "Contacto"},
     },
     "tagline": {
         "nl": "Een huis met uitzicht over de Andes, vlak bij Cuenca, Ecuador",
@@ -325,60 +325,222 @@ def trip_cards(lang, trips):
 </article>''' for t in trips)
 
 
+STATS = {
+    "nl": [("3", "slaapkamers"), ("2", "badkamers"), (str(MAX_GUESTS), "gasten"), (f"${PRICE_PER_NIGHT}", "per nacht")],
+    "en": [("3", "bedrooms"), ("2", "bathrooms"), (str(MAX_GUESTS), "guests"), (f"${PRICE_PER_NIGHT}", "per night")],
+    "es": [("3", "dormitorios"), ("2", "baños"), (str(MAX_GUESTS), "huéspedes"), (f"${PRICE_PER_NIGHT}", "por noche")],
+}
+
+HOME = {
+    "hero_eyebrow": {"nl": "Cuenca · Ecuador", "en": "Cuenca · Ecuador", "es": "Cuenca · Ecuador"},
+    "hero_text": {
+        "nl": "Een licht huis op een groene heuvel, met de Andes als uitzicht en de mooiste plekken van Zuid-Ecuador om de hoek.",
+        "en": "A bright home on a green hillside, with the Andes as your view and the best of southern Ecuador right around the corner.",
+        "es": "Una casa luminosa en una colina verde, con los Andes como vista y lo mejor del sur del Ecuador a la vuelta de la esquina.",
+    },
+    "stories": [
+        {"img": "uitzicht-dak",
+         "eyebrow": {"nl": "Het uitzicht", "en": "The view", "es": "La vista"},
+         "title": {"nl": "Wakker worden boven de vallei", "en": "Wake up above the valley", "es": "Despertar sobre el valle"},
+         "text": {
+            "nl": "Vanuit de woonkamer, het terras en de slaapkamers kijk je uit over de groene vallei en de bergtoppen rond Cuenca. Elke ochtend hangen de wolken weer anders tussen de bergen, en 's avonds kleurt de lucht boven de Andes.",
+            "en": "From the living room, the terrace and the bedrooms you look out over the green valley and the peaks around Cuenca. Every morning the clouds drift differently between the mountains, and in the evening the sky over the Andes lights up.",
+            "es": "Desde la sala, la terraza y los dormitorios se contempla el valle verde y las cumbres que rodean Cuenca. Cada mañana las nubes se mueven distinto entre las montañas, y al atardecer el cielo de los Andes se llena de color."},
+         "link": None},
+        {"img": "woonkamer",
+         "eyebrow": {"nl": "Het huis", "en": "The house", "es": "La casa"},
+         "title": {"nl": "Ruimte om thuis te komen", "en": "Room to feel at home", "es": "Espacio para sentirse en casa"},
+         "text": {
+            "nl": "Een gelijkvloers huis van baksteen en hout, met een ruime woon- en eetkamer die via grote glazen deuren uitkomt op het overdekte terras. Ervoor ligt een grote grastuin: ruimte voor de kinderen om te rennen, en voor jou om met een kop koffie van het uitzicht te genieten.",
+            "en": "A single-storey house of brick and wood, with a spacious living and dining room opening through large glass doors onto the covered terrace. In front lies a big lawn: room for the kids to run, and for you to enjoy the view with a cup of coffee.",
+            "es": "Una casa de una planta, de ladrillo y madera, con una amplia sala y comedor que se abre con grandes puertas de vidrio a la terraza cubierta. Delante, un gran jardín: espacio para que los niños corran y para que usted disfrute de la vista con un café."},
+         "link": ("house.html", {"nl": "Bekijk het huis", "en": "See the house", "es": "Ver la casa"})},
+        {"img": "uitzicht",
+         "eyebrow": {"nl": "De omgeving", "en": "The area", "es": "Los alrededores"},
+         "title": {"nl": "Avontuur om de hoek", "en": "Adventure around the corner", "es": "Aventura a la vuelta de la esquina"},
+         "text": {
+            "nl": "In een half uur loop je door de koloniale straatjes van Cuenca, in een uur sta je tussen de meren van Nationaal Park Cajas. Warmwaterbronnen, Inca-ruïnes, kleurrijke markten en ambachtelijke dorpjes: hier raak je niet snel uitgekeken.",
+            "en": "Within half an hour you're strolling the colonial streets of Cuenca; within an hour you're among the lakes of Cajas National Park. Hot springs, Inca ruins, colourful markets and craft villages: you won't run out of things to discover.",
+            "es": "En media hora estará paseando por las calles coloniales de Cuenca; en una hora, entre las lagunas del Parque Nacional Cajas. Aguas termales, ruinas incas, mercados llenos de color y pueblos artesanales: siempre habrá algo por descubrir."},
+         "link": ("trips.html", {"nl": "Ontdek de ervaringen", "en": "Discover the experiences", "es": "Descubra las experiencias"})},
+    ],
+    "themes_eyebrow": {"nl": "Ervaringen", "en": "Experiences", "es": "Experiencias"},
+    "themes_title": {"nl": "Wat ga jij beleven?", "en": "What will you experience?", "es": "¿Qué va a vivir?"},
+}
+
+THEMES = [
+    {"id": "natuur", "img": "uitzicht", "icon": "🏞️",
+     "eyebrow": {"nl": "Natuur & wandelen", "en": "Nature & hiking", "es": "Naturaleza y caminatas"},
+     "title": {"nl": "Hoog in de Andes", "en": "High in the Andes", "es": "En lo alto de los Andes"},
+     "text": {"nl": "Trek je wandelschoenen aan: rond Cuenca vind je ruige hoogvlaktes, glasheldere meren en watervallen, op korte afstand van het huis.",
+              "en": "Lace up your boots: around Cuenca you'll find rugged highlands, crystal-clear lakes and waterfalls, all within a short drive of the house.",
+              "es": "Póngase las botas: alrededor de Cuenca hay páramos, lagunas cristalinas y cascadas, a poca distancia de la casa."},
+     "items": {"nl": ["Wandelen langs de meren van Nationaal Park Cajas", "De waterval El Chorro de Girón", "Zonsondergang bij de Mirador de Turi"],
+               "en": ["Hiking among the lakes of Cajas National Park", "The El Chorro de Girón waterfall", "Sunset at the Mirador de Turi"],
+               "es": ["Caminatas entre las lagunas del Parque Nacional Cajas", "La cascada El Chorro de Girón", "Atardecer en el Mirador de Turi"]}},
+    {"id": "cultuur", "img": None, "icon": "⛪", "tone": "sky",
+     "eyebrow": {"nl": "Cultuur & geschiedenis", "en": "Culture & history", "es": "Cultura e historia"},
+     "title": {"nl": "Koloniale pracht en Inca-erfgoed", "en": "Colonial splendour and Inca heritage", "es": "Esplendor colonial y herencia inca"},
+     "text": {"nl": "Van de blauwe koepels van de kathedraal tot de Zonnetempel van Ingapirca: de geschiedenis van Ecuador ligt hier voor het oprapen.",
+              "en": "From the cathedral's blue domes to the Temple of the Sun at Ingapirca: Ecuador's history is all around you here.",
+              "es": "De las cúpulas azules de la catedral al Templo del Sol de Ingapirca: la historia del Ecuador está por todas partes."},
+     "items": {"nl": ["Het historische centrum van Cuenca (UNESCO-werelderfgoed)", "De Inca-ruïnes van Ingapirca", "Een werkplaats van panamahoeden bezoeken"],
+               "en": ["Cuenca's historic centre (UNESCO World Heritage)", "The Inca ruins of Ingapirca", "Visiting a Panama hat workshop"],
+               "es": ["El centro histórico de Cuenca (Patrimonio de la Humanidad)", "Las ruinas incas de Ingapirca", "Visitar un taller de sombreros de paja toquilla"]}},
+    {"id": "proeven", "img": None, "icon": "🌽", "tone": "terracotta",
+     "eyebrow": {"nl": "Markten & proeven", "en": "Markets & flavours", "es": "Mercados y sabores"},
+     "title": {"nl": "Eten zoals de locals", "en": "Eat like a local", "es": "Comer como un local"},
+     "text": {"nl": "Geroosterd varken op de markt, mote pillo bij het ontbijt en verse sappen van vruchten die je nog nooit hebt geproefd.",
+              "en": "Roast pork at the market, mote pillo for breakfast and fresh juices from fruits you've never tasted before.",
+              "es": "Hornado en el mercado, mote pillo en el desayuno y jugos de frutas que nunca ha probado."},
+     "items": {"nl": ["De markten in het centrum van Cuenca", "Ambachten en zilverwerk in Gualaceo en Chordeleg", "Tien gerechten die je moet proeven"],
+               "en": ["The markets in central Cuenca", "Crafts and silverwork in Gualaceo and Chordeleg", "Ten dishes you have to try"],
+               "es": ["Los mercados del centro de Cuenca", "Artesanías y filigrana en Gualaceo y Chordeleg", "Diez platos que debe probar"]},
+     "link": ("food.html", {"nl": "Naar de eetgids", "en": "To the food guide", "es": "Ver la guía gastronómica"})},
+    {"id": "ontspannen", "img": "raam-uitzicht", "icon": "♨️",
+     "eyebrow": {"nl": "Ontspannen", "en": "Relax", "es": "Relajarse"},
+     "title": {"nl": "Langzaam aan", "en": "Slow down", "es": "Sin prisa"},
+     "text": {"nl": "Soms is niets doen het mooiste uitstapje. Een boek op het terras, de wolken die over de bergen trekken, en 's middags een warm bad in Baños.",
+              "en": "Sometimes doing nothing is the best outing. A book on the terrace, clouds drifting over the mountains, and an afternoon in the warm pools of Baños.",
+              "es": "A veces no hacer nada es la mejor excursión. Un libro en la terraza, las nubes sobre las montañas y una tarde en las aguas termales de Baños."},
+     "items": {"nl": ["De warmwaterbronnen van Baños", "Lezen op het overdekte terras", "Een warme canelazo bij zonsondergang"],
+               "en": ["The hot springs of Baños", "Reading on the covered terrace", "A warm canelazo at sunset"],
+               "es": ["Las aguas termales de Baños", "Leer en la terraza cubierta", "Un canelazo caliente al atardecer"]}},
+    {"id": "kinderen", "img": "huis-tuin", "icon": "⚽",
+     "eyebrow": {"nl": "Met kinderen", "en": "With children", "es": "Con niños"},
+     "title": {"nl": "Ruimte om te spelen", "en": "Room to play", "es": "Espacio para jugar"},
+     "text": {"nl": "Een grote grastuin om te voetballen, en uitstapjes die ook voor kleine beentjes te doen zijn.",
+              "en": "A big lawn for football, and outings that little legs can manage too.",
+              "es": "Un gran jardín para jugar al fútbol y paseos aptos también para los más pequeños."},
+     "items": {"nl": ["Voetballen en spelen in de tuin", "Een korte wandeling naar de waterval van Girón", "Spetteren in de warme baden van Baños"],
+               "en": ["Football and games in the garden", "A short walk to the Girón waterfall", "Splashing in the warm pools of Baños"],
+               "es": ["Fútbol y juegos en el jardín", "Una caminata corta a la cascada de Girón", "Chapotear en las piscinas termales de Baños"]}},
+]
+
+TRIPS_PAGE = {
+    "title": {"nl": "Ervaringen", "en": "Experiences", "es": "Experiencias"},
+    "intro": {
+        "nl": "Of je nu komt voor de natuur, de cultuur, het eten of gewoon de rust: vanuit Casa Cuenca ligt het allemaal binnen handbereik. Een paar ideeën om je verblijf mee te vullen.",
+        "en": "Whether you come for nature, culture, food or simply the peace and quiet: from Casa Cuenca it's all within reach. A few ideas to fill your stay.",
+        "es": "Ya sea por la naturaleza, la cultura, la comida o simplemente la tranquilidad: desde Casa Cuenca todo está al alcance. Algunas ideas para su estadía.",
+    },
+    "all_eyebrow": {"nl": "Overzicht", "en": "Overview", "es": "Resumen"},
+    "all_title": {"nl": "Alle uitstapjes op een rij", "en": "All trips at a glance", "es": "Todas las excursiones"},
+}
+
+HOUSE_STORIES = [
+    {"img": "woonkamer",
+     "eyebrow": {"nl": "Woon- en eetkamer", "en": "Living & dining", "es": "Sala y comedor"},
+     "title": {"nl": "Het hart van het huis", "en": "The heart of the house", "es": "El corazón de la casa"},
+     "text": {"nl": "Onder een plafond van houten balken eet je aan de lange tafel, en zit je 's avonds samen in de zithoek. Grote glazen deuren zetten de woonkamer open naar het terras en het uitzicht.",
+              "en": "Beneath a ceiling of wooden beams you dine at the long table and gather in the lounge in the evening. Large glass doors open the living room onto the terrace and the view.",
+              "es": "Bajo un techo de vigas de madera se come en la mesa larga y por la noche se reúne en la sala. Grandes puertas de vidrio abren la sala a la terraza y a la vista."}},
+    {"img": "slaapkamer",
+     "eyebrow": {"nl": "Slapen", "en": "Sleeping", "es": "Dormir"},
+     "title": {"nl": "Drie slaapkamers, twee badkamers", "en": "Three bedrooms, two bathrooms", "es": "Tres dormitorios, dos baños"},
+     "text": {"nl": f"Er is plek voor maximaal {MAX_GUESTS} gasten, verdeeld over drie slaapkamers. Door de grote ramen kijk je ook vanuit bed over de bergen. De nachten zijn hier koel: ideaal om onder een warm dekbed te slapen.",
+              "en": f"There's room for up to {MAX_GUESTS} guests across three bedrooms. Thanks to the large windows you can see the mountains even from bed. Nights here are cool: perfect for sleeping under a warm duvet.",
+              "es": f"Hay espacio para hasta {MAX_GUESTS} huéspedes en tres dormitorios. Gracias a los grandes ventanales se ven las montañas incluso desde la cama. Las noches son frescas: ideales para dormir bien abrigado."}},
+    {"img": "huis-tuin",
+     "eyebrow": {"nl": "Buiten", "en": "Outdoors", "es": "Afuera"},
+     "title": {"nl": "Terras, tuin en ruimte", "en": "Terrace, garden and space", "es": "Terraza, jardín y espacio"},
+     "text": {"nl": "Het overdekte terras is de mooiste plek van het huis, ook als er een bui overtrekt. Daarvoor ligt een grote grastuin, en je parkeert de auto op eigen terrein.",
+              "en": "The covered terrace is the best spot in the house, even when a shower passes. In front of it lies a big lawn, and there's private parking for your car.",
+              "es": "La terraza cubierta es el mejor rincón de la casa, incluso cuando pasa un chubasco. Delante hay un amplio jardín y estacionamiento privado."}},
+]
+
+
+def stats_row(lang):
+    return '<dl class="stats">' + "".join(
+        f'<div><dt>{n}</dt><dd>{l}</dd></div>' for n, l in STATS[lang]) + '</dl>'
+
+
+def story(lang, eyebrow, title, text, img=None, link=None, items=None, icon="", tone="sky", sid=None, reverse=False):
+    if img:
+        media = f'<div class="story-media"><img src="../images/{img}.jpg" alt="{escape(title)}" loading="lazy"></div>'
+    else:
+        media = f'<div class="story-media panel panel-{tone}" aria-hidden="true"><span>{icon}</span></div>'
+    lst = ('<ul class="story-list">' + "".join(f"<li>{i}</li>" for i in items) + '</ul>') if items else ""
+    btn = f'<a class="text-link" href="{link[0]}">{link[1][lang]} →</a>' if link else ""
+    idattr = f' id="{sid}"' if sid else ""
+    rev = " reverse" if reverse else ""
+    return f"""<section class="story{rev}"{idattr}>
+  {media}
+  <div class="story-text">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2>{title}</h2>
+    <p>{text}</p>
+    {lst}{btn}
+  </div>
+</section>"""
+
+
 def build_index(lang):
-    cards = "".join(f'<div class="card"><h3>{h}</h3><p>{p}</p></div>' for h, p in T["home_cards"][lang])
-    body = f'''<section class="hero" style="background-image:url('../images/hero.jpg')">
+    stories = "".join(
+        story(lang, st["eyebrow"][lang], st["title"][lang], st["text"][lang], img=st["img"], link=st["link"], reverse=i % 2 == 1)
+        for i, st in enumerate(HOME["stories"]))
+    tiles = "".join(f'<a class="theme-tile" href="trips.html#{t["id"]}"><span class="ti">{t["icon"]}</span>'
+                    f'<span class="eyebrow">{t["eyebrow"][lang]}</span><strong>{t["title"][lang]}</strong></a>'
+                    for t in THEMES)
+    body = f"""<section class="hero" style="background-image:url('../images/hero.jpg')">
   <div class="hero-inner">
+    <p class="eyebrow light">{HOME["hero_eyebrow"][lang]}</p>
     <h1>Casa Cuenca</h1>
-    <p>{T["tagline"][lang]}</p>
-    <a class="btn" href="house.html">{T["hero_cta"][lang]}</a>
+    <p>{HOME["hero_text"][lang]}</p>
+    <a class="btn" href="book.html">{T["nav_cta"][lang]}</a>
+    <a class="btn btn-ghost" href="house.html">{T["hero_cta"][lang]}</a>
   </div>
 </section>
-<section class="wrap intro">
-  <h2>{T["home_intro_title"][lang]}</h2>
-  <p class="lead">{T["home_intro"][lang]}</p>
-  <div class="cards">{cards}</div>
-</section>
-<section class="split">
-  <img src="../images/woonkamer.jpg" alt="{dict(GALLERY)["woonkamer"][lang]}" loading="lazy">
-  <img src="../images/raam-uitzicht.jpg" alt="{dict(GALLERY)["raam-uitzicht"][lang]}" loading="lazy">
-</section>
-<section class="wrap">
-  <h2>{T["home_trips_title"][lang]}</h2>
-  <div class="trips">{trip_cards(lang, [TRIPS[0], TRIPS[4], TRIPS[7]])}</div>
-  <p class="center"><a class="btn btn-outline" href="trips.html">{T["home_trips_cta"][lang]}</a></p>
+<div class="stats-band">{stats_row(lang)}</div>
+<div class="stories">{stories}</div>
+<section class="wrap themes-teaser">
+  <p class="eyebrow center">{HOME["themes_eyebrow"][lang]}</p>
+  <h2 class="center">{HOME["themes_title"][lang]}</h2>
+  <div class="theme-tiles">{tiles}</div>
 </section>
 <section class="price-band">
   <p><strong>${PRICE_PER_NIGHT}</strong> {T["per_night"][lang]} · {T["price_notes"][lang][0]}</p>
   <a class="btn" href="book.html">{T["book_cta"][lang]}</a>
 </section>
-{reviews_section(lang)}'''
-    return page_shell(lang, "index", "Casa Cuenca", body, T["tagline"][lang])
+{reviews_section(lang)}"""
+    return page_shell(lang, "index", "Casa Cuenca", body, HOME["hero_text"][lang])
 
 
 def build_house(lang):
     feats = "".join(f"<li>{f}</li>" for f in T["house_features"][lang])
-    gal = "".join(f'''<figure><a href="../images/{n}.jpg" data-caption="{escape(c[lang])}"><img src="../images/{n}-klein.jpg" alt="{escape(c[lang])}" loading="lazy"></a><figcaption>{c[lang]}</figcaption></figure>'''
+    gal = "".join(f'<figure><a href="../images/{n}.jpg" data-caption="{escape(c[lang])}"><img src="../images/{n}-klein.jpg" alt="{escape(c[lang])}" loading="lazy"></a><figcaption>{c[lang]}</figcaption></figure>'
                   for n, c in GALLERY)
-    body = f'''<section class="page-head" style="background-image:url('../images/huis-zijkant.jpg')"><h1>{T["house_title"][lang]}</h1></section>
-<section class="wrap house-intro">
-  <p class="lead">{T["house_intro"][lang]}</p>
-  <div class="features"><h2>{T["house_features_title"][lang]}</h2><ul>{feats}</ul></div>
-</section>
+    stories = "".join(story(lang, st["eyebrow"][lang], st["title"][lang], st["text"][lang], img=st["img"], reverse=i % 2 == 1)
+                      for i, st in enumerate(HOUSE_STORIES))
+    body = f"""<section class="page-head" style="background-image:url('../images/huis-zijkant.jpg')"><div><p class="eyebrow light">Casa Cuenca</p><h1>{T["house_title"][lang]}</h1></div></section>
+<div class="stats-band">{stats_row(lang)}</div>
+<section class="wrap narrow"><p class="lead">{T["house_intro"][lang]}</p></section>
+<div class="stories">{stories}</div>
 <section class="wrap">
-  <h2>{T["gallery_title"][lang]}</h2>
+  <div class="features wide"><p class="eyebrow">{T["house_features_title"][lang]}</p><ul>{feats}</ul></div>
+</section>
+<section class="wrap tight">
+  <p class="eyebrow">{T["gallery_title"][lang]}</p>
   <div class="gallery">{gal}</div>
-</section>'''
+</section>"""
     return page_shell(lang, "house", T["house_title"][lang], body, T["house_intro"][lang][:155])
 
 
 def build_trips(lang):
-    body = f'''<section class="page-head" style="background-image:url('../images/uitzicht.jpg')"><h1>{T["trips_title"][lang]}</h1></section>
-<section class="wrap">
-  <p class="lead">{T["trips_intro"][lang]}</p>
+    stories = "".join(
+        story(lang, t["eyebrow"][lang], t["title"][lang], t["text"][lang], img=t["img"], link=t.get("link"),
+              items=t["items"][lang], icon=t["icon"], tone=t.get("tone", "sky"), sid=t["id"], reverse=i % 2 == 1)
+        for i, t in enumerate(THEMES))
+    body = f"""<section class="page-head" style="background-image:url('../images/uitzicht.jpg')"><div><p class="eyebrow light">Cuenca · Azuay · Ecuador</p><h1>{TRIPS_PAGE["title"][lang]}</h1></div></section>
+<section class="wrap narrow"><p class="lead">{TRIPS_PAGE["intro"][lang]}</p></section>
+<div class="stories">{stories}</div>
+<section class="wrap" id="alle">
+  <p class="eyebrow">{TRIPS_PAGE["all_eyebrow"][lang]}</p>
+  <h2>{TRIPS_PAGE["all_title"][lang]}</h2>
+  <p>{T["trips_intro"][lang]}</p>
   <div class="trips">{trip_cards(lang, TRIPS)}</div>
-</section>'''
-    return page_shell(lang, "trips", T["trips_title"][lang], body, T["trips_intro"][lang][:155])
+</section>"""
+    return page_shell(lang, "trips", TRIPS_PAGE["title"][lang], body, TRIPS_PAGE["intro"][lang][:155])
 
 
 def build_contact(lang):
