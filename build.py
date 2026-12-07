@@ -237,8 +237,6 @@ def page_shell(lang, page, title, body, desc):
 <title>{escape(full_title)}</title>
 <meta name="description" content="{escape(desc)}">
 {alts}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="page-{page}">
@@ -247,7 +245,7 @@ def page_shell(lang, page, title, body, desc):
 {body}
 </main>
 <footer class="foot">
-  <p>Casa Cuenca · {T["location"][lang]}</p>
+  <p>Casa Cuenca · {T["location"][lang]} · <a href="privacy.html">{PRIVACY["footer_link"][lang]}</a></p>
 </footer>
 {whatsapp_button(lang)}
 <div class="lightbox" hidden><button class="lb-close" aria-label="{T["close"][lang]}">×</button><img alt=""><p class="lb-cap"></p></div>
@@ -291,7 +289,7 @@ def contact_form(lang):
   <p class="form-error" role="alert" hidden></p>
   <label>{T["f_msg"][lang]}<textarea name="bericht" rows="5"></textarea></label>
   <button class="btn" type="submit">{T["f_send"][lang]}</button>
-  <p class="form-note">{T["f_note"][lang]}</p>
+  <p class="form-note">{T["f_note"][lang]} {PRIVACY["form_consent"][lang]}</p>
 </form>'''
 
 
@@ -411,6 +409,60 @@ def build_book(lang):
     return page_shell(lang, "book", T["book_title"][lang], body, f"${PRICE_PER_NIGHT} {T['per_night'][lang]} · {T['price_notes'][lang][0]}")
 
 
+PRIVACY = {
+    "title": {"nl": "Privacyverklaring", "en": "Privacy statement", "es": "Política de privacidad"},
+    "updated": {"nl": "Laatst bijgewerkt: 7 december 2026", "en": "Last updated: 7 December 2026", "es": "Última actualización: 7 de diciembre de 2026"},
+    "sections": {
+        "nl": [
+            ("Wie zijn wij?", f"Casa Cuenca is een vakantiehuis in de omgeving van Cuenca, Ecuador, dat wij privé verhuren. Wij zijn verantwoordelijk voor de verwerking van je persoonsgegevens via deze website. Je bereikt ons via <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+            ("Welke gegevens verzamelen we?", "Alleen de gegevens die je zelf invult in het contact- of reserveringsformulier: je naam, e-mailadres, gewenste aankomst- en vertrekdatum, het aantal gasten en je bericht. Stuur je ons een e-mail of WhatsApp-bericht, dan ontvangen we ook de gegevens die je daarin deelt."),
+            ("Waarvoor gebruiken we ze?", "Uitsluitend om je vraag te beantwoorden en, als je wilt boeken, om je reservering af te handelen. De grondslag is je verzoek om contact of de uitvoering van een (toekomstige) overeenkomst. We gebruiken je gegevens niet voor reclame en verkopen ze nooit aan anderen."),
+            ("Wie verwerken de gegevens nog meer?", "Het formulier wordt verstuurd via de dienst FormSubmit (formsubmit.co), die het bericht doorstuurt naar ons e-mailadres. De website zelf draait op GitHub Pages van GitHub, Inc.; GitHub kan voor beveiliging technische gegevens zoals je IP-adres vastleggen. Beide partijen zijn gevestigd in de Verenigde Staten. Gebruik je de WhatsApp-knop, dan geldt daarnaast het privacybeleid van WhatsApp."),
+            ("Cookies en statistieken", "Deze website gebruikt geen cookies, geen advertenties en geen bezoekersstatistieken. Ook de lettertypes worden vanaf deze website zelf geladen, niet via Google."),
+            ("Hoe lang bewaren we je gegevens?", "Niet langer dan nodig: berichten zonder boeking verwijderen we binnen een jaar, gegevens van een boeking bewaren we zolang dat voor de afhandeling of wettelijk nodig is."),
+            ("Jouw rechten", "Je hebt het recht om je gegevens in te zien, te laten corrigeren of verwijderen, en om bezwaar te maken tegen het gebruik ervan. Stuur daarvoor een e-mail naar het adres hierboven. Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de toezichthouder in je land, in Nederland de Autoriteit Persoonsgegevens."),
+            ("Welke wetten gelden?", "Wij houden ons aan de Algemene Verordening Gegevensbescherming (AVG) van de Europese Unie en aan de Ecuadoraanse wet op de bescherming van persoonsgegevens (Ley Orgánica de Protección de Datos Personales)."),
+        ],
+        "en": [
+            ("Who are we?", f"Casa Cuenca is a holiday home in the Cuenca area, Ecuador, which we rent out privately. We are responsible for the processing of your personal data through this website. You can reach us at <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+            ("What data do we collect?", "Only the data you enter yourself in the contact or booking form: your name, email address, preferred arrival and departure dates, number of guests and your message. If you send us an email or WhatsApp message, we also receive the data you share there."),
+            ("What do we use it for?", "Only to answer your question and, if you want to book, to handle your reservation. The legal basis is your request for contact or the performance of a (future) agreement. We do not use your data for advertising and never sell it to anyone."),
+            ("Who else processes the data?", "The form is sent via the service FormSubmit (formsubmit.co), which forwards the message to our email address. The website itself runs on GitHub Pages by GitHub, Inc.; GitHub may log technical data such as your IP address for security purposes. Both are based in the United States. If you use the WhatsApp button, WhatsApp's privacy policy also applies."),
+            ("Cookies and statistics", "This website uses no cookies, no advertising and no visitor statistics. The fonts are also loaded from this website itself, not from Google."),
+            ("How long do we keep your data?", "No longer than necessary: messages that do not lead to a booking are deleted within a year; booking data is kept as long as needed to handle the stay or as required by law."),
+            ("Your rights", "You have the right to access, correct or delete your data, and to object to its use. To do so, send an email to the address above. If you are not satisfied with how we handle your data, you can file a complaint with the data protection authority in your country."),
+            ("Which laws apply?", "We comply with the European Union's General Data Protection Regulation (GDPR) and Ecuador's personal data protection law (Ley Orgánica de Protección de Datos Personales)."),
+        ],
+        "es": [
+            ("¿Quiénes somos?", f"Casa Cuenca es una casa vacacional en los alrededores de Cuenca, Ecuador, que alquilamos de forma privada. Somos responsables del tratamiento de sus datos personales a través de este sitio web. Puede contactarnos en <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+            ("¿Qué datos recopilamos?", "Solo los datos que usted ingresa en el formulario de contacto o de reserva: su nombre, correo electrónico, fechas de llegada y salida, número de huéspedes y su mensaje. Si nos escribe por correo o WhatsApp, también recibimos los datos que comparta allí."),
+            ("¿Para qué los usamos?", "Únicamente para responder a su consulta y, si desea reservar, para gestionar su reserva. La base legal es su solicitud de contacto o la ejecución de un (futuro) contrato. No usamos sus datos para publicidad y nunca los vendemos a terceros."),
+            ("¿Quién más trata los datos?", "El formulario se envía a través del servicio FormSubmit (formsubmit.co), que reenvía el mensaje a nuestro correo. El sitio web funciona en GitHub Pages de GitHub, Inc.; GitHub puede registrar datos técnicos como su dirección IP por motivos de seguridad. Ambos están establecidos en Estados Unidos. Si usa el botón de WhatsApp, también se aplica la política de privacidad de WhatsApp."),
+            ("Cookies y estadísticas", "Este sitio no utiliza cookies, publicidad ni estadísticas de visitantes. Las fuentes tipográficas también se cargan desde este mismo sitio, no desde Google."),
+            ("¿Cuánto tiempo guardamos sus datos?", "No más de lo necesario: los mensajes que no terminan en una reserva se eliminan en un plazo de un año; los datos de una reserva se conservan el tiempo necesario para gestionarla o según lo exija la ley."),
+            ("Sus derechos", "Tiene derecho a acceder, rectificar o eliminar sus datos, y a oponerse a su uso. Para ello, escríbanos al correo indicado arriba. Si no está conforme con el tratamiento de sus datos, puede presentar un reclamo ante la autoridad de protección de datos de su país; en Ecuador, la Superintendencia de Protección de Datos Personales."),
+            ("¿Qué leyes se aplican?", "Cumplimos con la Ley Orgánica de Protección de Datos Personales del Ecuador y con el Reglamento General de Protección de Datos (RGPD) de la Unión Europea."),
+        ],
+    },
+    "footer_link": {"nl": "Privacyverklaring", "en": "Privacy", "es": "Privacidad"},
+    "form_consent": {
+        "nl": "Door te versturen ga je akkoord met onze <a href=\"privacy.html\">privacyverklaring</a>.",
+        "en": "By sending, you agree to our <a href=\"privacy.html\">privacy statement</a>.",
+        "es": "Al enviar, acepta nuestra <a href=\"privacy.html\">política de privacidad</a>.",
+    },
+}
+
+
+def build_privacy(lang):
+    secs = "".join(f"<h2>{h}</h2><p>{p}</p>" for h, p in PRIVACY["sections"][lang])
+    body = f'''<section class="wrap privacy">
+  <h1>{PRIVACY["title"][lang]}</h1>
+  <p class="updated">{PRIVACY["updated"][lang]}</p>
+  {secs}
+</section>'''
+    return page_shell(lang, "privacy", PRIVACY["title"][lang], body, PRIVACY["title"][lang] + " · Casa Cuenca")
+
+
 def build_thanks(lang):
     body = f'''<section class="wrap thanks">
   <h1>{T["thanks_title"][lang]}</h1>
@@ -442,7 +494,8 @@ if(["nl","en","es"].indexOf(l)<0)l="en";location.replace(l+"/index.html");})();
 
 if __name__ == "__main__":
     builders = {"index": build_index, "house": build_house, "trips": build_trips,
-                "book": build_book, "contact": build_contact, "thanks": build_thanks}
+                "book": build_book, "contact": build_contact, "thanks": build_thanks,
+                "privacy": build_privacy}
     for lang in LANGS:
         d = ROOT / lang
         d.mkdir(exist_ok=True)

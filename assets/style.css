@@ -1,3 +1,8 @@
+@font-face{font-family:Fraunces;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
 :root{
   --terracotta:#b4532a;
   --terracotta-dark:#8f3f1e;
@@ -163,3 +168,10 @@ a{color:var(--terracotta)}
   .book{grid-template-columns:1fr}
   .booking-form .row,.booking-form .row.three{grid-template-columns:1fr}
 }
+
+/* privacy */
+.privacy{max-width:780px}
+.privacy h1{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:.2rem}
+.privacy h2{font-size:1.25rem;margin:2rem 0 .4rem}
+.privacy .updated{color:var(--muted);font-size:.9rem;margin-top:0}
+.foot a{color:#fff}
