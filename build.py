@@ -9,7 +9,7 @@ from html import escape
 ROOT = Path(__file__).parent
 LANGS = ["nl", "en", "es"]
 LANG_NAMES = {"nl": "Nederlands", "en": "English", "es": "Español"}
-PAGES = ["index", "house", "trips", "book", "contact"]
+PAGES = ["index", "house", "trips", "food", "book", "contact"]
 SITE_URL = "https://timwillemsen1987.github.io/CasaCuenca"
 
 # Contactgegevens: vul hier je e-mailadres in (leeg = er staat "volgt binnenkort").
@@ -206,6 +206,9 @@ T = {
     "book_cta": {"nl": "Prijzen & beschikbaarheid", "en": "Rates & availability", "es": "Precios y disponibilidad"},
 }
 T["nav"]["nl"]["book"] = "Prijzen"
+T["nav"]["nl"]["food"] = "Eten"
+T["nav"]["en"]["food"] = "Food"
+T["nav"]["es"]["food"] = "Comida"
 T["nav"]["en"]["book"] = "Rates"
 T["nav"]["es"]["book"] = "Precios"
 
@@ -409,6 +412,66 @@ def build_book(lang):
     return page_shell(lang, "book", T["book_title"][lang], body, f"${PRICE_PER_NIGHT} {T['per_night'][lang]} · {T['price_notes'][lang][0]}")
 
 
+
+FOOD_INTRO = {
+    "nl": "De keuken van de Andes is stevig, eerlijk en vol mais, aardappels en verse kazen. Op de markten van Cuenca eet je voor een paar dollar als een local. Dit moet je zeker proberen:",
+    "en": "Andean cooking is hearty and honest, full of corn, potatoes and fresh cheese. At Cuenca's markets you can eat like a local for a few dollars. Make sure to try these:",
+    "es": "La cocina andina es abundante y sencilla, llena de maíz, papas y quesos frescos. En los mercados de Cuenca se come como un local por pocos dólares. No deje de probar:",
+}
+FOOD = [
+    {"icon": "🌽", "time": {"nl": "Typisch Cuenca", "en": "Typical of Cuenca", "es": "Típico de Cuenca"},
+     "title": {"nl": "Mote pillo", "en": "Mote pillo", "es": "Mote pillo"},
+     "text": {"nl": "Grote witte maiskorrels (mote), gebakken met ei, ui en kruiden. Hét ontbijt van Cuenca, vaak met een kop koffie.",
+              "en": "Large white hominy kernels (mote) fried with egg, onion and herbs. Cuenca's signature breakfast, often with a cup of coffee.",
+              "es": "Mote salteado con huevo, cebolla y hierbas. El desayuno cuencano por excelencia, acompañado de un café."}},
+    {"icon": "🐖", "time": {"nl": "Op de markt", "en": "At the market", "es": "En el mercado"},
+     "title": {"nl": "Hornado", "en": "Hornado", "es": "Hornado"},
+     "text": {"nl": "Een heel varken, urenlang in de oven geroosterd, met knapperige huid. Geserveerd met mote, aardappelkoekjes en salade. Probeer het op een van de markten in het centrum.",
+              "en": "A whole pig slow-roasted for hours until the skin is crispy. Served with mote, potato patties and salad. Try it at one of the markets in the centre.",
+              "es": "Cerdo entero asado al horno durante horas, con la piel crujiente. Se sirve con mote, llapingachos y ensalada. Pruébelo en uno de los mercados del centro."}},
+    {"icon": "🥔", "time": {"nl": "Bijgerecht", "en": "Side dish", "es": "Acompañante"},
+     "title": {"nl": "Llapingachos", "en": "Llapingachos", "es": "Llapingachos"},
+     "text": {"nl": "Gebakken aardappelkoekjes met een vulling van gesmolten kaas, vaak met pindasaus, een gebakken ei en worstje.",
+              "en": "Fried potato patties filled with melted cheese, often served with peanut sauce, a fried egg and sausage.",
+              "es": "Tortillas de papa rellenas de queso, a menudo con salsa de maní, huevo frito y chorizo."}},
+    {"icon": "🍲", "time": {"nl": "Soep", "en": "Soup", "es": "Sopa"},
+     "title": {"nl": "Locro de papa", "en": "Locro de papa", "es": "Locro de papa"},
+     "text": {"nl": "Romige aardappelsoep met kaas, gegarneerd met plakjes avocado. Precies goed op een frisse avond in de bergen.",
+              "en": "Creamy potato soup with cheese, topped with slices of avocado. Just right on a cool mountain evening.",
+              "es": "Sopa cremosa de papa con queso, servida con aguacate. Ideal para una noche fresca en la sierra."}},
+    {"icon": "🫔", "time": {"nl": "Bij de koffie", "en": "With coffee", "es": "Con el café"},
+     "title": {"nl": "Humitas en tamales", "en": "Humitas and tamales", "es": "Humitas y tamales"},
+     "text": {"nl": "Pakketjes van gemalen mais, gestoomd in maisbladeren. Humitas zijn zacht en een tikje zoet; tamales zijn hartiger, met vlees of kip.",
+              "en": "Parcels of ground corn steamed in corn husks. Humitas are soft and slightly sweet; tamales are more savoury, with meat or chicken.",
+              "es": "Masa de maíz cocida al vapor en hojas de choclo. Las humitas son suaves y algo dulces; los tamales, más salados, con carne o pollo."}},
+    {"icon": "🥟", "time": {"nl": "Snack", "en": "Snack", "es": "Bocadillo"},
+     "title": {"nl": "Empanadas de viento", "en": "Empanadas de viento", "es": "Empanadas de viento"},
+     "text": {"nl": "Grote, luchtige gefrituurde empanadas met kaas, bestrooid met suiker. Zoet en zout tegelijk, en heerlijk met warme chocolademelk.",
+              "en": "Large, puffy fried empanadas filled with cheese and sprinkled with sugar. Sweet and salty at once, and great with hot chocolate.",
+              "es": "Empanadas grandes y esponjosas, fritas, rellenas de queso y espolvoreadas con azúcar. Dulces y saladas a la vez."}},
+    {"icon": "🦐", "time": {"nl": "Van de kust", "en": "From the coast", "es": "De la costa"},
+     "title": {"nl": "Ceviche", "en": "Ceviche", "es": "Ceviche"},
+     "text": {"nl": "De Ecuadoraanse versie is anders dan de Peruaanse: garnalen in een frisse saus van limoen en tomaat, gegeten met popcorn of bakbanaanchips.",
+              "en": "The Ecuadorian version differs from Peru's: shrimp in a fresh lime and tomato sauce, eaten with popcorn or plantain chips.",
+              "es": "El ceviche ecuatoriano: camarones en una salsa fresca de limón y tomate, servido con canguil o chifles."}},
+    {"icon": "🐹", "time": {"nl": "Voor de durfal", "en": "For the adventurous", "es": "Para los valientes"},
+     "title": {"nl": "Cuy", "en": "Cuy", "es": "Cuy asado"},
+     "text": {"nl": "Geroosterde cavia: een eeuwenoude feestdelicatesse in de Andes. Niet voor iedereen, maar wel echt Ecuadoraans.",
+              "en": "Roasted guinea pig: a centuries-old festive delicacy in the Andes. Not for everyone, but truly Ecuadorian.",
+              "es": "Un plato festivo andino con siglos de tradición. No es para todos, pero es auténticamente ecuatoriano."}},
+    {"icon": "🍹", "time": {"nl": "Drinken", "en": "Drinks", "es": "Bebidas"},
+     "title": {"nl": "Verse sappen en canelazo", "en": "Fresh juices and canelazo", "es": "Jugos naturales y canelazo"},
+     "text": {"nl": "Proef sappen van onbekende vruchten als naranjilla, tomate de árbol en maracuyá. 's Avonds warm je op met canelazo: warme kaneeldrank, vaak met een scheutje suikerrietsterkedrank.",
+              "en": "Try juices from unfamiliar fruits such as naranjilla, tree tomato and passion fruit. In the evening, warm up with canelazo: a hot cinnamon drink, often with a splash of sugarcane spirit.",
+              "es": "Pruebe jugos de naranjilla, tomate de árbol o maracuyá. Por la noche, un canelazo caliente de canela, a menudo con un toque de aguardiente."}},
+    {"icon": "🍫", "time": {"nl": "Om mee te nemen", "en": "To take home", "es": "Para llevar"},
+     "title": {"nl": "Ecuadoraanse chocolade", "en": "Ecuadorian chocolate", "es": "Chocolate ecuatoriano"},
+     "text": {"nl": "Ecuador is beroemd om zijn fijne cacao. Repen van lokale merken zijn een perfect cadeautje voor thuis.",
+              "en": "Ecuador is famous for its fine cacao. Bars from local brands make a perfect gift to take home.",
+              "es": "Ecuador es famoso por su cacao fino de aroma. Una barra de chocolate local es el regalo perfecto."}},
+]
+
+
 PRIVACY = {
     "title": {"nl": "Privacyverklaring", "en": "Privacy statement", "es": "Política de privacidad"},
     "updated": {"nl": "Laatst bijgewerkt: 7 december 2026", "en": "Last updated: 7 December 2026", "es": "Última actualización: 7 de diciembre de 2026"},
@@ -463,6 +526,15 @@ def build_privacy(lang):
     return page_shell(lang, "privacy", PRIVACY["title"][lang], body, PRIVACY["title"][lang] + " · Casa Cuenca")
 
 
+def build_food(lang):
+    body = f'''<section class="page-head" style="background-image:url('../images/woonkamer.jpg')"><h1>{T["nav"][lang]["food"]}</h1></section>
+<section class="wrap">
+  <p class="lead">{FOOD_INTRO[lang]}</p>
+  <div class="trips">{trip_cards(lang, FOOD)}</div>
+</section>'''
+    return page_shell(lang, "food", T["nav"][lang]["food"], body, FOOD_INTRO[lang][:155])
+
+
 def build_thanks(lang):
     body = f'''<section class="wrap thanks">
   <h1>{T["thanks_title"][lang]}</h1>
@@ -495,7 +567,7 @@ if(["nl","en","es"].indexOf(l)<0)l="en";location.replace(l+"/index.html");})();
 if __name__ == "__main__":
     builders = {"index": build_index, "house": build_house, "trips": build_trips,
                 "book": build_book, "contact": build_contact, "thanks": build_thanks,
-                "privacy": build_privacy}
+                "privacy": build_privacy, "food": build_food}
     for lang in LANGS:
         d = ROOT / lang
         d.mkdir(exist_ok=True)
