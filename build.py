@@ -205,6 +205,7 @@ T = {
     "wa_text": {"nl": "Hallo! Ik heb een vraag over Casa Cuenca.", "en": "Hello! I have a question about Casa Cuenca.", "es": "¡Hola! Tengo una pregunta sobre Casa Cuenca."},
     "book_cta": {"nl": "Prijzen & beschikbaarheid", "en": "Rates & availability", "es": "Precios y disponibilidad"},
 }
+T["nav_cta"] = {"nl": "Beschikbaarheid", "en": "Availability", "es": "Disponibilidad"}
 T["nav"]["nl"]["book"] = "Prijzen"
 T["nav"]["nl"]["food"] = "Eten"
 T["nav"]["nl"]["location"] = "Ligging"
@@ -228,6 +229,7 @@ def nav(lang, page):
   <a class="brand" href="index.html">Casa <span>Cuenca</span></a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
   <nav class="main-nav">{items}</nav>
+  <a class="btn nav-cta" href="book.html"{" aria-current=\"page\"" if page == "book" else ""}><span class="cta-ico" aria-hidden="true">📅</span><span class="cta-txt">{T["nav_cta"][lang]}</span></a>
   <nav class="langs" aria-label="{T["lang_label"][lang]}">{langs}</nav>
 </header>'''
 
