@@ -129,9 +129,9 @@ T = {
     },
     "house_features_title": {"nl": "Wat je er vindt", "en": "What you'll find", "es": "Qué encontrará"},
     "house_features": {
-        "nl": ["3 slaapkamers en 2 badkamers", "Plaats voor maximaal 6 gasten", "Uitzicht over de bergen en de vallei", "Lichte woon- en eetkamer met houten balkenplafond", "Overdekt terras", "Grote grastuin", "Slaapkamers met uitzicht", "Moderne badkamers", "Parkeerplaats op eigen terrein"],
-        "en": ["3 bedrooms and 2 bathrooms", "Sleeps up to 6 guests", "Views over the mountains and the valley", "Bright living and dining room with wooden beamed ceiling", "Covered terrace", "Large lawn", "Bedrooms with a view", "Modern bathrooms", "Private parking"],
-        "es": ["3 dormitorios y 2 baños", "Capacidad para 6 huéspedes como máximo", "Vista a las montañas y al valle", "Sala y comedor luminosos con techo de vigas de madera", "Terraza cubierta", "Amplio jardín de césped", "Dormitorios con vista", "Baños modernos", "Estacionamiento privado"],
+        "nl": ["3 slaapkamers en 2 badkamers", "Plaats voor maximaal 6 gasten", "Uitzicht over de bergen en de vallei", "Lichte woon- en eetkamer met houten balkenplafond", "Overdekt terras", "Grote grastuin", "Slaapkamers met uitzicht", "Moderne badkamers", "Parkeerplaats op eigen terrein", "Ophaalservice vanaf het vliegveld"],
+        "en": ["3 bedrooms and 2 bathrooms", "Sleeps up to 6 guests", "Views over the mountains and the valley", "Bright living and dining room with wooden beamed ceiling", "Covered terrace", "Large lawn", "Bedrooms with a view", "Modern bathrooms", "Private parking", "Airport pick-up service"],
+        "es": ["3 dormitorios y 2 baños", "Capacidad para 6 huéspedes como máximo", "Vista a las montañas y al valle", "Sala y comedor luminosos con techo de vigas de madera", "Terraza cubierta", "Amplio jardín de césped", "Dormitorios con vista", "Baños modernos", "Estacionamiento privado", "Servicio de recogida en el aeropuerto"],
     },
     "gallery_title": {"nl": "Foto's", "en": "Photos", "es": "Fotos"},
     "trips_title": {"nl": "Uitstapjes rond Cuenca", "en": "Trips around Cuenca", "es": "Excursiones cerca de Cuenca"},
@@ -155,9 +155,9 @@ T = {
     "book_title": {"nl": "Prijzen & beschikbaarheid", "en": "Rates & availability", "es": "Precios y disponibilidad"},
     "per_night": {"nl": "per nacht", "en": "per night", "es": "por noche"},
     "price_notes": {
-        "nl": [f"Voor het hele huis, tot {MAX_GUESTS} gasten", "3 slaapkamers en 2 badkamers", "Prijs in Amerikaanse dollars (de munteenheid van Ecuador)"],
-        "en": [f"For the whole house, up to {MAX_GUESTS} guests", "3 bedrooms and 2 bathrooms", "Price in US dollars (Ecuador's currency)"],
-        "es": [f"Por toda la casa, hasta {MAX_GUESTS} huéspedes", "3 dormitorios y 2 baños", "Precio en dólares estadounidenses"],
+        "nl": [f"Voor het hele huis, tot {MAX_GUESTS} gasten", "3 slaapkamers en 2 badkamers", "Prijs in Amerikaanse dollars (de munteenheid van Ecuador)", "Ophalen van het vliegveld mogelijk: vraag ernaar in je aanvraag"],
+        "en": [f"For the whole house, up to {MAX_GUESTS} guests", "3 bedrooms and 2 bathrooms", "Price in US dollars (Ecuador's currency)", "Airport pick-up available: just ask in your request"],
+        "es": [f"Por toda la casa, hasta {MAX_GUESTS} huéspedes", "3 dormitorios y 2 baños", "Precio en dólares estadounidenses", "Recogida en el aeropuerto disponible: pídala en su solicitud"],
     },
     "cal_title": {"nl": "Beschikbaarheid", "en": "Availability", "es": "Disponibilidad"},
     "cal_help": {
@@ -503,19 +503,19 @@ LOC = {
         "nl": [
             ("✈️", "Vlieg naar Quito of Guayaquil", "Internationale vluchten landen in Quito of Guayaquil. Het vliegveld van Cuenca (Mariscal Lamar) heeft rechtstreekse binnenlandse vluchten vanuit beide steden."),
             ("🛬", "Door naar Cuenca", "Vanuit Quito is het ongeveer een uur vliegen, vanuit Guayaquil zo'n 50 minuten. Vanuit Guayaquil kun je ook met de bus, een gedeelde shuttlebus of een privéchauffeur rijden: reken op 3,5 à 4 uur, via een prachtige route door de bergen."),
-            ("🚕", "Van het vliegveld naar het huis", "Het vliegveld van Cuenca ligt aan de oostkant van de stad, en dus aan onze kant. Met de taxi ben je in ongeveer 20 tot 30 minuten bij het huis. Laat ons je aankomsttijd weten, dan helpen we je met vervoer."),
+            ("🚐", "Wij halen je op", "Het vliegveld van Cuenca ligt aan de oostkant van de stad, aan onze kant, op ongeveer 20 tot 30 minuten rijden van het huis. We halen je graag op van het vliegveld: geef je vluchtgegevens door bij je boeking, dan staan we klaar als je landt."),
             ("🚗", "Een auto huren?", "Voor de uitstapjes in de omgeving is een huurauto handig. Die kun je ophalen op het vliegveld van Cuenca. Voor de stad zelf zijn taxi's goedkoop en makkelijk."),
         ],
         "en": [
             ("✈️", "Fly to Quito or Guayaquil", "International flights land in Quito or Guayaquil. Cuenca's airport (Mariscal Lamar) has direct domestic flights from both cities."),
             ("🛬", "On to Cuenca", "From Quito it's about an hour's flight, from Guayaquil about 50 minutes. From Guayaquil you can also go by bus, shared shuttle van or private driver: allow 3.5 to 4 hours on a beautiful mountain route."),
-            ("🚕", "From the airport to the house", "Cuenca's airport is on the east side of the city, which is our side. A taxi takes about 20 to 30 minutes to the house. Let us know your arrival time and we'll help you arrange transport."),
+            ("🚐", "We'll pick you up", "Cuenca's airport is on the east side of the city, our side, about a 20 to 30 minute drive from the house. We're happy to pick you up at the airport: share your flight details when you book and we'll be there when you land."),
             ("🚗", "Renting a car?", "A rental car is handy for trips in the area; you can pick one up at Cuenca airport. In the city itself, taxis are cheap and easy."),
         ],
         "es": [
             ("✈️", "Vuele a Quito o Guayaquil", "Los vuelos internacionales llegan a Quito o Guayaquil. El aeropuerto de Cuenca (Mariscal Lamar) tiene vuelos nacionales directos desde ambas ciudades."),
             ("🛬", "Hacia Cuenca", "Desde Quito el vuelo dura aproximadamente una hora, desde Guayaquil unos 50 minutos. Desde Guayaquil también puede ir en bus, furgoneta compartida o chofer privado: cuente con 3,5 a 4 horas por una ruta de montaña preciosa."),
-            ("🚕", "Del aeropuerto a la casa", "El aeropuerto de Cuenca está en el lado este de la ciudad, nuestro lado. En taxi se llega a la casa en unos 20 a 30 minutos. Avísenos su hora de llegada y le ayudamos con el transporte."),
+            ("🚐", "Lo recogemos", "El aeropuerto de Cuenca está en el lado este de la ciudad, nuestro lado, a unos 20 a 30 minutos en auto de la casa. Con gusto lo recogemos en el aeropuerto: indíquenos los datos de su vuelo al reservar y lo estaremos esperando."),
             ("🚗", "¿Alquilar un auto?", "Para las excursiones conviene un auto de alquiler, que puede recoger en el aeropuerto de Cuenca. En la ciudad, los taxis son baratos y prácticos."),
         ],
     },
