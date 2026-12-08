@@ -1,0 +1,4 @@
+# Netlify: deze site is al kant-en-klaar HTML, er hoeft niets gebouwd te worden.
+[build]
+  publish = "."
+  command = ""
