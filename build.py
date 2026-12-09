@@ -10,7 +10,7 @@ ROOT = Path(__file__).parent
 LANGS = ["nl", "en", "es"]
 LANG_NAMES = {"nl": "Nederlands", "en": "English", "es": "Español"}
 PAGES = ["index", "house", "location", "trips", "food", "book", "contact"]
-SITE_URL = "https://timwillemsen1987.github.io/CasaCuenca"
+SITE_URL = "https://miradorcuenca.com"
 
 # Contactgegevens: vul hier je e-mailadres in (leeg = er staat "volgt binnenkort").
 EMAIL = "timwillemsen1987@hotmail.com"
