@@ -143,3 +143,50 @@ if (lb) {
     .addTo(map).bindTooltip(d.houseLabel, { permanent: true, direction: 'top', className: 'house-tip' });
   map.fitBounds(all, { padding: [30, 30] });
 })();
+
+// ---------- Stel je ervaring samen: live prijsschatting ----------
+(function () {
+  var f = document.querySelector('.exp-form');
+  if (!f) return;
+  var L = JSON.parse(f.dataset.labels), box = f.querySelector('.est-lines'), field = f.querySelector('.est-field');
+  var num = function (v) { return Number(v) || 0; };
+  var q = function (s) { return f.querySelector(s); }, qa = function (s) { return f.querySelectorAll(s); };
+  var byId = function (id) { return q('input[data-id="' + id + '"]'); };
+  function calc() {
+    var g = num(f.gasten.value) || 2, gp = Math.max(g, 2), lines = [], sum = 0;
+    var a = f.aankomst.value, b = f.vertrek.value, n = 0;
+    if (a && b && b > a) n = Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+    if (n > 0) { var st = n * num(f.dataset.price) + num(f.dataset.cleaning); lines.push([L.stay.replace('{n}', n), st]); sum += st; }
+    var pu = q('input[name="Ophalen"]:checked'), ret = q('input.ret'), pk = num(pu && pu.dataset.fix);
+    ret.disabled = !pk; if (!pk) ret.checked = false;
+    if (ret.checked) pk += num(ret.dataset.fix);
+    if (pk) { lines.push([L.pickup, pk]); sum += pk; }
+    var fr = q('input[name="Koelkast"]:checked'), fi = fr ? fr.dataset.fridge : '0', note = '';
+    if (fi === '1') { var bf = num(f.dataset.bf) + Math.max(g - 2, 0) * num(f.dataset.bfExtra); lines.push([L.fridge, bf]); sum += bf; }
+    if (fi === '2') note = L.request;
+    var tours = 0, tsum = 0;
+    qa('.exp-card input:checked').forEach(function (i) { tsum += num(i.dataset.pp) * gp; if (i.dataset.kind === 'tour') tours++; });
+    if (tsum) { lines.push([L.tours.replace('{g}', gp), tsum]); sum += tsum; }
+    var en = q('input[name="Gids"]:checked');
+    if (en && en.dataset.en === '1' && tours) { var e = tours * gp * num(f.dataset.enPp); lines.push([L.english, e]); sum += e; }
+    if (q('input.cocktail').checked) { var c = gp * num(f.dataset.cocktail); lines.push([L.cocktail.replace('{g}', gp), c]); sum += c; }
+    var html = lines.map(function (l) { return '<p><span>' + l[0] + '</span><span>$' + l[1] + '</span></p>'; }).join('');
+    if (!lines.length) html = '<p class="est-empty">' + L.empty + '</p>';
+    else html += '<p class="est-total"><span>' + L.total + '</span><span>$' + sum + '</span></p>';
+    if (note) html += '<p class="est-note">' + note + '</p>';
+    html += '<p class="est-fine">' + L.fine + '</p>';
+    box.innerHTML = html;
+    field.value = lines.length ? '$' + sum + (note ? ' + ' + note : '') : '';
+  }
+  // Centrum + Turi samen sluit de losse tours uit; forelvissen hoort bij Cajas
+  f.addEventListener('change', function (e) {
+    var id = e.target.dataset && e.target.dataset.id;
+    if (id === 'combo' && e.target.checked) { byId('centre').checked = false; byId('turi').checked = false; }
+    if ((id === 'centre' || id === 'turi') && e.target.checked) byId('combo').checked = false;
+    if (id === 'fishing' && e.target.checked) byId('cajas').checked = true;
+    if (id === 'cajas' && !e.target.checked) byId('fishing').checked = false;
+    calc();
+  });
+  f.addEventListener('input', calc);
+  calc();
+})();

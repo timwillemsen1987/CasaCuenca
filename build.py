@@ -7,9 +7,9 @@ from pathlib import Path
 from html import escape
 
 ROOT = Path(__file__).parent
-LANGS = ["nl", "en", "es"]
+LANGS = ["en", "es", "nl"]
 LANG_NAMES = {"nl": "Nederlands", "en": "English", "es": "Español"}
-PAGES = ["index", "house", "location", "trips", "weekend", "food", "book", "contact"]
+PAGES = ["index", "house", "location", "trips", "food", "book", "contact"]
 SITE_URL = "https://miradorcuenca.com"
 
 # Contactgegevens: vul hier je e-mailadres in (leeg = er staat "volgt binnenkort").
@@ -83,6 +83,12 @@ TRIPS = [
         "nl": "Een korte, mooie wandeling naar de waterval El Chorro de Girón, ten zuiden van Cuenca. Leuk voor een halve dag met het hele gezin.",
         "en": "A short, scenic walk to the El Chorro de Girón waterfall, south of Cuenca. A great half-day outing for the whole family.",
         "es": "Una caminata corta y bonita hasta la cascada El Chorro de Girón, al sur de Cuenca. Un buen paseo de medio día para toda la familia."}},
+    {"icon": "🌸", "time": {"nl": "± 45 min", "en": "± 45 min", "es": "± 45 min"},
+     "title": {"nl": "Paute", "en": "Paute", "es": "Paute"},
+     "text": {
+        "nl": "Een groen riviervalletje ten oosten van Cuenca, bekend om zijn bloemenkwekerijen en fruitboomgaarden. Wandel langs de rivier, bezoek de markt en proef het lokale fruit. Vanaf het huis ben je er snel.",
+        "en": "A green river valley east of Cuenca, known for its flower farms and orchards. Walk along the river, visit the market and taste the local fruit. It's close to the house.",
+        "es": "Un valle verde junto al río, al este de Cuenca, conocido por sus florícolas y huertos frutales. Pasee junto al río, visite el mercado y pruebe la fruta local. Queda cerca de la casa."}},
     {"icon": "🏛️", "time": {"nl": "± 2 uur", "en": "± 2 hours", "es": "± 2 horas"},
      "title": {"nl": "Ingapirca", "en": "Ingapirca", "es": "Ingapirca"},
      "text": {
@@ -263,6 +269,7 @@ def nav(lang, page):
   <a class="brand" href="index.html">Mirador <span>Cuenca</span></a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
   <nav class="main-nav">{items}</nav>
+  <a class="btn nav-exp" href="weekend.html"{" aria-current=\"page\"" if page == "weekend" else ""}><span aria-hidden="true">✨</span><span class="cta-txt"> {EXP["nav"][lang]}</span></a>
   <a class="btn nav-cta" href="book.html"{" aria-current=\"page\"" if page == "book" else ""}><span class="cta-ico" aria-hidden="true">📅</span><span class="cta-txt">{T["nav_cta"][lang]}</span></a>
   <nav class="langs" aria-label="{T["lang_label"][lang]}">{langs}</nav>
 </header>'''
@@ -527,10 +534,11 @@ def build_index(lang):
     <p class="eyebrow light">{HOME["hero_eyebrow"][lang]}</p>
     <h1>Mirador Cuenca</h1>
     <p>{HOME["hero_text"][lang]}</p>
-    <a class="btn" href="book.html">{T["nav_cta"][lang]}</a>
-    <a class="btn btn-ghost" href="house.html">{T["hero_cta"][lang]}</a>
+    <a class="btn" href="weekend.html">✨ {EXP["title"][lang]}</a>
+    <a class="btn btn-ghost" href="book.html">{T["nav_cta"][lang]}</a>
   </div>
 </section>
+{exp_band(lang)}
 <div class="stats-band">{stats_row(lang)}</div>
 <div class="stories">{stories}</div>
 <section class="wrap themes-teaser">
@@ -620,6 +628,7 @@ def build_book(lang):
   <h2>{T["rules_title"][lang]}</h2>
   <div class="trips">{info_cards(T["rules"][lang])}</div>
 </section>
+<section class="wrap tight"><p class="exp-line">✨ {EXP["book_line"][lang]} <a href="weekend.html">{EXP["title"][lang]} →</a></p></section>
 <section class="wrap form-wrap">{contact_form(lang)}</section>'''
     return page_shell(lang, "book", T["book_title"][lang], body, f"${PRICE_PER_NIGHT} {T['per_night'][lang]} · {T['price_notes'][lang][0]}")
 
@@ -695,6 +704,7 @@ MAP_POINTS = [
     (-2.8920, -78.7780, "trip", {"nl": "Gualaceo", "en": "Gualaceo", "es": "Gualaceo"}),
     (-2.9200, -78.7740, "trip", {"nl": "Chordeleg", "en": "Chordeleg", "es": "Chordeleg"}),
     (-3.1550, -79.1400, "trip", {"nl": "Waterval van Girón", "en": "Girón waterfall", "es": "Cascada de Girón"}),
+    (-2.7780, -78.7590, "trip", {"nl": "Paute", "en": "Paute", "es": "Paute"}),
     (-2.5430, -78.8750, "trip", {"nl": "Ingapirca", "en": "Ingapirca", "es": "Ingapirca"}),
 ]
 
@@ -900,138 +910,236 @@ def build_thanks(lang):
     return page_shell(lang, "thanks", T["thanks_title"][lang], body, T["thanks_text"][lang])
 
 
-# ---------- Weekendje weg ----------
-WEEKEND = {
-    "eyebrow": {"nl": "Weekendje weg", "en": "Weekend getaway", "es": "Escapada de fin de semana"},
-    "title": {"nl": "Een weekend rust, met uitzicht", "en": "A quiet weekend with a view", "es": "Un fin de semana tranquilo con vista"},
+# ---------- Stel je Cuenca-ervaring samen (weekendje weg) ----------
+PICKUP_PRICE = 15          # per rit, voor de auto (niet per persoon)
+BREAKFAST_PRICE = 25       # per verblijf voor 2 personen
+BREAKFAST_EXTRA_PP = 10    # per extra persoon
+ENGLISH_GUIDE_PP = 10      # per persoon per tour
+COCKTAIL_PP = 45           # per persoon, minimaal 2
+
+# (id, icoon, prijs p.p., soort, {titel}, {duur}, entree-niet-inbegrepen)
+#   soort: "tour" = telt mee voor de Engelstalige gids, "addon" = aanvulling op een tour
+EXPERIENCES = [
+    ("centre", "⛪", 45, "tour", {"en": "Cuenca historic centre", "es": "Centro histórico de Cuenca", "nl": "Historisch centrum van Cuenca"},
+     {"en": "3 hours", "es": "3 horas", "nl": "3 uur"}, False),
+    ("turi", "🌄", 25, "tour", {"en": "Mirador de Turi", "es": "Mirador de Turi", "nl": "Mirador de Turi"},
+     {"en": "2 hours", "es": "2 horas", "nl": "2 uur"}, False),
+    ("combo", "🏙️", 60, "tour", {"en": "Historic centre + Turi combined", "es": "Centro histórico + Turi", "nl": "Historisch centrum + Turi samen"},
+     {"en": "4–5 hours", "es": "4–5 horas", "nl": "4–5 uur"}, False),
+    ("cajas", "🏞️", 65, "tour", {"en": "Cajas National Park", "es": "Parque Nacional Cajas", "nl": "Nationaal Park Cajas"},
+     {"en": "Half day (~5 hours)", "es": "Medio día (~5 horas)", "nl": "Halve dag (~5 uur)"}, False),
+    ("fishing", "🎣", 25, "addon", {"en": "+ Trout fishing in Cajas (gear included)", "es": "+ Pesca de truchas en el Cajas (equipo incluido)", "nl": "+ Forelvissen in Cajas (materiaal inbegrepen)"},
+     {"en": "+ ~2 hours", "es": "+ ~2 horas", "nl": "+ ~2 uur"}, False),
+    ("giron", "💧", 60, "tour", {"en": "Girón waterfall", "es": "Cascada de Girón", "nl": "Waterval van Girón"},
+     {"en": "Half day (~5 hours)", "es": "Medio día (~5 horas)", "nl": "Halve dag (~5 uur)"}, False),
+    ("banos", "♨️", 30, "tour", {"en": "Baños hot springs", "es": "Aguas termales de Baños", "nl": "Warmwaterbronnen van Baños"},
+     {"en": "3 hours", "es": "3 horas", "nl": "3 uur"}, True),
+    ("piedra", "🛁", 70, "tour", {"en": "Luxury spa day: Piedra de Agua (spa circuit included)", "es": "Spa de lujo: Piedra de Agua (circuito de spa incluido)", "nl": "Luxe spadag: Piedra de Agua (spacircuit inbegrepen)"},
+     {"en": "3–4 hours", "es": "3–4 horas", "nl": "3–4 uur"}, False),
+    ("gualaceo", "💍", 50, "tour", {"en": "Gualaceo & Chordeleg", "es": "Gualaceo y Chordeleg", "nl": "Gualaceo en Chordeleg"},
+     {"en": "Half day (~5 hours)", "es": "Medio día (~5 horas)", "nl": "Halve dag (~5 uur)"}, False),
+    ("paute", "🌸", 45, "tour", {"en": "Paute", "es": "Paute", "nl": "Paute"},
+     {"en": "Half day (~4 hours)", "es": "Medio día (~4 horas)", "nl": "Halve dag (~4 uur)"}, False),
+    ("ingapirca", "🏛️", 80, "tour", {"en": "Ingapirca Inca ruins", "es": "Ruinas incas de Ingapirca", "nl": "Inca-ruïnes van Ingapirca"},
+     {"en": "Full day (~9 hours)", "es": "Día completo (~9 horas)", "nl": "Hele dag (~9 uur)"}, True),
+]
+
+EXP = {
+    "nav": {"en": "Build your experience", "es": "Arme su experiencia", "nl": "Stel je ervaring samen"},
+    "eyebrow": {"en": "Weekend getaway · Experiences", "es": "Escapada de fin de semana · Experiencias", "nl": "Weekendje weg · Ervaringen"},
+    "title": {"en": "Build your Cuenca experience", "es": "Arme su experiencia en Cuenca", "nl": "Stel je Cuenca-ervaring samen"},
     "intro": {
-        "nl": "Woon je in Cuenca en wil je even weg van de drukte? Op een half uur van de stad zit je op een stille heuvel met de Andes als uitzicht. Stel hieronder je eigen weekend samen: wij halen je op, vullen de koelkast en regelen de uitstapjes die jij leuk vindt.",
-        "en": "Living in Cuenca and ready for a break from the city? Half an hour away, you'll be on a quiet hillside with the Andes as your view. Build your own weekend below: we'll pick you up, stock the fridge and arrange the excursions you'd enjoy.",
-        "es": "¿Vive en Cuenca y quiere desconectarse de la ciudad? A media hora, estará en una colina tranquila con los Andes como vista. Arme su propio fin de semana: lo recogemos, llenamos la refrigeradora y organizamos las excursiones que le gusten.",
+        "en": "Make your stay more than a place to sleep. Choose your pick-up, have the fridge stocked before you arrive, add private guided tours that start at the house, and end the day with Andean cocktails on the terrace. Tick what you like: you'll see an estimated price straight away, and we'll confirm everything by email.",
+        "es": "Haga de su estadía mucho más que un lugar para dormir. Elija su recogida, encuentre la refrigeradora llena al llegar, añada tours privados con guía que salen desde la casa y termine el día con cócteles andinos en la terraza. Marque lo que le guste: verá enseguida un precio estimado y le confirmaremos todo por correo.",
+        "nl": "Maak van je verblijf meer dan een plek om te slapen. Kies je ophaalservice, vind een gevulde koelkast bij aankomst, voeg privétours met gids toe die bij het huis beginnen, en sluit de dag af met Andes-cocktails op het terras. Vink aan wat je leuk vindt: je ziet meteen een geschatte prijs, en we bevestigen alles per e-mail.",
     },
-    "teaser_title": {"nl": "Even weg uit de stad", "en": "Escape the city for a weekend", "es": "Escápese de la ciudad un fin de semana"},
+    "band": {
+        "en": "Build your Cuenca experience: pick-up, a stocked fridge, private guided tours and an Andean cocktail evening.",
+        "es": "Arme su experiencia en Cuenca: recogida, la refrigeradora llena, tours privados con guía y una noche de cócteles andinos.",
+        "nl": "Stel je Cuenca-ervaring samen: ophalen, een gevulde koelkast, privétours met gids en een Andes-cocktailavond.",
+    },
+    "band_new": {"en": "New", "es": "Nuevo", "nl": "Nieuw"},
+    "book_line": {
+        "en": "Want to add private tours, a stocked fridge or an Andean cocktail evening?",
+        "es": "¿Quiere añadir tours privados, la refrigeradora llena o una noche de cócteles andinos?",
+        "nl": "Wil je privétours, een gevulde koelkast of een Andes-cocktailavond toevoegen?",
+    },
+    "teaser_title": {"en": "Escape the city for a weekend", "es": "Escápese de la ciudad un fin de semana", "nl": "Even weg uit de stad"},
     "teaser": {
-        "nl": "Woon je in Cuenca? Stel je eigen weekendje weg samen: ophalen in de stad, een gevulde koelkast bij aankomst en uitstapjes naar keuze.",
-        "en": "Living in Cuenca? Build your own weekend getaway: pick-up in town, a stocked fridge when you arrive and the excursions of your choice.",
-        "es": "¿Vive en Cuenca? Arme su propia escapada: recogida en la ciudad, la refrigeradora llena al llegar y las excursiones que prefiera.",
+        "en": "Living in Cuenca, or visiting? Build your own getaway: pick-up in town, a stocked fridge when you arrive, private tours from the house and cocktails on the terrace.",
+        "es": "¿Vive en Cuenca o está de visita? Arme su propia escapada: recogida en la ciudad, la refrigeradora llena al llegar, tours privados desde la casa y cócteles en la terraza.",
+        "nl": "Woon je in Cuenca, of ben je op bezoek? Stel je eigen uitje samen: ophalen in de stad, een gevulde koelkast bij aankomst, privétours vanaf het huis en cocktails op het terras.",
     },
-    "teaser_link": {"nl": "Stel je weekend samen", "en": "Build your weekend", "es": "Arme su fin de semana"},
-    "incl_title": {"nl": "Altijd inbegrepen", "en": "Always included", "es": "Siempre incluido"},
-    "incl": {
-        "nl": [f"Het hele huis voor jezelf, minimaal {MIN_NIGHTS} nachten", "Snelle wifi, warm water, handdoeken en beddengoed", "Het overdekte terras en de tuin met uitzicht", "Persoonlijke tips voor de omgeving"],
-        "en": [f"The whole house to yourself, minimum {MIN_NIGHTS} nights", "Fast Wi-Fi, hot water, towels and bed linen", "The covered terrace and garden with a view", "Personal tips for the area"],
-        "es": [f"Toda la casa para usted, mínimo {MIN_NIGHTS} noches", "Wi-Fi rápido, agua caliente, toallas y ropa de cama", "La terraza cubierta y el jardín con vista", "Recomendaciones personales de la zona"],
-    },
-    "price_line": {
-        "nl": f"${PRICE_PER_NIGHT} per nacht + ${CLEANING_FEE} schoonmaak. De extra's hieronder spreken we persoonlijk met je af: je krijgt van ons een voorstel met de totaalprijs.",
-        "en": f"${PRICE_PER_NIGHT} per night + ${CLEANING_FEE} cleaning. We'll agree the extras below with you personally: you'll get a proposal from us with the total price.",
-        "es": f"${PRICE_PER_NIGHT} por noche + ${CLEANING_FEE} de limpieza. Los extras de abajo los acordamos con usted: le enviaremos una propuesta con el precio total.",
-    },
-    "form_title": {"nl": "Stel je weekend samen", "en": "Build your weekend", "es": "Arme su fin de semana"},
-    "pickup_q": {"nl": "Wil je opgehaald worden?", "en": "Would you like to be picked up?", "es": "¿Quiere que lo recojamos?"},
+    "s1": {"en": "Your dates", "es": "Sus fechas", "nl": "Je data"},
+    "s2": {"en": "Pick-up", "es": "Recogida", "nl": "Ophalen"},
+    "s3": {"en": "Stock the fridge", "es": "Llenar la refrigeradora", "nl": "Koelkast vullen"},
+    "s4": {"en": "Private guided tours", "es": "Tours privados con guía", "nl": "Privétours met gids"},
+    "s5": {"en": "Guide language", "es": "Idioma del guía", "nl": "Taal van de gids"},
+    "s6": {"en": "Andean cocktail evening", "es": "Noche de cócteles andinos", "nl": "Andes-cocktailavond"},
+    "s7": {"en": "Anything else?", "es": "¿Algo más?", "nl": "Nog iets?"},
     "pickup": {
-        "nl": ["Nee, ik kom zelf", "Ja, in het centrum van Cuenca", "Ja, op het vliegveld van Cuenca"],
-        "en": ["No, I'll get there myself", "Yes, in Cuenca city centre", "Yes, at Cuenca airport"],
-        "es": ["No, llego por mi cuenta", "Sí, en el centro de Cuenca", "Sí, en el aeropuerto de Cuenca"],
+        "en": ["No, I'll get there myself", f"Yes, in Cuenca city centre (${PICKUP_PRICE})", f"Yes, at Cuenca airport (${PICKUP_PRICE})"],
+        "es": ["No, llego por mi cuenta", f"Sí, en el centro de Cuenca (${PICKUP_PRICE})", f"Sí, en el aeropuerto de Cuenca (${PICKUP_PRICE})"],
+        "nl": ["Nee, ik kom zelf", f"Ja, in het centrum van Cuenca (${PICKUP_PRICE})", f"Ja, op het vliegveld van Cuenca (${PICKUP_PRICE})"],
     },
-    "return": {"nl": "Breng me na afloop ook weer terug", "en": "Take me back at the end too", "es": "Llévenme de regreso al final también"},
-    "fridge_q": {"nl": "Zullen we de koelkast vullen?", "en": "Shall we stock the fridge?", "es": "¿Llenamos la refrigeradora?"},
+    "return": {"en": f"Take me back at the end too (${PICKUP_PRICE})", "es": f"Llévenme de regreso al final también (${PICKUP_PRICE})", "nl": f"Breng me na afloop ook terug (${PICKUP_PRICE})"},
+    "pickup_note": {"en": "Price per trip for the whole group.", "es": "Precio por trayecto para todo el grupo.", "nl": "Prijs per rit voor de hele groep."},
     "fridge": {
-        "nl": ["Nee, dank je", "Ontbijtpakket (brood, eieren, fruit, koffie, sap)", "Volledig gevuld (ontbijt, lunch en ingrediënten voor het diner)"],
-        "en": ["No, thank you", "Breakfast basics (bread, eggs, fruit, coffee, juice)", "Fully stocked (breakfast, lunch and dinner ingredients)"],
-        "es": ["No, gracias", "Desayuno básico (pan, huevos, fruta, café, jugo)", "Completa (desayuno, almuerzo e ingredientes para la cena)"],
+        "en": ["No, thank you", f"Breakfast basics: bread, eggs, fruit, coffee, juice (${BREAKFAST_PRICE} for 2 people, +${BREAKFAST_EXTRA_PP} per extra person)", "Fully stocked: breakfast, lunch and dinner ingredients (price on request)"],
+        "es": ["No, gracias", f"Desayuno básico: pan, huevos, fruta, café, jugo (${BREAKFAST_PRICE} para 2 personas, +${BREAKFAST_EXTRA_PP} por persona adicional)", "Completa: desayuno, almuerzo e ingredientes para la cena (precio a consultar)"],
+        "nl": ["Nee, dank je", f"Ontbijtpakket: brood, eieren, fruit, koffie, sap (${BREAKFAST_PRICE} voor 2 personen, +${BREAKFAST_EXTRA_PP} per extra persoon)", "Volledig gevuld: ontbijt, lunch en ingrediënten voor het diner (prijs op aanvraag)"],
     },
-    "diet": {"nl": "Dieetwensen of allergieën?", "en": "Dietary wishes or allergies?", "es": "¿Preferencias alimentarias o alergias?"},
-    "exc_q": {"nl": "Welke uitstapjes lijken je leuk?", "en": "Which excursions would you enjoy?", "es": "¿Qué excursiones le gustarían?"},
-    "extras_q": {"nl": "Nog iets extra's?", "en": "Anything extra?", "es": "¿Algo más?"},
+    "diet": {"en": "Dietary wishes or allergies?", "es": "¿Preferencias alimentarias o alergias?", "nl": "Dieetwensen of allergieën?"},
+    "tours_note": {
+        "en": "Private tours for your group only, starting at the house, with private transport and a guide. Prices per person for 2 or more guests. Entrance fees and meals not included. Travelling alone? Price on request.",
+        "es": "Tours privados solo para su grupo, con salida desde la casa, transporte privado y guía. Precios por persona a partir de 2 huéspedes. Entradas y comidas no incluidas. ¿Viaja solo? Precio a consultar.",
+        "nl": "Privétours alleen voor jouw groep, vanaf het huis, met privévervoer en een gids. Prijzen per persoon vanaf 2 gasten. Entree en maaltijden niet inbegrepen. Reis je alleen? Prijs op aanvraag.",
+    },
+    "pp": {"en": "per person", "es": "por persona", "nl": "p.p."},
+    "plus_entry": {"en": "+ entrance", "es": "+ entrada", "nl": "+ entree"},
+    "guide": {
+        "en": ["Spanish-speaking guide (included)", f"English-speaking guide (+${ENGLISH_GUIDE_PP} per person per tour)"],
+        "es": ["Guía de habla hispana (incluido)", f"Guía de habla inglesa (+${ENGLISH_GUIDE_PP} por persona por tour)"],
+        "nl": ["Spaanstalige gids (inbegrepen)", f"Engelstalige gids (+${ENGLISH_GUIDE_PP} p.p. per tour)"],
+    },
+    "cocktail": {
+        "en": f"Yes, I'd love a cocktail evening at the house (${COCKTAIL_PP} per person, minimum 2)",
+        "es": f"Sí, me encantaría una noche de cócteles en la casa (${COCKTAIL_PP} por persona, mínimo 2)",
+        "nl": f"Ja, graag een cocktailavond in het huis (${COCKTAIL_PP} p.p., minimaal 2 personen)",
+    },
+    "cocktail_text": {
+        "en": "A bartender from Cuenca comes to the house and mixes cocktails and drinks from Andean ingredients: naranjilla, uvilla, tree tomato, warm canelazo with local cane spirit, and more. About 2 to 3 hours on the terrace, with a few small snacks.",
+        "es": "Un bartender de Cuenca viene a la casa y prepara cócteles y bebidas con ingredientes andinos: naranjilla, uvilla, tomate de árbol, canelazo caliente con aguardiente local y más. Unas 2 a 3 horas en la terraza, con algunos bocaditos.",
+        "nl": "Een bartender uit Cuenca komt naar het huis en maakt cocktails en drankjes van ingrediënten uit de Andes: naranjilla, uvilla, boomtomaat, warme canelazo met lokale rietsuikerdrank en meer. Zo'n 2 tot 3 uur op het terras, met wat kleine hapjes.",
+    },
     "extras": {
-        "nl": ["Chauffeur voor de uitstapjes", "Engelssprekende gids", "Barbecue of zelfgekookt diner op het terras", "Vroeg inchecken of laat uitchecken", "Iets te vieren (bloemen, taart of een fles wijn)"],
-        "en": ["A driver for the excursions", "An English-speaking guide", "Barbecue or home-cooked dinner on the terrace", "Early check-in or late check-out", "Something to celebrate (flowers, cake or a bottle of wine)"],
-        "es": ["Chofer para las excursiones", "Guía de habla inglesa", "Parrillada o cena casera en la terraza", "Entrada temprana o salida tardía", "Algo que celebrar (flores, pastel o una botella de vino)"],
+        "en": ["Early check-in or late check-out", "Something to celebrate (flowers, cake or a bottle of wine)"],
+        "es": ["Entrada temprana o salida tardía", "Algo que celebrar (flores, pastel o una botella de vino)"],
+        "nl": ["Vroeg inchecken of laat uitchecken", "Iets te vieren (bloemen, taart of een fles wijn)"],
     },
-    "send": {"nl": "Vraag mijn weekend aan", "en": "Request my weekend", "es": "Solicitar mi fin de semana"},
+    "send": {"en": "Request my experience", "es": "Solicitar mi experiencia", "nl": "Vraag mijn ervaring aan"},
     "note": {
-        "nl": "Een aanvraag is nog geen boeking: we sturen je een voorstel met de totaalprijs en bevestigen je weekend per e-mail.",
-        "en": "A request is not yet a booking: we'll send you a proposal with the total price and confirm your weekend by email.",
-        "es": "Una solicitud aún no es una reserva: le enviaremos una propuesta con el precio total y confirmaremos su fin de semana por correo.",
+        "en": "A request is not yet a booking: we'll check availability of the guides, send you the final price and confirm everything by email.",
+        "es": "Una solicitud aún no es una reserva: comprobaremos la disponibilidad de los guías, le enviaremos el precio final y confirmaremos todo por correo.",
+        "nl": "Een aanvraag is nog geen boeking: we checken of de gidsen beschikbaar zijn, sturen je de definitieve prijs en bevestigen alles per e-mail.",
+    },
+    "labels": {
+        "en": {"title": "Your estimate", "stay": "{n} nights + cleaning", "pickup": "Pick-up and transfers", "fridge": "Breakfast basics",
+               "tours": "Tours ({g} people)", "english": "English-speaking guide", "cocktail": "Cocktail evening ({g} people)",
+               "total": "Estimated total", "request": "Fully stocked fridge: price on request",
+               "empty": "Choose your dates and options to see an estimate.",
+               "fine": "Entrance fees and meals not included. Final price confirmed by email."},
+        "es": {"title": "Su estimación", "stay": "{n} noches + limpieza", "pickup": "Recogida y traslados", "fridge": "Desayuno básico",
+               "tours": "Tours ({g} personas)", "english": "Guía de habla inglesa", "cocktail": "Noche de cócteles ({g} personas)",
+               "total": "Total estimado", "request": "Refrigeradora completa: precio a consultar",
+               "empty": "Elija sus fechas y opciones para ver una estimación.",
+               "fine": "Entradas y comidas no incluidas. Precio final confirmado por correo."},
+        "nl": {"title": "Jouw schatting", "stay": "{n} nachten + schoonmaak", "pickup": "Ophalen en vervoer", "fridge": "Ontbijtpakket",
+               "tours": "Tours ({g} personen)", "english": "Engelstalige gids", "cocktail": "Cocktailavond ({g} personen)",
+               "total": "Geschat totaal", "request": "Volledig gevulde koelkast: prijs op aanvraag",
+               "empty": "Kies je data en opties om een schatting te zien.",
+               "fine": "Entree en maaltijden niet inbegrepen. Definitieve prijs per e-mail bevestigd."},
     },
 }
-# Uitstapjes die je in het weekendformulier kunt kiezen (titels uit TRIPS)
-WEEKEND_TRIPS = ["Historisch centrum van Cuenca", "Panamahoeden", "Mirador de Turi", "Warmwaterbronnen van Baños",
-                 "Nationaal Park Cajas", "Gualaceo en Chordeleg", "Waterval van Girón", "Ingapirca"]
+# Oude sleutels voor de homepage-teaser
+WEEKEND = {"eyebrow": EXP["eyebrow"], "teaser_title": EXP["teaser_title"], "teaser": EXP["teaser"],
+           "teaser_link": EXP["title"]}
 
 
-def opt(kind, name, value, label, checked=False):
-    return (f'<label class="opt"><input type="{kind}" name="{escape(name)}" value="{escape(value)}"'
+def opt(kind, name, value, label, checked=False, attrs=""):
+    return (f'<label class="opt"><input type="{kind}" name="{escape(name)}" value="{escape(value)}"{attrs}'
             f'{" checked" if checked else ""}><span>{label}</span></label>')
 
 
+def exp_card(lang, e):
+    eid, icon, price, kind, title, dur, entry = e
+    price_txt = f'{"+ " if kind == "addon" else ""}${price} <small>{EXP["pp"][lang]}</small>'
+    if entry:
+        price_txt += f' <small>{EXP["plus_entry"][lang]}</small>'
+    return (f'<label class="exp-card{" addon" if kind == "addon" else ""}">'
+            f'<input type="checkbox" name="Tour: {escape(title["nl"])}" value="ja" data-id="{eid}" data-pp="{price}" data-kind="{kind}">'
+            f'<span class="exp-ico" aria-hidden="true">{icon}</span>'
+            f'<span class="exp-body"><strong>{title[lang]}</strong><span class="exp-dur">{dur[lang]}</span></span>'
+            f'<span class="exp-price">{price_txt}</span></label>')
+
+
 def build_weekend(lang):
-    W = WEEKEND
-    incl = "".join(f"<li>{i}</li>" for i in W["incl"][lang])
-    nl_trips = {t["title"]["nl"]: t for t in TRIPS}
-    pickup = "".join(opt("radio", "Ophalen", W["pickup"]["nl"][i], W["pickup"][lang][i], i == 0) for i in range(3))
-    fridge = "".join(opt("radio", "Koelkast", W["fridge"]["nl"][i], W["fridge"][lang][i], i == 0) for i in range(3))
-    excs = "".join(opt("checkbox", f"Uitstapje: {n}", "ja",
-                       f'{nl_trips[n]["icon"]} {nl_trips[n]["title"][lang]} <small>({nl_trips[n]["time"][lang]})</small>')
-                   for n in WEEKEND_TRIPS)
-    extras = "".join(opt("checkbox", f"Extra: {W['extras']['nl'][i]}", "ja", W["extras"][lang][i]) for i in range(len(W["extras"][lang])))
-    form = f'''<form class="booking-form weekend-form" action="https://formsubmit.co/{EMAIL}" method="POST" {form_data_attrs(lang)}>
-  <h2>{W["form_title"][lang]}</h2>
-  <input type="hidden" name="_subject" value="Mirador Cuenca – weekendaanvraag via de website ({lang.upper()})">
+    import json
+    X = EXP
+    pickup = "".join(opt("radio", "Ophalen", X["pickup"]["nl"][i], X["pickup"][lang][i], i == 0,
+                         f' data-fix="{0 if i == 0 else PICKUP_PRICE}"') for i in range(3))
+    ret = opt("checkbox", "Terugbrengen", "ja", X["return"][lang], attrs=f' data-fix="{PICKUP_PRICE}" class="ret"')
+    fridge = "".join(opt("radio", "Koelkast", X["fridge"]["nl"][i], X["fridge"][lang][i], i == 0, f' data-fridge="{i}"') for i in range(3))
+    cards = "".join(exp_card(lang, e) for e in EXPERIENCES)
+    guide = "".join(opt("radio", "Gids", ["Spaans", "Engels"][i], X["guide"][lang][i], i == 0,
+                        f' data-en="{i}"') for i in range(2))
+    extras = "".join(opt("checkbox", f"Extra: {X['extras']['nl'][i]}", "ja", X["extras"][lang][i]) for i in range(2))
+    labels = escape(json.dumps(X["labels"][lang], ensure_ascii=False))
+    form = f'''<form class="booking-form exp-form" action="https://formsubmit.co/{EMAIL}" method="POST" {form_data_attrs(lang)}
+      data-labels="{labels}" data-pickup="{PICKUP_PRICE}" data-bf="{BREAKFAST_PRICE}" data-bf-extra="{BREAKFAST_EXTRA_PP}"
+      data-en-pp="{ENGLISH_GUIDE_PP}" data-cocktail="{COCKTAIL_PP}">
+  <input type="hidden" name="_subject" value="Mirador Cuenca – experience request ({lang.upper()})">
   <input type="hidden" name="_next" value="{SITE_URL}/{lang}/thanks.html">
   <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="Geschatte prijs" class="est-field" value="">
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
-  <div class="row">
-    <label>{T["f_name"][lang]}<input type="text" name="naam" required autocomplete="name"></label>
-    <label>{T["f_email"][lang]}<input type="email" name="email" required autocomplete="email"></label>
+  <div class="exp-layout">
+  <div class="exp-steps">
+  <fieldset><legend><span class="step">1</span>{X["s1"][lang]}</legend>
+    <div class="row">
+      <label>{T["f_name"][lang]}<input type="text" name="naam" required autocomplete="name"></label>
+      <label>{T["f_email"][lang]}<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <div class="row three">
+      <label>{T["f_arrive"][lang]}<input type="date" name="aankomst" id="f-arrive" required></label>
+      <label>{T["f_depart"][lang]}<input type="date" name="vertrek" id="f-depart" required></label>
+      <label>{T["f_guests"][lang]}<select name="gasten">{"".join(f"<option{' selected' if i == 2 else ''}>{i}</option>" for i in range(1, MAX_GUESTS + 1))}</select></label>
+    </div>
+    <p class="total" hidden data-label="{T["f_total"][lang]}"></p>
+    <p class="form-error" role="alert" hidden></p>
+  </fieldset>
+  <fieldset><legend><span class="step">2</span>🚐 {X["s2"][lang]}</legend>
+    <div class="opts">{pickup}</div><div class="opts">{ret}</div><p class="hint">{X["pickup_note"][lang]}</p></fieldset>
+  <fieldset><legend><span class="step">3</span>🧺 {X["s3"][lang]}</legend><div class="opts">{fridge}</div>
+    <label>{X["diet"][lang]} <small>({T["f_optional"][lang]})</small><input type="text" name="Dieetwensen"></label></fieldset>
+  <fieldset><legend><span class="step">4</span>🗺️ {X["s4"][lang]}</legend>
+    <p class="hint">{X["tours_note"][lang]}</p><div class="exp-cards">{cards}</div></fieldset>
+  <fieldset><legend><span class="step">5</span>🗣️ {X["s5"][lang]}</legend><div class="opts">{guide}</div></fieldset>
+  <fieldset><legend><span class="step">6</span>🍹 {X["s6"][lang]}</legend><p class="hint">{X["cocktail_text"][lang]}</p>
+    <div class="opts">{opt("checkbox", "Cocktailavond", "ja", X["cocktail"][lang], attrs=' class="cocktail"')}</div></fieldset>
+  <fieldset><legend><span class="step">7</span>✨ {X["s7"][lang]}</legend><div class="opts">{extras}</div>
+    <label>{T["f_msg"][lang]} <small>({T["f_optional"][lang]})</small><textarea name="bericht" rows="3"></textarea></label></fieldset>
   </div>
-  <div class="row three">
-    <label>{T["f_arrive"][lang]}<input type="date" name="aankomst" id="f-arrive" required></label>
-    <label>{T["f_depart"][lang]}<input type="date" name="vertrek" id="f-depart" required></label>
-    <label>{T["f_guests"][lang]}<select name="gasten">{"".join(f"<option{' selected' if i == 2 else ''}>{i}</option>" for i in range(1, MAX_GUESTS + 1))}</select></label>
+  <aside class="estimate" aria-live="polite"><h3>{X["labels"][lang]["title"]}</h3><div class="est-lines"></div>
+    <button class="btn" type="submit">{X["send"][lang]}</button>
+    <p class="form-note">{X["note"][lang]} {PRIVACY["form_consent"][lang]}</p></aside>
   </div>
-  <p class="total" aria-live="polite" data-label="{T["f_total"][lang]}"></p>
-  <p class="form-error" role="alert" hidden></p>
-  <fieldset><legend>🚐 {W["pickup_q"][lang]}</legend><div class="opts">{pickup}</div>
-    <div class="opts">{opt("checkbox", "Terugbrengen", "ja", W["return"][lang])}</div></fieldset>
-  <fieldset><legend>🧺 {W["fridge_q"][lang]}</legend><div class="opts">{fridge}</div>
-    <label>{W["diet"][lang]} <small>({T["f_optional"][lang]})</small><input type="text" name="Dieetwensen"></label></fieldset>
-  <fieldset><legend>🗺️ {W["exc_q"][lang]}</legend><div class="opts two">{excs}</div></fieldset>
-  <fieldset><legend>✨ {W["extras_q"][lang]}</legend><div class="opts two">{extras}</div></fieldset>
-  <label>{T["f_msg"][lang]} <small>({T["f_optional"][lang]})</small><textarea name="bericht" rows="4"></textarea></label>
-  <button class="btn" type="submit">{W["send"][lang]}</button>
-  <p class="form-note">{W["note"][lang]} {PRIVACY["form_consent"][lang]}</p>
 </form>'''
-    body = f'''<section class="page-head" style="background-image:url('../images/uitzicht.jpg')"><div><p class="eyebrow light">{W["eyebrow"][lang]}</p><h1>{W["title"][lang]}</h1></div></section>
-<section class="wrap narrow"><p class="lead">{W["intro"][lang]}</p></section>
-<section class="wrap book">
-  <div class="price-card">
-    <p class="price"><span>${PRICE_PER_NIGHT}</span> {T["per_night"][lang]}</p>
-    <p>{W["price_line"][lang]}</p>
-  </div>
-  <div class="features"><p class="eyebrow">{W["incl_title"][lang]}</p><ul>{incl}</ul></div>
-</section>
-<section class="wrap form-wrap">{form}</section>'''
-    return page_shell(lang, "weekend", W["eyebrow"][lang], body, W["teaser"][lang])
+    body = f'''<section class="page-head" style="background-image:url('../images/uitzicht.jpg')"><div><p class="eyebrow light">{X["eyebrow"][lang]}</p><h1>{X["title"][lang]}</h1></div></section>
+<section class="wrap narrow"><p class="lead">{X["intro"][lang]}</p></section>
+<section class="wrap form-wrap exp-wrap">{form}</section>'''
+    return page_shell(lang, "weekend", X["title"][lang], body, X["band"][lang])
+
+
+def exp_band(lang):
+    return (f'<section class="exp-band"><p><span class="badge">✨ {EXP["band_new"][lang]}</span> {EXP["band"][lang]}</p>'
+            f'<a class="btn" href="weekend.html">{EXP["title"][lang]} →</a></section>')
 
 
 ROOT_INDEX = '''<!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mirador Cuenca</title>
 <link rel="alternate" hreflang="nl" href="nl/index.html"><link rel="alternate" hreflang="en" href="en/index.html"><link rel="alternate" hreflang="es" href="es/index.html">
-<script>
-(function(){var l=(navigator.languages&&navigator.languages[0]||navigator.language||"en").slice(0,2).toLowerCase();
-if(["nl","en","es"].indexOf(l)<0)l="en";location.replace(l+"/index.html");})();
-</script>
+<meta http-equiv="refresh" content="0; url=en/index.html">
+<script>location.replace("en/index.html");</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="chooser">
 <h1>Mirador Cuenca</h1>
-<p><a class="btn" href="nl/index.html">Nederlands</a> <a class="btn" href="en/index.html">English</a> <a class="btn" href="es/index.html">Español</a></p>
+<p><a class="btn" href="en/index.html">English</a> <a class="btn" href="es/index.html">Español</a> <a class="btn" href="nl/index.html">Nederlands</a></p>
 </body>
 </html>
 '''
