@@ -419,7 +419,7 @@ HOME = {
 }
 
 THEMES = [
-    {"id": "natuur", "img": "uitzicht", "icon": "🏞️",
+    {"id": "natuur", "img": "cajas-meer", "icon": "🏞️",
      "eyebrow": {"nl": "Natuur & wandelen", "en": "Nature & hiking", "es": "Naturaleza y caminatas"},
      "title": {"nl": "Hoog in de Andes", "en": "High in the Andes", "es": "En lo alto de los Andes"},
      "text": {"nl": "Trek je wandelschoenen aan: rond Cuenca vind je ruige hoogvlaktes, glasheldere meren en watervallen, op korte afstand van het huis.",
@@ -578,7 +578,20 @@ def build_house(lang):
     return page_shell(lang, "house", T["house_title"][lang], body, T["house_intro"][lang][:155])
 
 
+CAJAS_GALLERY = [
+    ("cajas-meer", {"nl": "Een van de honderden meren in Nationaal Park Cajas", "en": "One of the hundreds of lakes in Cajas National Park", "es": "Una de las cientos de lagunas del Parque Nacional Cajas"}),
+    ("cajas-forel", {"nl": "Een forel gevangen in een meer in Cajas", "en": "A trout caught in one of the Cajas lakes", "es": "Una trucha pescada en una laguna del Cajas"}),
+    ("cajas-vallei", {"nl": "Groene vallei onderweg naar Cajas", "en": "A green valley on the road to Cajas", "es": "Un valle verde camino al Cajas"}),
+    ("cajas-restaurant", {"nl": "Lunchen met uitzicht, onderweg naar Cajas", "en": "Lunch with a view on the way to Cajas", "es": "Almuerzo con vista camino al Cajas"}),
+    ("cajas-vissen", {"nl": "Forelvissen met het hele gezin", "en": "Trout fishing with the whole family", "es": "Pesca de truchas con toda la familia"}),
+]
+CAJAS_GALLERY_EYEBROW = {"nl": "Nationaal Park Cajas", "en": "Cajas National Park", "es": "Parque Nacional Cajas"}
+CAJAS_GALLERY_TITLE = {"nl": "Foto's uit Cajas", "en": "Photos from Cajas", "es": "Fotos del Cajas"}
+
+
 def build_trips(lang):
+    cajas_gal = "".join(f'<figure><a href="../images/{n}.jpg" data-caption="{escape(c[lang])}"><img src="../images/{n}-klein.jpg" alt="{escape(c[lang])}" loading="lazy"></a><figcaption>{c[lang]}</figcaption></figure>'
+                        for n, c in CAJAS_GALLERY)
     stories = "".join(
         story(lang, t["eyebrow"][lang], t["title"][lang], t["text"][lang], img=t["img"], link=t.get("link"),
               items=t["items"][lang], icon=t["icon"], tone=t.get("tone", "sky"), sid=t["id"], reverse=i % 2 == 1)
@@ -586,6 +599,11 @@ def build_trips(lang):
     body = f"""<section class="page-head" style="background-image:url('../images/uitzicht.jpg')"><div><p class="eyebrow light">Cuenca · Azuay · Ecuador</p><h1>{TRIPS_PAGE["title"][lang]}</h1></div></section>
 <section class="wrap narrow"><p class="lead">{TRIPS_PAGE["intro"][lang]}</p></section>
 <div class="stories">{stories}</div>
+<section class="wrap tight" id="cajas">
+  <p class="eyebrow">{CAJAS_GALLERY_EYEBROW[lang]}</p>
+  <h2>{CAJAS_GALLERY_TITLE[lang]}</h2>
+  <div class="gallery">{cajas_gal}</div>
+</section>
 <section class="wrap" id="alle">
   <p class="eyebrow">{TRIPS_PAGE["all_eyebrow"][lang]}</p>
   <h2>{TRIPS_PAGE["all_title"][lang]}</h2>
