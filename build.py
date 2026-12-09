@@ -30,14 +30,16 @@ REVIEWS = []
 
 GALLERY = [
     ("huis-voorkant", {"nl": "De voorkant van het huis", "en": "The front of the house", "es": "La fachada de la casa"}),
+    ("huis-avond", {"nl": "Het huis bij avondlicht", "en": "The house in the evening light", "es": "La casa al atardecer"}),
+    ("woonkamer-raam", {"nl": "De woonkamer met het grote raam", "en": "The living room and its big picture window", "es": "La sala con su gran ventanal"}),
     ("woonkamer", {"nl": "Woon- en eetkamer", "en": "Living and dining room", "es": "Sala y comedor"}),
     ("raam-uitzicht", {"nl": "Uitzicht vanuit het raam", "en": "The view from the window", "es": "La vista desde la ventana"}),
-    ("slaapkamer", {"nl": "Slaapkamer", "en": "Bedroom", "es": "Dormitorio"}),
+    ("slaapkamer-twee", {"nl": "Slaapkamer met twee bedden", "en": "Bedroom with two beds", "es": "Dormitorio con dos camas"}),
     ("badkamer", {"nl": "Badkamer", "en": "Bathroom", "es": "Baño"}),
+    ("terras", {"nl": "Uitzicht vanaf het overdekte terras", "en": "The view from the covered terrace", "es": "La vista desde la terraza cubierta"}),
+    ("huis-vallei", {"nl": "Het huis boven de vallei", "en": "The house above the valley", "es": "La casa sobre el valle"}),
     ("huis-zijkant", {"nl": "Het huis tussen de bergen", "en": "The house among the mountains", "es": "La casa entre montañas"}),
-    ("huis-tuin", {"nl": "Tuin en oprit", "en": "Garden and driveway", "es": "Jardín y entrada"}),
-    ("uitzicht-dak", {"nl": "Uitzicht over de vallei", "en": "View over the valley", "es": "Vista sobre el valle"}),
-    ("uitzicht", {"nl": "Wolken boven de Andes", "en": "Clouds over the Andes", "es": "Nubes sobre los Andes"}),
+    ("zonsondergang", {"nl": "Zonsondergang vanuit de tuin", "en": "Sunset from the garden", "es": "Atardecer desde el jardín"}),
 ]
 
 TRIPS = [
@@ -479,19 +481,19 @@ TRIPS_PAGE = {
 }
 
 HOUSE_STORIES = [
-    {"img": "woonkamer",
+    {"img": "woonkamer-raam",
      "eyebrow": {"nl": "Woon- en eetkamer", "en": "Living & dining", "es": "Sala y comedor"},
      "title": {"nl": "Het hart van het huis", "en": "The heart of the house", "es": "El corazón de la casa"},
      "text": {"nl": "Onder een plafond van houten balken eet je aan de lange tafel, en zit je 's avonds samen in de zithoek. Grote glazen deuren zetten de woonkamer open naar het terras en het uitzicht.",
               "en": "Beneath a ceiling of wooden beams you dine at the long table and gather in the lounge in the evening. Large glass doors open the living room onto the terrace and the view.",
               "es": "Bajo un techo de vigas de madera se come en la mesa larga y por la noche se reúne en la sala. Grandes puertas de vidrio abren la sala a la terraza y a la vista."}},
-    {"img": "slaapkamer",
+    {"img": "slaapkamer-twee",
      "eyebrow": {"nl": "Slapen", "en": "Sleeping", "es": "Dormir"},
      "title": {"nl": "Drie slaapkamers, twee badkamers", "en": "Three bedrooms, two bathrooms", "es": "Tres dormitorios, dos baños"},
      "text": {"nl": f"Er is plek voor maximaal {MAX_GUESTS} gasten, verdeeld over drie slaapkamers. Door de grote ramen kijk je ook vanuit bed over de bergen. De nachten zijn hier koel: ideaal om onder een warm dekbed te slapen.",
               "en": f"There's room for up to {MAX_GUESTS} guests across three bedrooms. Thanks to the large windows you can see the mountains even from bed. Nights here are cool: perfect for sleeping under a warm duvet.",
               "es": f"Hay espacio para hasta {MAX_GUESTS} huéspedes en tres dormitorios. Gracias a los grandes ventanales se ven las montañas incluso desde la cama. Las noches son frescas: ideales para dormir bien abrigado."}},
-    {"img": "huis-tuin",
+    {"img": "terras",
      "eyebrow": {"nl": "Buiten", "en": "Outdoors", "es": "Afuera"},
      "title": {"nl": "Terras, tuin en ruimte", "en": "Terrace, garden and space", "es": "Terraza, jardín y espacio"},
      "text": {"nl": "Het overdekte terras is de mooiste plek van het huis, ook als er een bui overtrekt. Daarvoor ligt een grote grastuin, en je parkeert de auto op eigen terrein.",
