@@ -1,4 +1,4 @@
-"""Bouwt de Casa Cuenca website in drie talen (nl, en, es).
+"""Bouwt de Mirador Cuenca website in drie talen (nl, en, es).
 
 Gebruik:  python3 build.py
 Alle teksten staan hieronder in TEKST. Pas ze aan en draai het script opnieuw.
@@ -9,14 +9,16 @@ from html import escape
 ROOT = Path(__file__).parent
 LANGS = ["nl", "en", "es"]
 LANG_NAMES = {"nl": "Nederlands", "en": "English", "es": "Español"}
-PAGES = ["index", "house", "location", "trips", "food", "book", "contact"]
+PAGES = ["index", "house", "location", "trips", "weekend", "food", "book", "contact"]
 SITE_URL = "https://miradorcuenca.com"
 
 # Contactgegevens: vul hier je e-mailadres in (leeg = er staat "volgt binnenkort").
 EMAIL = "timwillemsen1987@hotmail.com"
 # WhatsApp-nummer met landcode, alleen cijfers, bijv. "31612345678". Leeg = geen knop.
-WHATSAPP = ""
+WHATSAPP = "31644144811"
 PRICE_PER_NIGHT = 80  # in US-dollars
+CLEANING_FEE = 20     # eenmalig per verblijf, in US-dollars
+MIN_NIGHTS = 2
 MAX_GUESTS = 6
 
 # Reviews van echte gasten. Voorbeeld:
@@ -90,7 +92,7 @@ TRIPS = [
 ]
 
 T = {
-    "site": {l: "Casa Cuenca" for l in LANGS},
+    "site": {l: "Mirador Cuenca" for l in LANGS},
     "nav": {
         "nl": {"index": "Home", "house": "Het huis", "trips": "Ervaringen", "contact": "Contact"},
         "en": {"index": "Home", "house": "The house", "trips": "Experiences", "contact": "Contact"},
@@ -129,9 +131,9 @@ T = {
     },
     "house_features_title": {"nl": "Wat je er vindt", "en": "What you'll find", "es": "Qué encontrará"},
     "house_features": {
-        "nl": ["3 slaapkamers en 2 badkamers", "Plaats voor maximaal 6 gasten", "Uitzicht over de bergen en de vallei", "Lichte woon- en eetkamer met houten balkenplafond", "Overdekt terras", "Grote grastuin", "Slaapkamers met uitzicht", "Moderne badkamers", "Parkeerplaats op eigen terrein", "Ophaalservice vanaf het vliegveld"],
-        "en": ["3 bedrooms and 2 bathrooms", "Sleeps up to 6 guests", "Views over the mountains and the valley", "Bright living and dining room with wooden beamed ceiling", "Covered terrace", "Large lawn", "Bedrooms with a view", "Modern bathrooms", "Private parking", "Airport pick-up service"],
-        "es": ["3 dormitorios y 2 baños", "Capacidad para 6 huéspedes como máximo", "Vista a las montañas y al valle", "Sala y comedor luminosos con techo de vigas de madera", "Terraza cubierta", "Amplio jardín de césped", "Dormitorios con vista", "Baños modernos", "Estacionamiento privado", "Servicio de recogida en el aeropuerto"],
+        "nl": ["3 slaapkamers en 2 badkamers", "Plaats voor maximaal 6 gasten", "Uitzicht over de bergen en de vallei", "Lichte woon- en eetkamer met houten balkenplafond", "Snelle wifi via glasvezel", "Warm water", "Handdoeken en beddengoed aanwezig", "Overdekt terras", "Grote grastuin", "Slaapkamers met uitzicht", "Moderne badkamers", "Parkeerplaats op eigen terrein", "Ophaalservice vanaf het vliegveld"],
+        "en": ["3 bedrooms and 2 bathrooms", "Sleeps up to 6 guests", "Views over the mountains and the valley", "Bright living and dining room with wooden beamed ceiling", "Fast fibre-optic Wi-Fi", "Hot water", "Towels and bed linen provided", "Covered terrace", "Large lawn", "Bedrooms with a view", "Modern bathrooms", "Private parking", "Airport pick-up service"],
+        "es": ["3 dormitorios y 2 baños", "Capacidad para 6 huéspedes como máximo", "Vista a las montañas y al valle", "Sala y comedor luminosos con techo de vigas de madera", "Wi-Fi rápido por fibra óptica", "Agua caliente", "Toallas y ropa de cama incluidas", "Terraza cubierta", "Amplio jardín de césped", "Dormitorios con vista", "Baños modernos", "Estacionamiento privado", "Servicio de recogida en el aeropuerto"],
     },
     "gallery_title": {"nl": "Foto's", "en": "Photos", "es": "Fotos"},
     "trips_title": {"nl": "Uitstapjes rond Cuenca", "en": "Trips around Cuenca", "es": "Excursiones cerca de Cuenca"},
@@ -155,10 +157,39 @@ T = {
     "book_title": {"nl": "Prijzen & beschikbaarheid", "en": "Rates & availability", "es": "Precios y disponibilidad"},
     "per_night": {"nl": "per nacht", "en": "per night", "es": "por noche"},
     "price_notes": {
-        "nl": [f"Voor het hele huis, tot {MAX_GUESTS} gasten", "3 slaapkamers en 2 badkamers", "Prijs in Amerikaanse dollars (de munteenheid van Ecuador)", "Ophalen van het vliegveld mogelijk: vraag ernaar in je aanvraag"],
-        "en": [f"For the whole house, up to {MAX_GUESTS} guests", "3 bedrooms and 2 bathrooms", "Price in US dollars (Ecuador's currency)", "Airport pick-up available: just ask in your request"],
-        "es": [f"Por toda la casa, hasta {MAX_GUESTS} huéspedes", "3 dormitorios y 2 baños", "Precio en dólares estadounidenses", "Recogida en el aeropuerto disponible: pídala en su solicitud"],
+        "nl": [f"Voor het hele huis, tot {MAX_GUESTS} gasten", "3 slaapkamers en 2 badkamers", f"Eenmalige schoonmaakkosten: ${CLEANING_FEE}", f"Minimaal {MIN_NIGHTS} nachten", "Prijs in Amerikaanse dollars (de munteenheid van Ecuador)", "Ophalen van het vliegveld mogelijk: vraag ernaar in je aanvraag"],
+        "en": [f"For the whole house, up to {MAX_GUESTS} guests", "3 bedrooms and 2 bathrooms", f"One-time cleaning fee: ${CLEANING_FEE}", f"Minimum stay: {MIN_NIGHTS} nights", "Price in US dollars (Ecuador's currency)", "Airport pick-up available: just ask in your request"],
+        "es": [f"Por toda la casa, hasta {MAX_GUESTS} huéspedes", "3 dormitorios y 2 baños", f"Tarifa única de limpieza: ${CLEANING_FEE}", f"Estadía mínima: {MIN_NIGHTS} noches", "Precio en dólares estadounidenses", "Recogida en el aeropuerto disponible: pídala en su solicitud"],
     },
+    "rules_title": {"nl": "Goed om te weten voor je boekt", "en": "Good to know before you book", "es": "Antes de reservar"},
+    "rules": {
+        "nl": [
+            ("💳", "Betalen", "Je betaalt vooraf per bankoverschrijving (Wise). Zodra we je aanvraag bevestigen, sturen we je de betaalgegevens per e-mail."),
+            ("🔑", "Inchecken en uitchecken", "Inchecken vanaf 14.00 uur, uitchecken tot 11.00 uur. Andere tijden? Vraag het gerust, vaak kan er meer."),
+            ("📆", "Minimaal verblijf", f"Je verblijft minimaal {MIN_NIGHTS} nachten."),
+            ("↩️", "Annuleren", "Gratis annuleren kan tot 48 uur voor aankomst."),
+            ("🧹", "Schoonmaak", f"We rekenen eenmalig ${CLEANING_FEE} schoonmaakkosten per verblijf. Handdoeken en beddengoed zijn inbegrepen."),
+            ("🚭", "Huisregels", "Roken is niet toegestaan in het huis, en huisdieren kunnen helaas niet mee."),
+        ],
+        "en": [
+            ("💳", "Payment", "You pay in advance by bank transfer (Wise). As soon as we confirm your request, we'll email you the payment details."),
+            ("🔑", "Check-in and check-out", "Check-in from 2 pm, check-out by 11 am. Need different times? Just ask, we can often help."),
+            ("📆", "Minimum stay", f"The minimum stay is {MIN_NIGHTS} nights."),
+            ("↩️", "Cancellation", "Free cancellation up to 48 hours before arrival."),
+            ("🧹", "Cleaning", f"We charge a one-time cleaning fee of ${CLEANING_FEE} per stay. Towels and bed linen are included."),
+            ("🚭", "House rules", "No smoking in the house, and sorry, no pets."),
+        ],
+        "es": [
+            ("💳", "Pago", "El pago se realiza por adelantado mediante transferencia bancaria (Wise). En cuanto confirmemos su solicitud, le enviaremos los datos de pago por correo."),
+            ("🔑", "Entrada y salida", "Entrada a partir de las 14:00, salida hasta las 11:00. ¿Necesita otro horario? Pregúntenos, a menudo es posible."),
+            ("📆", "Estadía mínima", f"La estadía mínima es de {MIN_NIGHTS} noches."),
+            ("↩️", "Cancelación", "Cancelación gratuita hasta 48 horas antes de la llegada."),
+            ("🧹", "Limpieza", f"Cobramos una tarifa única de limpieza de ${CLEANING_FEE} por estadía. Toallas y ropa de cama incluidas."),
+            ("🚭", "Normas de la casa", "No se permite fumar dentro de la casa ni traer mascotas."),
+        ],
+    },
+    "f_err_min": {"nl": f"Het minimale verblijf is {MIN_NIGHTS} nachten.", "en": f"The minimum stay is {MIN_NIGHTS} nights.", "es": f"La estadía mínima es de {MIN_NIGHTS} noches."},
+    "f_incl_clean": {"nl": "incl. schoonmaak", "en": "incl. cleaning", "es": "incl. limpieza"},
     "cal_title": {"nl": "Beschikbaarheid", "en": "Availability", "es": "Disponibilidad"},
     "cal_help": {
         "nl": "Klik op je aankomstdag en daarna op je vertrekdag; de data worden dan in het formulier hieronder ingevuld.",
@@ -202,7 +233,7 @@ T = {
     },
     "review_cta": {"nl": "Deel je ervaring", "en": "Share your experience", "es": "Comparta su experiencia"},
     "wa_label": {"nl": "Stuur ons een WhatsApp-bericht", "en": "Send us a WhatsApp message", "es": "Envíenos un WhatsApp"},
-    "wa_text": {"nl": "Hallo! Ik heb een vraag over Casa Cuenca.", "en": "Hello! I have a question about Casa Cuenca.", "es": "¡Hola! Tengo una pregunta sobre Casa Cuenca."},
+    "wa_text": {"nl": "Hallo! Ik heb een vraag over Mirador Cuenca.", "en": "Hello! I have a question about Mirador Cuenca.", "es": "¡Hola! Tengo una pregunta sobre Mirador Cuenca."},
     "book_cta": {"nl": "Prijzen & beschikbaarheid", "en": "Rates & availability", "es": "Precios y disponibilidad"},
 }
 T["nav_cta"] = {"nl": "Beschikbaarheid", "en": "Availability", "es": "Disponibilidad"}
@@ -215,6 +246,9 @@ T["nav"]["en"]["food"] = "Food"
 T["nav"]["es"]["food"] = "Comida"
 T["nav"]["en"]["book"] = "Rates"
 T["nav"]["es"]["book"] = "Precios"
+T["nav"]["nl"]["weekend"] = "Weekendje weg"
+T["nav"]["en"]["weekend"] = "Weekend getaway"
+T["nav"]["es"]["weekend"] = "Fin de semana"
 
 
 def nav(lang, page):
@@ -226,7 +260,7 @@ def nav(lang, page):
         f'{" aria-current=\"true\"" if l == lang else ""} title="{LANG_NAMES[l]}">{l.upper()}</a>'
         for l in LANGS)
     return f'''<header class="top">
-  <a class="brand" href="index.html">Casa <span>Cuenca</span></a>
+  <a class="brand" href="index.html">Mirador <span>Cuenca</span></a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
   <nav class="main-nav">{items}</nav>
   <a class="btn nav-cta" href="book.html"{" aria-current=\"page\"" if page == "book" else ""}><span class="cta-ico" aria-hidden="true">📅</span><span class="cta-txt">{T["nav_cta"][lang]}</span></a>
@@ -236,7 +270,7 @@ def nav(lang, page):
 
 def page_shell(lang, page, title, body, desc):
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="../{l}/{page}.html">' for l in LANGS)
-    full_title = "Casa Cuenca" if page == "index" else f"{title} · Casa Cuenca"
+    full_title = "Mirador Cuenca" if page == "index" else f"{title} · Mirador Cuenca"
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -253,7 +287,7 @@ def page_shell(lang, page, title, body, desc):
 {body}
 </main>
 <footer class="foot">
-  <p>Casa Cuenca · {T["location"][lang]} · <a href="privacy.html">{PRIVACY["footer_link"][lang]}</a></p>
+  <p>Mirador Cuenca · {T["location"][lang]} · <a href="privacy.html">{PRIVACY["footer_link"][lang]}</a></p>
 </footer>
 {whatsapp_button(lang)}
 <div class="lightbox" hidden><button class="lb-close" aria-label="{T["close"][lang]}">×</button><img alt=""><p class="lb-cap"></p></div>
@@ -274,13 +308,19 @@ def whatsapp_button(lang):
             f'target="_blank" rel="noopener" aria-label="{T["wa_label"][lang]}" title="{T["wa_label"][lang]}">{WA_ICON}</a>')
 
 
+def form_data_attrs(lang):
+    return (f'data-price="{PRICE_PER_NIGHT}" data-cleaning="{CLEANING_FEE}" data-min="{MIN_NIGHTS}" '
+            f'data-incl="{escape(T["f_incl_clean"][lang])}" data-err-min="{escape(T["f_err_min"][lang])}" '
+            f'data-err-dates="{escape(T["f_err_dates"][lang])}" data-err-busy="{escape(T["f_err_busy"][lang])}"')
+
+
 def contact_form(lang):
     if not EMAIL:
         return ""
     return f'''<form class="booking-form" action="https://formsubmit.co/{EMAIL}" method="POST"
-      data-price="{PRICE_PER_NIGHT}" data-err-dates="{escape(T["f_err_dates"][lang])}" data-err-busy="{escape(T["f_err_busy"][lang])}">
+      {form_data_attrs(lang)}>
   <h2>{T["form_title"][lang]}</h2>
-  <input type="hidden" name="_subject" value="Casa Cuenca – nieuw bericht via de website ({lang.upper()})">
+  <input type="hidden" name="_subject" value="Mirador Cuenca – nieuw bericht via de website ({lang.upper()})">
   <input type="hidden" name="_next" value="{SITE_URL}/{lang}/thanks.html">
   <input type="hidden" name="_template" value="table">
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
@@ -420,9 +460,9 @@ THEMES = [
 TRIPS_PAGE = {
     "title": {"nl": "Ervaringen", "en": "Experiences", "es": "Experiencias"},
     "intro": {
-        "nl": "Of je nu komt voor de natuur, de cultuur, het eten of gewoon de rust: vanuit Casa Cuenca ligt het allemaal binnen handbereik. Een paar ideeën om je verblijf mee te vullen.",
-        "en": "Whether you come for nature, culture, food or simply the peace and quiet: from Casa Cuenca it's all within reach. A few ideas to fill your stay.",
-        "es": "Ya sea por la naturaleza, la cultura, la comida o simplemente la tranquilidad: desde Casa Cuenca todo está al alcance. Algunas ideas para su estadía.",
+        "nl": "Of je nu komt voor de natuur, de cultuur, het eten of gewoon de rust: vanuit Mirador Cuenca ligt het allemaal binnen handbereik. Een paar ideeën om je verblijf mee te vullen.",
+        "en": "Whether you come for nature, culture, food or simply the peace and quiet: from Mirador Cuenca it's all within reach. A few ideas to fill your stay.",
+        "es": "Ya sea por la naturaleza, la cultura, la comida o simplemente la tranquilidad: desde Mirador Cuenca todo está al alcance. Algunas ideas para su estadía.",
     },
     "all_eyebrow": {"nl": "Overzicht", "en": "Overview", "es": "Resumen"},
     "all_title": {"nl": "Alle uitstapjes op een rij", "en": "All trips at a glance", "es": "Todas las excursiones"},
@@ -485,7 +525,7 @@ def build_index(lang):
     body = f"""<section class="hero" style="background-image:url('../images/hero.jpg')">
   <div class="hero-inner">
     <p class="eyebrow light">{HOME["hero_eyebrow"][lang]}</p>
-    <h1>Casa Cuenca</h1>
+    <h1>Mirador Cuenca</h1>
     <p>{HOME["hero_text"][lang]}</p>
     <a class="btn" href="book.html">{T["nav_cta"][lang]}</a>
     <a class="btn btn-ghost" href="house.html">{T["hero_cta"][lang]}</a>
@@ -502,8 +542,9 @@ def build_index(lang):
   <p><strong>${PRICE_PER_NIGHT}</strong> {T["per_night"][lang]} · {T["price_notes"][lang][0]}</p>
   <a class="btn" href="book.html">{T["book_cta"][lang]}</a>
 </section>
+{story(lang, WEEKEND["eyebrow"][lang], WEEKEND["teaser_title"][lang], WEEKEND["teaser"][lang], img="raam-uitzicht", link=("weekend.html", WEEKEND["teaser_link"]))}
 {reviews_section(lang)}"""
-    return page_shell(lang, "index", "Casa Cuenca", body, HOME["hero_text"][lang])
+    return page_shell(lang, "index", "Mirador Cuenca", body, HOME["hero_text"][lang])
 
 
 def build_house(lang):
@@ -512,7 +553,7 @@ def build_house(lang):
                   for n, c in GALLERY)
     stories = "".join(story(lang, st["eyebrow"][lang], st["title"][lang], st["text"][lang], img=st["img"], reverse=i % 2 == 1)
                       for i, st in enumerate(HOUSE_STORIES))
-    body = f"""<section class="page-head" style="background-image:url('../images/huis-zijkant.jpg')"><div><p class="eyebrow light">Casa Cuenca</p><h1>{T["house_title"][lang]}</h1></div></section>
+    body = f"""<section class="page-head" style="background-image:url('../images/huis-zijkant.jpg')"><div><p class="eyebrow light">Mirador Cuenca</p><h1>{T["house_title"][lang]}</h1></div></section>
 <div class="stats-band">{stats_row(lang)}</div>
 <section class="wrap narrow"><p class="lead">{T["house_intro"][lang]}</p></section>
 <div class="stories">{stories}</div>
@@ -574,6 +615,10 @@ def build_book(lang):
     <div class="calendar" data-lang="{lang}" data-prev="{T["prev"][lang]}" data-next="{T["next"][lang]}"></div>
     <p class="legend"><span class="lg free"></span>{T["cal_free"][lang]} <span class="lg busy"></span>{T["cal_busy"][lang]} <span class="lg sel"></span>{T["cal_sel"][lang]}</p>
   </div>
+</section>
+<section class="wrap tight">
+  <h2>{T["rules_title"][lang]}</h2>
+  <div class="trips">{info_cards(T["rules"][lang])}</div>
 </section>
 <section class="wrap form-wrap">{contact_form(lang)}</section>'''
     return page_shell(lang, "book", T["book_title"][lang], body, f"${PRICE_PER_NIGHT} {T['per_night'][lang]} · {T['price_notes'][lang][0]}")
@@ -683,6 +728,33 @@ LOC = {
             ("🚗", "¿Alquilar un auto?", "Para las excursiones conviene un auto de alquiler, que puede recoger en el aeropuerto de Cuenca. En la ciudad, los taxis son baratos y prácticos."),
         ],
     },
+    "faq_title": {"nl": "Veelgestelde vragen", "en": "Frequently asked questions", "es": "Preguntas frecuentes"},
+    "faq": {
+        "nl": [
+            ("Is het er veilig?", "Ja. Het huis ligt in een rustige, veilige omgeving."),
+            ("Heb ik een auto nodig?", "Niet per se. We kunnen een taxi voor je bellen naar de stad, en je kunt een taxi terug nemen. Voor uitstapjes verder weg is een huurauto of chauffeur handig."),
+            ("Waar doe ik boodschappen?", "Onderaan de heuvel zit een supermarkt. Grotere supermarkten vind je in Chaullabamba."),
+            ("Is er wifi?", "Ja, snelle wifi via glasvezel. Prima om te werken of films te streamen."),
+            ("Zijn handdoeken en beddengoed aanwezig?", "Ja, handdoeken en beddengoed zijn inbegrepen, en er is warm water."),
+            ("Mogen huisdieren mee of mag ik roken?", "Nee, huisdieren zijn helaas niet toegestaan en er wordt niet gerookt in het huis."),
+        ],
+        "en": [
+            ("Is it safe?", "Yes. The house is in a quiet, safe area."),
+            ("Do I need a car?", "Not necessarily. We can call you a taxi into town, and you can take a taxi back. For trips further afield, a rental car or driver is handy."),
+            ("Where can I buy groceries?", "There's a supermarket at the bottom of the hill. Bigger supermarkets are in Chaullabamba."),
+            ("Is there Wi-Fi?", "Yes, fast fibre-optic Wi-Fi. Great for working remotely or streaming."),
+            ("Are towels and bed linen provided?", "Yes, towels and bed linen are included, and there's hot water."),
+            ("Can I bring pets or smoke?", "Sorry, no pets, and no smoking in the house."),
+        ],
+        "es": [
+            ("¿Es seguro?", "Sí. La casa está en una zona tranquila y segura."),
+            ("¿Necesito un auto?", "No necesariamente. Podemos llamarle un taxi para ir a la ciudad y puede volver en taxi. Para excursiones más lejanas conviene un auto de alquiler o un chofer."),
+            ("¿Dónde hago las compras?", "Hay un supermercado al pie de la colina. Los supermercados más grandes están en Chaullabamba."),
+            ("¿Hay Wi-Fi?", "Sí, Wi-Fi rápido por fibra óptica. Ideal para trabajar o ver películas."),
+            ("¿Hay toallas y ropa de cama?", "Sí, las toallas y la ropa de cama están incluidas, y hay agua caliente."),
+            ("¿Se permiten mascotas o fumar?", "Lo sentimos, no se permiten mascotas ni fumar dentro de la casa."),
+        ],
+    },
     "practical_title": {"nl": "Goed om te weten", "en": "Good to know", "es": "Bueno saber"},
     "practical": {
         "nl": [
@@ -748,39 +820,43 @@ def build_location(lang):
   <h2>{LOC["practical_title"][lang]}</h2>
   <div class="trips">{info_cards(LOC["practical"][lang])}</div>
 </section>
+<section class="wrap tight faq" id="faq">
+  <h2>{LOC["faq_title"][lang]}</h2>
+  {"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in LOC["faq"][lang])}
+</section>
 <script src="../assets/leaflet/leaflet.js"></script>'''
     return page_shell(lang, "location", LOC["title"][lang], body, LOC["intro"][lang][:155])
 
 
 PRIVACY = {
     "title": {"nl": "Privacyverklaring", "en": "Privacy statement", "es": "Política de privacidad"},
-    "updated": {"nl": "Laatst bijgewerkt: 7 december 2026", "en": "Last updated: 7 December 2026", "es": "Última actualización: 7 de diciembre de 2026"},
+    "updated": {"nl": "Laatst bijgewerkt: 9 december 2026", "en": "Last updated: 9 December 2026", "es": "Última actualización: 9 de diciembre de 2026"},
     "sections": {
         "nl": [
-            ("Wie zijn wij?", f"Casa Cuenca is een vakantiehuis in de omgeving van Cuenca, Ecuador, dat wij privé verhuren. Wij zijn verantwoordelijk voor de verwerking van je persoonsgegevens via deze website. Je bereikt ons via <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
-            ("Welke gegevens verzamelen we?", "Alleen de gegevens die je zelf invult in het contact- of reserveringsformulier: je naam, e-mailadres, gewenste aankomst- en vertrekdatum, het aantal gasten en je bericht. Stuur je ons een e-mail of WhatsApp-bericht, dan ontvangen we ook de gegevens die je daarin deelt."),
+            ("Wie zijn wij?", f"Mirador Cuenca is een vakantiehuis in de omgeving van Cuenca, Ecuador, dat wij privé verhuren. Wij zijn verantwoordelijk voor de verwerking van je persoonsgegevens via deze website. Je bereikt ons via <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+            ("Welke gegevens verzamelen we?", "Alleen de gegevens die je zelf invult in het contact- of reserveringsformulier: je naam, e-mailadres, gewenste aankomst- en vertrekdatum, het aantal gasten, je bericht en, bij een weekendaanvraag, de opties die je kiest. Stuur je ons een e-mail of WhatsApp-bericht, dan ontvangen we ook de gegevens die je daarin deelt."),
             ("Waarvoor gebruiken we ze?", "Uitsluitend om je vraag te beantwoorden en, als je wilt boeken, om je reservering af te handelen. De grondslag is je verzoek om contact of de uitvoering van een (toekomstige) overeenkomst. We gebruiken je gegevens niet voor reclame en verkopen ze nooit aan anderen."),
-            ("Wie verwerken de gegevens nog meer?", "Het formulier wordt verstuurd via de dienst FormSubmit (formsubmit.co), die het bericht doorstuurt naar ons e-mailadres. De website zelf draait op GitHub Pages van GitHub, Inc.; GitHub kan voor beveiliging technische gegevens zoals je IP-adres vastleggen. Beide partijen zijn gevestigd in de Verenigde Staten. Gebruik je de WhatsApp-knop, dan geldt daarnaast het privacybeleid van WhatsApp."),
+            ("Wie verwerken de gegevens nog meer?", "Het formulier wordt verstuurd via de dienst FormSubmit (formsubmit.co), die het bericht doorstuurt naar ons e-mailadres. De website zelf draait op Netlify van Netlify, Inc.; Netlify kan voor beveiliging en de werking van de site technische gegevens zoals je IP-adres vastleggen. Beide partijen zijn gevestigd in de Verenigde Staten. Gebruik je de WhatsApp-knop, dan geldt daarnaast het privacybeleid van WhatsApp."),
             ("Cookies en statistieken", "Deze website gebruikt geen cookies, geen advertenties en geen bezoekersstatistieken. Ook de lettertypes worden vanaf deze website zelf geladen, niet via Google. Alleen de kaart op de pagina Ligging laadt kaartbeelden van OpenStreetMap; daarbij ziet OpenStreetMap je IP-adres."),
             ("Hoe lang bewaren we je gegevens?", "Niet langer dan nodig: berichten zonder boeking verwijderen we binnen een jaar, gegevens van een boeking bewaren we zolang dat voor de afhandeling of wettelijk nodig is."),
             ("Jouw rechten", "Je hebt het recht om je gegevens in te zien, te laten corrigeren of verwijderen, en om bezwaar te maken tegen het gebruik ervan. Stuur daarvoor een e-mail naar het adres hierboven. Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de toezichthouder in je land, in Nederland de Autoriteit Persoonsgegevens."),
             ("Welke wetten gelden?", "Wij houden ons aan de Algemene Verordening Gegevensbescherming (AVG) van de Europese Unie en aan de Ecuadoraanse wet op de bescherming van persoonsgegevens (Ley Orgánica de Protección de Datos Personales)."),
         ],
         "en": [
-            ("Who are we?", f"Casa Cuenca is a holiday home in the Cuenca area, Ecuador, which we rent out privately. We are responsible for the processing of your personal data through this website. You can reach us at <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
-            ("What data do we collect?", "Only the data you enter yourself in the contact or booking form: your name, email address, preferred arrival and departure dates, number of guests and your message. If you send us an email or WhatsApp message, we also receive the data you share there."),
+            ("Who are we?", f"Mirador Cuenca is a holiday home in the Cuenca area, Ecuador, which we rent out privately. We are responsible for the processing of your personal data through this website. You can reach us at <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+            ("What data do we collect?", "Only the data you enter yourself in the contact or booking form: your name, email address, preferred arrival and departure dates, number of guests, your message and, for a weekend request, the options you choose. If you send us an email or WhatsApp message, we also receive the data you share there."),
             ("What do we use it for?", "Only to answer your question and, if you want to book, to handle your reservation. The legal basis is your request for contact or the performance of a (future) agreement. We do not use your data for advertising and never sell it to anyone."),
-            ("Who else processes the data?", "The form is sent via the service FormSubmit (formsubmit.co), which forwards the message to our email address. The website itself runs on GitHub Pages by GitHub, Inc.; GitHub may log technical data such as your IP address for security purposes. Both are based in the United States. If you use the WhatsApp button, WhatsApp's privacy policy also applies."),
+            ("Who else processes the data?", "The form is sent via the service FormSubmit (formsubmit.co), which forwards the message to our email address. The website itself runs on Netlify by Netlify, Inc.; Netlify may log technical data such as your IP address for security and to keep the site running. Both are based in the United States. If you use the WhatsApp button, WhatsApp's privacy policy also applies."),
             ("Cookies and statistics", "This website uses no cookies, no advertising and no visitor statistics. The fonts are also loaded from this website itself, not from Google. Only the map on the Location page loads map tiles from OpenStreetMap, which can see your IP address."),
             ("How long do we keep your data?", "No longer than necessary: messages that do not lead to a booking are deleted within a year; booking data is kept as long as needed to handle the stay or as required by law."),
             ("Your rights", "You have the right to access, correct or delete your data, and to object to its use. To do so, send an email to the address above. If you are not satisfied with how we handle your data, you can file a complaint with the data protection authority in your country."),
             ("Which laws apply?", "We comply with the European Union's General Data Protection Regulation (GDPR) and Ecuador's personal data protection law (Ley Orgánica de Protección de Datos Personales)."),
         ],
         "es": [
-            ("¿Quiénes somos?", f"Casa Cuenca es una casa vacacional en los alrededores de Cuenca, Ecuador, que alquilamos de forma privada. Somos responsables del tratamiento de sus datos personales a través de este sitio web. Puede contactarnos en <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
-            ("¿Qué datos recopilamos?", "Solo los datos que usted ingresa en el formulario de contacto o de reserva: su nombre, correo electrónico, fechas de llegada y salida, número de huéspedes y su mensaje. Si nos escribe por correo o WhatsApp, también recibimos los datos que comparta allí."),
+            ("¿Quiénes somos?", f"Mirador Cuenca es una casa vacacional en los alrededores de Cuenca, Ecuador, que alquilamos de forma privada. Somos responsables del tratamiento de sus datos personales a través de este sitio web. Puede contactarnos en <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+            ("¿Qué datos recopilamos?", "Solo los datos que usted ingresa en el formulario de contacto o de reserva: su nombre, correo electrónico, fechas de llegada y salida, número de huéspedes, su mensaje y, en una solicitud de fin de semana, las opciones que elija. Si nos escribe por correo o WhatsApp, también recibimos los datos que comparta allí."),
             ("¿Para qué los usamos?", "Únicamente para responder a su consulta y, si desea reservar, para gestionar su reserva. La base legal es su solicitud de contacto o la ejecución de un (futuro) contrato. No usamos sus datos para publicidad y nunca los vendemos a terceros."),
-            ("¿Quién más trata los datos?", "El formulario se envía a través del servicio FormSubmit (formsubmit.co), que reenvía el mensaje a nuestro correo. El sitio web funciona en GitHub Pages de GitHub, Inc.; GitHub puede registrar datos técnicos como su dirección IP por motivos de seguridad. Ambos están establecidos en Estados Unidos. Si usa el botón de WhatsApp, también se aplica la política de privacidad de WhatsApp."),
+            ("¿Quién más trata los datos?", "El formulario se envía a través del servicio FormSubmit (formsubmit.co), que reenvía el mensaje a nuestro correo. El sitio web funciona en Netlify de Netlify, Inc.; Netlify puede registrar datos técnicos como su dirección IP por motivos de seguridad y para el funcionamiento del sitio. Ambos están establecidos en Estados Unidos. Si usa el botón de WhatsApp, también se aplica la política de privacidad de WhatsApp."),
             ("Cookies y estadísticas", "Este sitio no utiliza cookies, publicidad ni estadísticas de visitantes. Las fuentes tipográficas también se cargan desde este mismo sitio, no desde Google. Solo el mapa de la página Ubicación carga imágenes de OpenStreetMap, que puede ver su dirección IP."),
             ("¿Cuánto tiempo guardamos sus datos?", "No más de lo necesario: los mensajes que no terminan en una reserva se eliminan en un plazo de un año; los datos de una reserva se conservan el tiempo necesario para gestionarla o según lo exija la ley."),
             ("Sus derechos", "Tiene derecho a acceder, rectificar o eliminar sus datos, y a oponerse a su uso. Para ello, escríbanos al correo indicado arriba. Si no está conforme con el tratamiento de sus datos, puede presentar un reclamo ante la autoridad de protección de datos de su país; en Ecuador, la Superintendencia de Protección de Datos Personales."),
@@ -803,7 +879,7 @@ def build_privacy(lang):
   <p class="updated">{PRIVACY["updated"][lang]}</p>
   {secs}
 </section>'''
-    return page_shell(lang, "privacy", PRIVACY["title"][lang], body, PRIVACY["title"][lang] + " · Casa Cuenca")
+    return page_shell(lang, "privacy", PRIVACY["title"][lang], body, PRIVACY["title"][lang] + " · Mirador Cuenca")
 
 
 def build_food(lang):
@@ -824,12 +900,128 @@ def build_thanks(lang):
     return page_shell(lang, "thanks", T["thanks_title"][lang], body, T["thanks_text"][lang])
 
 
+# ---------- Weekendje weg ----------
+WEEKEND = {
+    "eyebrow": {"nl": "Weekendje weg", "en": "Weekend getaway", "es": "Escapada de fin de semana"},
+    "title": {"nl": "Een weekend rust, met uitzicht", "en": "A quiet weekend with a view", "es": "Un fin de semana tranquilo con vista"},
+    "intro": {
+        "nl": "Woon je in Cuenca en wil je even weg van de drukte? Op een half uur van de stad zit je op een stille heuvel met de Andes als uitzicht. Stel hieronder je eigen weekend samen: wij halen je op, vullen de koelkast en regelen de uitstapjes die jij leuk vindt.",
+        "en": "Living in Cuenca and ready for a break from the city? Half an hour away, you'll be on a quiet hillside with the Andes as your view. Build your own weekend below: we'll pick you up, stock the fridge and arrange the excursions you'd enjoy.",
+        "es": "¿Vive en Cuenca y quiere desconectarse de la ciudad? A media hora, estará en una colina tranquila con los Andes como vista. Arme su propio fin de semana: lo recogemos, llenamos la refrigeradora y organizamos las excursiones que le gusten.",
+    },
+    "teaser_title": {"nl": "Even weg uit de stad", "en": "Escape the city for a weekend", "es": "Escápese de la ciudad un fin de semana"},
+    "teaser": {
+        "nl": "Woon je in Cuenca? Stel je eigen weekendje weg samen: ophalen in de stad, een gevulde koelkast bij aankomst en uitstapjes naar keuze.",
+        "en": "Living in Cuenca? Build your own weekend getaway: pick-up in town, a stocked fridge when you arrive and the excursions of your choice.",
+        "es": "¿Vive en Cuenca? Arme su propia escapada: recogida en la ciudad, la refrigeradora llena al llegar y las excursiones que prefiera.",
+    },
+    "teaser_link": {"nl": "Stel je weekend samen", "en": "Build your weekend", "es": "Arme su fin de semana"},
+    "incl_title": {"nl": "Altijd inbegrepen", "en": "Always included", "es": "Siempre incluido"},
+    "incl": {
+        "nl": [f"Het hele huis voor jezelf, minimaal {MIN_NIGHTS} nachten", "Snelle wifi, warm water, handdoeken en beddengoed", "Het overdekte terras en de tuin met uitzicht", "Persoonlijke tips voor de omgeving"],
+        "en": [f"The whole house to yourself, minimum {MIN_NIGHTS} nights", "Fast Wi-Fi, hot water, towels and bed linen", "The covered terrace and garden with a view", "Personal tips for the area"],
+        "es": [f"Toda la casa para usted, mínimo {MIN_NIGHTS} noches", "Wi-Fi rápido, agua caliente, toallas y ropa de cama", "La terraza cubierta y el jardín con vista", "Recomendaciones personales de la zona"],
+    },
+    "price_line": {
+        "nl": f"${PRICE_PER_NIGHT} per nacht + ${CLEANING_FEE} schoonmaak. De extra's hieronder spreken we persoonlijk met je af: je krijgt van ons een voorstel met de totaalprijs.",
+        "en": f"${PRICE_PER_NIGHT} per night + ${CLEANING_FEE} cleaning. We'll agree the extras below with you personally: you'll get a proposal from us with the total price.",
+        "es": f"${PRICE_PER_NIGHT} por noche + ${CLEANING_FEE} de limpieza. Los extras de abajo los acordamos con usted: le enviaremos una propuesta con el precio total.",
+    },
+    "form_title": {"nl": "Stel je weekend samen", "en": "Build your weekend", "es": "Arme su fin de semana"},
+    "pickup_q": {"nl": "Wil je opgehaald worden?", "en": "Would you like to be picked up?", "es": "¿Quiere que lo recojamos?"},
+    "pickup": {
+        "nl": ["Nee, ik kom zelf", "Ja, in het centrum van Cuenca", "Ja, op het vliegveld van Cuenca"],
+        "en": ["No, I'll get there myself", "Yes, in Cuenca city centre", "Yes, at Cuenca airport"],
+        "es": ["No, llego por mi cuenta", "Sí, en el centro de Cuenca", "Sí, en el aeropuerto de Cuenca"],
+    },
+    "return": {"nl": "Breng me na afloop ook weer terug", "en": "Take me back at the end too", "es": "Llévenme de regreso al final también"},
+    "fridge_q": {"nl": "Zullen we de koelkast vullen?", "en": "Shall we stock the fridge?", "es": "¿Llenamos la refrigeradora?"},
+    "fridge": {
+        "nl": ["Nee, dank je", "Ontbijtpakket (brood, eieren, fruit, koffie, sap)", "Volledig gevuld (ontbijt, lunch en ingrediënten voor het diner)"],
+        "en": ["No, thank you", "Breakfast basics (bread, eggs, fruit, coffee, juice)", "Fully stocked (breakfast, lunch and dinner ingredients)"],
+        "es": ["No, gracias", "Desayuno básico (pan, huevos, fruta, café, jugo)", "Completa (desayuno, almuerzo e ingredientes para la cena)"],
+    },
+    "diet": {"nl": "Dieetwensen of allergieën?", "en": "Dietary wishes or allergies?", "es": "¿Preferencias alimentarias o alergias?"},
+    "exc_q": {"nl": "Welke uitstapjes lijken je leuk?", "en": "Which excursions would you enjoy?", "es": "¿Qué excursiones le gustarían?"},
+    "extras_q": {"nl": "Nog iets extra's?", "en": "Anything extra?", "es": "¿Algo más?"},
+    "extras": {
+        "nl": ["Chauffeur voor de uitstapjes", "Engelssprekende gids", "Barbecue of zelfgekookt diner op het terras", "Vroeg inchecken of laat uitchecken", "Iets te vieren (bloemen, taart of een fles wijn)"],
+        "en": ["A driver for the excursions", "An English-speaking guide", "Barbecue or home-cooked dinner on the terrace", "Early check-in or late check-out", "Something to celebrate (flowers, cake or a bottle of wine)"],
+        "es": ["Chofer para las excursiones", "Guía de habla inglesa", "Parrillada o cena casera en la terraza", "Entrada temprana o salida tardía", "Algo que celebrar (flores, pastel o una botella de vino)"],
+    },
+    "send": {"nl": "Vraag mijn weekend aan", "en": "Request my weekend", "es": "Solicitar mi fin de semana"},
+    "note": {
+        "nl": "Een aanvraag is nog geen boeking: we sturen je een voorstel met de totaalprijs en bevestigen je weekend per e-mail.",
+        "en": "A request is not yet a booking: we'll send you a proposal with the total price and confirm your weekend by email.",
+        "es": "Una solicitud aún no es una reserva: le enviaremos una propuesta con el precio total y confirmaremos su fin de semana por correo.",
+    },
+}
+# Uitstapjes die je in het weekendformulier kunt kiezen (titels uit TRIPS)
+WEEKEND_TRIPS = ["Historisch centrum van Cuenca", "Panamahoeden", "Mirador de Turi", "Warmwaterbronnen van Baños",
+                 "Nationaal Park Cajas", "Gualaceo en Chordeleg", "Waterval van Girón", "Ingapirca"]
+
+
+def opt(kind, name, value, label, checked=False):
+    return (f'<label class="opt"><input type="{kind}" name="{escape(name)}" value="{escape(value)}"'
+            f'{" checked" if checked else ""}><span>{label}</span></label>')
+
+
+def build_weekend(lang):
+    W = WEEKEND
+    incl = "".join(f"<li>{i}</li>" for i in W["incl"][lang])
+    nl_trips = {t["title"]["nl"]: t for t in TRIPS}
+    pickup = "".join(opt("radio", "Ophalen", W["pickup"]["nl"][i], W["pickup"][lang][i], i == 0) for i in range(3))
+    fridge = "".join(opt("radio", "Koelkast", W["fridge"]["nl"][i], W["fridge"][lang][i], i == 0) for i in range(3))
+    excs = "".join(opt("checkbox", f"Uitstapje: {n}", "ja",
+                       f'{nl_trips[n]["icon"]} {nl_trips[n]["title"][lang]} <small>({nl_trips[n]["time"][lang]})</small>')
+                   for n in WEEKEND_TRIPS)
+    extras = "".join(opt("checkbox", f"Extra: {W['extras']['nl'][i]}", "ja", W["extras"][lang][i]) for i in range(len(W["extras"][lang])))
+    form = f'''<form class="booking-form weekend-form" action="https://formsubmit.co/{EMAIL}" method="POST" {form_data_attrs(lang)}>
+  <h2>{W["form_title"][lang]}</h2>
+  <input type="hidden" name="_subject" value="Mirador Cuenca – weekendaanvraag via de website ({lang.upper()})">
+  <input type="hidden" name="_next" value="{SITE_URL}/{lang}/thanks.html">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+  <div class="row">
+    <label>{T["f_name"][lang]}<input type="text" name="naam" required autocomplete="name"></label>
+    <label>{T["f_email"][lang]}<input type="email" name="email" required autocomplete="email"></label>
+  </div>
+  <div class="row three">
+    <label>{T["f_arrive"][lang]}<input type="date" name="aankomst" id="f-arrive" required></label>
+    <label>{T["f_depart"][lang]}<input type="date" name="vertrek" id="f-depart" required></label>
+    <label>{T["f_guests"][lang]}<select name="gasten">{"".join(f"<option{' selected' if i == 2 else ''}>{i}</option>" for i in range(1, MAX_GUESTS + 1))}</select></label>
+  </div>
+  <p class="total" aria-live="polite" data-label="{T["f_total"][lang]}"></p>
+  <p class="form-error" role="alert" hidden></p>
+  <fieldset><legend>🚐 {W["pickup_q"][lang]}</legend><div class="opts">{pickup}</div>
+    <div class="opts">{opt("checkbox", "Terugbrengen", "ja", W["return"][lang])}</div></fieldset>
+  <fieldset><legend>🧺 {W["fridge_q"][lang]}</legend><div class="opts">{fridge}</div>
+    <label>{W["diet"][lang]} <small>({T["f_optional"][lang]})</small><input type="text" name="Dieetwensen"></label></fieldset>
+  <fieldset><legend>🗺️ {W["exc_q"][lang]}</legend><div class="opts two">{excs}</div></fieldset>
+  <fieldset><legend>✨ {W["extras_q"][lang]}</legend><div class="opts two">{extras}</div></fieldset>
+  <label>{T["f_msg"][lang]} <small>({T["f_optional"][lang]})</small><textarea name="bericht" rows="4"></textarea></label>
+  <button class="btn" type="submit">{W["send"][lang]}</button>
+  <p class="form-note">{W["note"][lang]} {PRIVACY["form_consent"][lang]}</p>
+</form>'''
+    body = f'''<section class="page-head" style="background-image:url('../images/uitzicht.jpg')"><div><p class="eyebrow light">{W["eyebrow"][lang]}</p><h1>{W["title"][lang]}</h1></div></section>
+<section class="wrap narrow"><p class="lead">{W["intro"][lang]}</p></section>
+<section class="wrap book">
+  <div class="price-card">
+    <p class="price"><span>${PRICE_PER_NIGHT}</span> {T["per_night"][lang]}</p>
+    <p>{W["price_line"][lang]}</p>
+  </div>
+  <div class="features"><p class="eyebrow">{W["incl_title"][lang]}</p><ul>{incl}</ul></div>
+</section>
+<section class="wrap form-wrap">{form}</section>'''
+    return page_shell(lang, "weekend", W["eyebrow"][lang], body, W["teaser"][lang])
+
+
 ROOT_INDEX = '''<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casa Cuenca</title>
+<title>Mirador Cuenca</title>
 <link rel="alternate" hreflang="nl" href="nl/index.html"><link rel="alternate" hreflang="en" href="en/index.html"><link rel="alternate" hreflang="es" href="es/index.html">
 <script>
 (function(){var l=(navigator.languages&&navigator.languages[0]||navigator.language||"en").slice(0,2).toLowerCase();
@@ -838,7 +1030,7 @@ if(["nl","en","es"].indexOf(l)<0)l="en";location.replace(l+"/index.html");})();
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="chooser">
-<h1>Casa Cuenca</h1>
+<h1>Mirador Cuenca</h1>
 <p><a class="btn" href="nl/index.html">Nederlands</a> <a class="btn" href="en/index.html">English</a> <a class="btn" href="es/index.html">Español</a></p>
 </body>
 </html>
@@ -847,7 +1039,8 @@ if(["nl","en","es"].indexOf(l)<0)l="en";location.replace(l+"/index.html");})();
 if __name__ == "__main__":
     builders = {"index": build_index, "house": build_house, "trips": build_trips,
                 "book": build_book, "contact": build_contact, "thanks": build_thanks,
-                "privacy": build_privacy, "food": build_food, "location": build_location}
+                "privacy": build_privacy, "food": build_food, "location": build_location,
+                "weekend": build_weekend}
     for lang in LANGS:
         d = ROOT / lang
         d.mkdir(exist_ok=True)

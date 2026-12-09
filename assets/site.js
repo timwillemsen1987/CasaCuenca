@@ -98,7 +98,9 @@ if (lb) {
     var a = fA.value, b = fD.value;
     if (a && b && b > a) {
       var n = Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
-      total.textContent = n + ' ' + total.dataset.label + ' $' + n * Number(form.dataset.price);
+      var clean = Number(form.dataset.cleaning || 0);
+      total.textContent = n + ' ' + total.dataset.label + ' $' + (n * Number(form.dataset.price) + clean) +
+        (clean ? ' (' + form.dataset.incl + ')' : '');
     } else total.textContent = '';
   }
   if (form) {
@@ -107,6 +109,7 @@ if (lb) {
     form.addEventListener('submit', function (e) {
       var a = fA.value, b = fD.value, msg = '';
       if ((a || b) && !(a && b && b > a)) msg = form.dataset.errDates;
+      else if (a && b && Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5) < Number(form.dataset.min || 1)) msg = form.dataset.errMin;
       else if (a && b && rangeBusy(a, b)) msg = form.dataset.errBusy;
       if (msg) { e.preventDefault(); err.textContent = msg; err.hidden = false; }
     });
