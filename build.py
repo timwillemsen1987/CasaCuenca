@@ -9,7 +9,7 @@ from html import escape
 ROOT = Path(__file__).parent
 LANGS = ["en", "es", "nl"]
 LANG_NAMES = {"nl": "Nederlands", "en": "English", "es": "Español"}
-PAGES = ["index", "house", "location", "trips", "food", "book", "contact"]
+PAGES = ["index", "house", "location", "trips", "food", "book", "about", "contact"]
 SITE_URL = "https://miradorcuenca.com"
 
 # Contactgegevens: vul hier je e-mailadres in (leeg = er staat "volgt binnenkort").
@@ -252,6 +252,9 @@ T["nav"]["en"]["food"] = "Food"
 T["nav"]["es"]["food"] = "Comida"
 T["nav"]["en"]["book"] = "Rates"
 T["nav"]["es"]["book"] = "Precios"
+T["nav"]["nl"]["about"] = "Over ons"
+T["nav"]["en"]["about"] = "About us"
+T["nav"]["es"]["about"] = "Nosotros"
 T["nav"]["nl"]["weekend"] = "Weekendje weg"
 T["nav"]["en"]["weekend"] = "Weekend getaway"
 T["nav"]["es"]["weekend"] = "Fin de semana"
@@ -1126,6 +1129,97 @@ def exp_band(lang):
             f'<a class="btn" href="weekend.html">{EXP["title"][lang]} →</a></section>')
 
 
+# ---------- Over ons ----------
+ABOUT = {
+    "title": {"nl": "Over ons", "en": "About us", "es": "Sobre nosotros"},
+    "eyebrow": {"nl": "Ons verhaal", "en": "Our story", "es": "Nuestra historia"},
+    "h1": {"nl": "Tim & Catalina", "en": "Tim & Catalina", "es": "Tim y Catalina"},
+    "lead": {
+        "nl": "Wij zijn Tim Willemsen en Catalina Montero Vega. Ons verhaal begon in Ecuador, en daarom voelt dit huis in de bergen bij Cuenca voor ons als thuiskomen. Nu delen we het graag met jou.",
+        "en": "We are Tim Willemsen and Catalina Montero Vega. Our story began in Ecuador, which is why this house in the mountains near Cuenca feels like coming home to us. Now we'd love to share it with you.",
+        "es": "Somos Tim Willemsen y Catalina Montero Vega. Nuestra historia empezó en Ecuador, y por eso esta casa en las montañas cerca de Cuenca se siente como volver a casa. Ahora nos encantaría compartirla con usted."},
+    "caption": {"nl": "Wij met ons gezin, op het terras met uitzicht over de bergen",
+                "en": "Our family on the terrace, with the mountains behind us",
+                "es": "Nuestra familia en la terraza, con las montañas detrás"},
+    "timeline_eyebrow": {"nl": "Van 2010 tot nu", "en": "From 2010 to today", "es": "De 2010 a hoy"},
+    "timeline": [
+        ("2010",
+         {"nl": "Een stage in Ecuador", "en": "An internship in Ecuador", "es": "Unas prácticas en Ecuador"},
+         {"nl": "Tim liep stage bij Continental Tire Andina S.A. in Ecuador. Daar ontmoette hij Catalina, en vanaf dat moment was Ecuador meer dan een stageplek.",
+          "en": "Tim was doing an internship at Continental Tire Andina S.A. in Ecuador. That's where he met Catalina, and from then on Ecuador was much more than a place to work.",
+          "es": "Tim hacía sus prácticas en Continental Tire Andina S.A. en Ecuador. Allí conoció a Catalina y, desde entonces, Ecuador fue mucho más que un lugar de trabajo."}),
+        ({"nl": "Daarna", "en": "Then", "es": "Después"},
+         {"nl": "Heen en weer", "en": "Back and forth", "es": "De ida y vuelta"},
+         {"nl": "Jarenlang reisden we heen en weer tussen Ecuador en Nederland, tussen twee families, twee talen en twee keukens.",
+          "en": "For years we travelled back and forth between Ecuador and the Netherlands: two families, two languages and two kitchens.",
+          "es": "Durante años viajamos de ida y vuelta entre Ecuador y los Países Bajos: dos familias, dos idiomas y dos cocinas."}),
+        ({"nl": "Thuis", "en": "Home", "es": "Hogar"},
+         {"nl": "Een leven in Nederland", "en": "A life in the Netherlands", "es": "Una vida en los Países Bajos"},
+         {"nl": "Uiteindelijk besloten we in Nederland te gaan wonen. Maar Ecuador liet ons nooit los.",
+          "en": "In the end we decided to settle in the Netherlands. But Ecuador never let go of us.",
+          "es": "Al final decidimos vivir en los Países Bajos. Pero Ecuador nunca nos soltó."}),
+        ({"nl": "Een paar jaar geleden", "en": "A few years ago", "es": "Hace unos años"},
+         {"nl": "Ons huis in de bergen", "en": "Our house in the mountains", "es": "Nuestra casa en las montañas"},
+         {"nl": "Uit liefde voor het land, de mensen en het eten bouwden we ons eigen huis bij Cuenca. Sindsdien brengen we hier zelf ook veel tijd door.",
+          "en": "Out of love for the country, the people and the food, we built our own house near Cuenca. Since then we've spent a good part of our time here ourselves.",
+          "es": "Por amor al país, a su gente y a su comida, construimos nuestra propia casa cerca de Cuenca. Desde entonces pasamos aquí buena parte de nuestro tiempo."}),
+    ],
+    "why_eyebrow": {"nl": "Waarom we het delen", "en": "Why we share it", "es": "Por qué lo compartimos"},
+    "why_title": {"nl": "Ecuador zoals wij het kennen", "en": "Ecuador the way we know it", "es": "Ecuador como lo conocemos"},
+    "why": {
+        "nl": "We gunnen anderen dezelfde mooie ervaring die wij hier hebben. Daarom verhuren we ons huis en organiseren we tours naar de plekken waar we zelf graag komen: van de straten van Cuenca tot de meren van Cajas en de warmwaterbronnen van Baños. Je verblijft in ons eigen huis, niet in een hotel, en we helpen je graag met tips, vervoer en een gids.",
+        "en": "We want others to have the same wonderful experience we have here. That's why we rent out our house and organise tours to the places we love ourselves: from the streets of Cuenca to the lakes of Cajas and the hot springs of Baños. You stay in our own home, not a hotel, and we're happy to help with tips, transport and a guide.",
+        "es": "Queremos que otros vivan la misma experiencia que vivimos nosotros aquí. Por eso alquilamos nuestra casa y organizamos tours a los lugares que más nos gustan: de las calles de Cuenca a las lagunas del Cajas y las aguas termales de Baños. Se queda en nuestra propia casa, no en un hotel, y con gusto le ayudamos con consejos, transporte y un guía."},
+    "values": {
+        "nl": [("🇪🇨", "Het land", "Bergen, meren, koloniale steden en Inca-ruïnes, allemaal dichtbij."),
+               ("🤝", "De mensen", "Hartelijk en gastvrij. Je voelt je hier snel welkom."),
+               ("🍲", "Het eten", "Van locro de papas tot verse fruitsappen op de markt.")],
+        "en": [("🇪🇨", "The country", "Mountains, lakes, colonial towns and Inca ruins, all close by."),
+               ("🤝", "The people", "Warm and welcoming. You'll feel at home here in no time."),
+               ("🍲", "The food", "From locro de papas to fresh fruit juices at the market.")],
+        "es": [("🇪🇨", "El país", "Montañas, lagunas, ciudades coloniales y ruinas incas, todo cerca."),
+               ("🤝", "La gente", "Cálida y acogedora. Aquí uno se siente en casa enseguida."),
+               ("🍲", "La comida", "Del locro de papas a los jugos de fruta fresca del mercado.")]},
+    "sign": {"nl": "Tot snel in Cuenca!", "en": "See you soon in Cuenca!", "es": "¡Nos vemos pronto en Cuenca!"},
+}
+
+
+def build_about(lang):
+    A = ABOUT
+    steps = "".join(
+        f'<li><span class="tl-when">{w if isinstance(w, str) else w[lang]}</span>'
+        f'<h3>{t[lang]}</h3><p>{x[lang]}</p></li>' for w, t, x in A["timeline"])
+    vals = "".join(f'<div class="about-val"><span aria-hidden="true">{i}</span><h3>{h}</h3><p>{d}</p></div>'
+                   for i, h, d in A["values"][lang])
+    body = f"""<section class="about-intro">
+  <p class="eyebrow">{A["eyebrow"][lang]}</p>
+  <h1>{A["h1"][lang]}</h1>
+  <p class="lead">{A["lead"][lang]}</p>
+</section>
+<figure class="about-photo">
+  <img src="../images/familie.jpg" srcset="../images/familie-klein.jpg 900w, ../images/familie.jpg 1800w" sizes="(max-width:1200px) 100vw, 1200px" alt="{escape(A["caption"][lang])}">
+  <figcaption>{A["caption"][lang]}</figcaption>
+</figure>
+<section class="wrap about-timeline">
+  <p class="eyebrow center">{A["timeline_eyebrow"][lang]}</p>
+  <ol class="timeline">{steps}</ol>
+</section>
+<section class="about-why">
+  <div class="wrap narrow">
+    <p class="eyebrow light center">{A["why_eyebrow"][lang]}</p>
+    <h2 class="center">{A["why_title"][lang]}</h2>
+    <p>{A["why"][lang]}</p>
+    <p class="about-sign">{A["sign"][lang]}<br><span>Tim &amp; Catalina</span></p>
+  </div>
+</section>
+<section class="wrap"><div class="about-vals">{vals}</div></section>
+<section class="price-band">
+  <a class="btn" href="weekend.html">✨ {EXP["title"][lang]}</a>
+  <a class="btn btn-ghost" href="book.html">{T["nav_cta"][lang]}</a>
+</section>"""
+    return page_shell(lang, "about", A["title"][lang], body, A["lead"][lang][:155])
+
+
 ROOT_INDEX = '''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1148,7 +1242,7 @@ if __name__ == "__main__":
     builders = {"index": build_index, "house": build_house, "trips": build_trips,
                 "book": build_book, "contact": build_contact, "thanks": build_thanks,
                 "privacy": build_privacy, "food": build_food, "location": build_location,
-                "weekend": build_weekend}
+                "weekend": build_weekend, "about": build_about}
     for lang in LANGS:
         d = ROOT / lang
         d.mkdir(exist_ok=True)
