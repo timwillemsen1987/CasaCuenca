@@ -189,18 +189,25 @@ if (lb) {
         try { sessionStorage.setItem('mc-request', JSON.stringify(info)); } catch (x) {}
         location.href = next.replace(/^https?:\/\/[^/]+/, '');   // altijd op hetzelfde domein blijven
       };
+      // Fallback: gewoon (zonder JavaScript) versturen; FormSubmit stuurt dan zelf door naar de bedankpagina
+      var done = false;
+      var fallback = function () {
+        if (done) return; done = true;
+        try { sessionStorage.setItem('mc-request', JSON.stringify(info)); } catch (x) {}
+        HTMLFormElement.prototype.submit.call(form);
+      };
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); fallback(); }, 12000);
       fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST', body: data, headers: { Accept: 'application/json' }
+        method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined
       }).then(function (r) { return r.json(); })
         .then(function (res) {
-          if (String(res.success) === 'true') goThanks();
-          else throw new Error(res.message || 'error');
+          clearTimeout(timer);
+          if (done) return;
+          if (String(res.success) === 'true') { done = true; goThanks(); }
+          else fallback();
         })
-        .catch(function () {
-          btn.disabled = false; btn.textContent = label;
-          err.textContent = form.dataset.errSend; err.hidden = false;
-          err.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
+        .catch(function () { clearTimeout(timer); fallback(); });
     });
   }
 
