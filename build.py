@@ -33,9 +33,7 @@ GALLERY = [
     ("huis-avond", {"nl": "Het huis bij avondlicht", "en": "The house in the evening light", "es": "La casa al atardecer"}),
     ("woonkamer-raam", {"nl": "De woonkamer met het grote raam", "en": "The living room and its big picture window", "es": "La sala con su gran ventanal"}),
     ("woonkamer", {"nl": "Woon- en eetkamer", "en": "Living and dining room", "es": "Sala y comedor"}),
-    ("raam-uitzicht", {"nl": "Uitzicht vanuit het raam", "en": "The view from the window", "es": "La vista desde la ventana"}),
     ("slaapkamer-twee", {"nl": "Slaapkamer met twee bedden", "en": "Bedroom with two beds", "es": "Dormitorio con dos camas"}),
-    ("badkamer", {"nl": "Badkamer", "en": "Bathroom", "es": "Baño"}),
     ("terras-balken", {"nl": "Het overdekte terras onder de houten balken", "en": "The covered terrace beneath the wooden beams", "es": "La terraza cubierta bajo las vigas de madera"}),
     ("terras", {"nl": "Uitzicht vanaf het overdekte terras", "en": "The view from the covered terrace", "es": "La vista desde la terraza cubierta"}),
     ("huis-vallei", {"nl": "Het huis boven de vallei", "en": "The house above the valley", "es": "La casa sobre el valle"}),
@@ -477,7 +475,7 @@ THEMES = [
                "en": ["The markets in central Cuenca", "Crafts and silverwork in Gualaceo and Chordeleg", "Ten dishes you have to try"],
                "es": ["Los mercados del centro de Cuenca", "Artesanías y filigrana en Gualaceo y Chordeleg", "Diez platos que debe probar"]},
      "link": ("food.html", {"nl": "Naar de eetgids", "en": "To the food guide", "es": "Ver la guía gastronómica"})},
-    {"id": "ontspannen", "img": "raam-uitzicht", "icon": "♨️",
+    {"id": "ontspannen", "img": "zonsondergang", "icon": "♨️",
      "eyebrow": {"nl": "Ontspannen", "en": "Relax", "es": "Relajarse"},
      "title": {"nl": "Langzaam aan", "en": "Slow down", "es": "Sin prisa"},
      "text": {"nl": "Soms is niets doen het mooiste uitstapje. Een boek op het terras, de wolken die over de bergen trekken, en 's middags een warm bad in Baños.",
@@ -583,7 +581,7 @@ def build_index(lang):
   <p><strong>${PRICE_PER_NIGHT}</strong> {T["per_night"][lang]} · {T["price_notes"][lang][0]}</p>
   <a class="btn" href="book.html">{T["book_cta"][lang]}</a>
 </section>
-{story(lang, WEEKEND["eyebrow"][lang], WEEKEND["teaser_title"][lang], WEEKEND["teaser"][lang], img="raam-uitzicht", link=("weekend.html", WEEKEND["teaser_link"]))}
+{story(lang, WEEKEND["eyebrow"][lang], WEEKEND["teaser_title"][lang], WEEKEND["teaser"][lang], img="terras", link=("weekend.html", WEEKEND["teaser_link"]))}
 {reviews_section(lang)}"""
     return page_shell(lang, "index", "Mirador Cuenca", body, HOME["hero_text"][lang])
 
