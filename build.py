@@ -319,7 +319,7 @@ def page_shell(lang, page, title, body, desc):
 </footer>
 {whatsapp_button(lang)}
 <div class="lightbox" hidden><button class="lb-close" aria-label="{T["close"][lang]}">×</button><img alt=""><p class="lb-cap"></p></div>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=3"></script>
 </body>
 </html>
 '''
@@ -355,13 +355,12 @@ def calendar_block(lang, help_text):
 def contact_form(lang):
     if not EMAIL:
         return ""
-    return f'''<form class="booking-form" action="https://formsubmit.co/{EMAIL}" method="POST"
+    return f'''<form class="booking-form" name="boeking-{lang}" action="/{lang}/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field"
       {form_data_attrs(lang)}>
+  <input type="hidden" name="form-name" value="boeking-{lang}">
   <h2>{T["form_title"][lang]}</h2>
-  <input type="hidden" name="_subject" value="Mirador Cuenca – nieuw bericht via de website ({lang.upper()})">
-  <input type="hidden" name="_next" value="{SITE_URL}/{lang}/thanks.html">
-  <input type="hidden" name="_template" value="table">
-  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+  <input type="hidden" name="subject" value="Mirador Cuenca – nieuw bericht via de website ({lang.upper()})">
+  <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off">
   <div class="row">
     <label>{T["f_name"][lang]}<input type="text" name="naam" required autocomplete="name"></label>
     <label>{T["f_email"][lang]}<input type="email" name="email" required autocomplete="email"></label>
@@ -893,7 +892,7 @@ PRIVACY = {
             ("Wie zijn wij?", f"Mirador Cuenca is een vakantiehuis in de omgeving van Cuenca, Ecuador, dat wij privé verhuren. Wij zijn verantwoordelijk voor de verwerking van je persoonsgegevens via deze website. Je bereikt ons via <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
             ("Welke gegevens verzamelen we?", "Alleen de gegevens die je zelf invult in het contact- of reserveringsformulier: je naam, e-mailadres, gewenste aankomst- en vertrekdatum, het aantal gasten, je bericht en, bij een weekendaanvraag, de opties die je kiest. Stuur je ons een e-mail of WhatsApp-bericht, dan ontvangen we ook de gegevens die je daarin deelt."),
             ("Waarvoor gebruiken we ze?", "Uitsluitend om je vraag te beantwoorden en, als je wilt boeken, om je reservering af te handelen. De grondslag is je verzoek om contact of de uitvoering van een (toekomstige) overeenkomst. We gebruiken je gegevens niet voor reclame en verkopen ze nooit aan anderen."),
-            ("Wie verwerken de gegevens nog meer?", "Het formulier wordt verstuurd via de dienst FormSubmit (formsubmit.co), die het bericht doorstuurt naar ons e-mailadres. De website zelf draait op Netlify van Netlify, Inc.; Netlify kan voor beveiliging en de werking van de site technische gegevens zoals je IP-adres vastleggen. Beide partijen zijn gevestigd in de Verenigde Staten. Gebruik je de WhatsApp-knop, dan geldt daarnaast het privacybeleid van WhatsApp."),
+            ("Wie verwerken de gegevens nog meer?", "Het formulier wordt verwerkt door Netlify Forms (van Netlify, Inc.), die het bericht doorstuurt naar ons e-mailadres. De website zelf draait op Netlify van Netlify, Inc.; Netlify kan voor beveiliging en de werking van de site technische gegevens zoals je IP-adres vastleggen. Beide partijen zijn gevestigd in de Verenigde Staten. Gebruik je de WhatsApp-knop, dan geldt daarnaast het privacybeleid van WhatsApp."),
             ("Cookies en statistieken", "Deze website gebruikt geen cookies, geen advertenties en geen bezoekersstatistieken. Ook de lettertypes worden vanaf deze website zelf geladen, niet via Google. Alleen de kaart op de pagina Ligging laadt kaartbeelden van OpenStreetMap; daarbij ziet OpenStreetMap je IP-adres."),
             ("Hoe lang bewaren we je gegevens?", "Niet langer dan nodig: berichten zonder boeking verwijderen we binnen een jaar, gegevens van een boeking bewaren we zolang dat voor de afhandeling of wettelijk nodig is."),
             ("Jouw rechten", "Je hebt het recht om je gegevens in te zien, te laten corrigeren of verwijderen, en om bezwaar te maken tegen het gebruik ervan. Stuur daarvoor een e-mail naar het adres hierboven. Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de toezichthouder in je land, in Nederland de Autoriteit Persoonsgegevens."),
@@ -903,7 +902,7 @@ PRIVACY = {
             ("Who are we?", f"Mirador Cuenca is a holiday home in the Cuenca area, Ecuador, which we rent out privately. We are responsible for the processing of your personal data through this website. You can reach us at <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
             ("What data do we collect?", "Only the data you enter yourself in the contact or booking form: your name, email address, preferred arrival and departure dates, number of guests, your message and, for a weekend request, the options you choose. If you send us an email or WhatsApp message, we also receive the data you share there."),
             ("What do we use it for?", "Only to answer your question and, if you want to book, to handle your reservation. The legal basis is your request for contact or the performance of a (future) agreement. We do not use your data for advertising and never sell it to anyone."),
-            ("Who else processes the data?", "The form is sent via the service FormSubmit (formsubmit.co), which forwards the message to our email address. The website itself runs on Netlify by Netlify, Inc.; Netlify may log technical data such as your IP address for security and to keep the site running. Both are based in the United States. If you use the WhatsApp button, WhatsApp's privacy policy also applies."),
+            ("Who else processes the data?", "The form is processed by Netlify Forms (by Netlify, Inc.), which forwards the message to our email address. The website itself runs on Netlify by Netlify, Inc.; Netlify may log technical data such as your IP address for security and to keep the site running. Both are based in the United States. If you use the WhatsApp button, WhatsApp's privacy policy also applies."),
             ("Cookies and statistics", "This website uses no cookies, no advertising and no visitor statistics. The fonts are also loaded from this website itself, not from Google. Only the map on the Location page loads map tiles from OpenStreetMap, which can see your IP address."),
             ("How long do we keep your data?", "No longer than necessary: messages that do not lead to a booking are deleted within a year; booking data is kept as long as needed to handle the stay or as required by law."),
             ("Your rights", "You have the right to access, correct or delete your data, and to object to its use. To do so, send an email to the address above. If you are not satisfied with how we handle your data, you can file a complaint with the data protection authority in your country."),
@@ -913,7 +912,7 @@ PRIVACY = {
             ("¿Quiénes somos?", f"Mirador Cuenca es una casa vacacional en los alrededores de Cuenca, Ecuador, que alquilamos de forma privada. Somos responsables del tratamiento de sus datos personales a través de este sitio web. Puede contactarnos en <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
             ("¿Qué datos recopilamos?", "Solo los datos que usted ingresa en el formulario de contacto o de reserva: su nombre, correo electrónico, fechas de llegada y salida, número de huéspedes, su mensaje y, en una solicitud de fin de semana, las opciones que elija. Si nos escribe por correo o WhatsApp, también recibimos los datos que comparta allí."),
             ("¿Para qué los usamos?", "Únicamente para responder a su consulta y, si desea reservar, para gestionar su reserva. La base legal es su solicitud de contacto o la ejecución de un (futuro) contrato. No usamos sus datos para publicidad y nunca los vendemos a terceros."),
-            ("¿Quién más trata los datos?", "El formulario se envía a través del servicio FormSubmit (formsubmit.co), que reenvía el mensaje a nuestro correo. El sitio web funciona en Netlify de Netlify, Inc.; Netlify puede registrar datos técnicos como su dirección IP por motivos de seguridad y para el funcionamiento del sitio. Ambos están establecidos en Estados Unidos. Si usa el botón de WhatsApp, también se aplica la política de privacidad de WhatsApp."),
+            ("¿Quién más trata los datos?", "El formulario es procesado por Netlify Forms (de Netlify, Inc.), que reenvía el mensaje a nuestro correo. El sitio web funciona en Netlify de Netlify, Inc.; Netlify puede registrar datos técnicos como su dirección IP por motivos de seguridad y para el funcionamiento del sitio. Ambos están establecidos en Estados Unidos. Si usa el botón de WhatsApp, también se aplica la política de privacidad de WhatsApp."),
             ("Cookies y estadísticas", "Este sitio no utiliza cookies, publicidad ni estadísticas de visitantes. Las fuentes tipográficas también se cargan desde este mismo sitio, no desde Google. Solo el mapa de la página Ubicación carga imágenes de OpenStreetMap, que puede ver su dirección IP."),
             ("¿Cuánto tiempo guardamos sus datos?", "No más de lo necesario: los mensajes que no terminan en una reserva se eliminan en un plazo de un año; los datos de una reserva se conservan el tiempo necesario para gestionarla o según lo exija la ley."),
             ("Sus derechos", "Tiene derecho a acceder, rectificar o eliminar sus datos, y a oponerse a su uso. Para ello, escríbanos al correo indicado arriba. Si no está conforme con el tratamiento de sus datos, puede presentar un reclamo ante la autoridad de protección de datos de su país; en Ecuador, la Superintendencia de Protección de Datos Personales."),
@@ -1135,14 +1134,13 @@ def build_weekend(lang):
                         f' data-en="{i}"') for i in range(2))
     extras = "".join(opt("checkbox", f"Extra: {X['extras']['nl'][i]}", "ja", X["extras"][lang][i]) for i in range(2))
     labels = escape(json.dumps(X["labels"][lang], ensure_ascii=False))
-    form = f'''<form class="booking-form exp-form" action="https://formsubmit.co/{EMAIL}" method="POST" {form_data_attrs(lang)}
+    form = f'''<form class="booking-form exp-form" name="ervaring-{lang}" action="/{lang}/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field" {form_data_attrs(lang)}
       data-labels="{labels}" data-pickup="{PICKUP_PRICE}" data-bf="{BREAKFAST_PRICE}" data-bf-extra="{BREAKFAST_EXTRA_PP}"
       data-en-pp="{ENGLISH_GUIDE_PP}" data-cocktail="{COCKTAIL_PP}">
-  <input type="hidden" name="_subject" value="Mirador Cuenca – experience request ({lang.upper()})">
-  <input type="hidden" name="_next" value="{SITE_URL}/{lang}/thanks.html">
-  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="form-name" value="ervaring-{lang}">
+  <input type="hidden" name="subject" value="Mirador Cuenca – experience request ({lang.upper()})">
   <input type="hidden" name="Geschatte prijs" class="est-field" value="">
-  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+  <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off">
   <div class="exp-layout">
   <div class="exp-steps">
   <fieldset class="dates-step"><legend><span class="step">1</span>📅 {X["s1"][lang]}</legend>

@@ -184,30 +184,24 @@ if (lb) {
       btn.disabled = true; btn.textContent = form.dataset.sending;
       var data = new FormData(form);
       var info = { exp: !!isExp, a: fA.value, b: fD.value, g: data.get('gasten') || '', est: data.get('Geschatte prijs') || '' };
-      var next = form.querySelector('input[name="_next"]').value;
+      var next = form.getAttribute('action');
       var goThanks = function () {
         try { sessionStorage.setItem('mc-request', JSON.stringify(info)); } catch (x) {}
-        location.href = next.replace(/^https?:\/\/[^/]+/, '');   // altijd op hetzelfde domein blijven
+        location.href = next;
       };
-      // Fallback: gewoon (zonder JavaScript) versturen; FormSubmit stuurt dan zelf door naar de bedankpagina
-      var done = false;
-      var fallback = function () {
-        if (done) return; done = true;
-        try { sessionStorage.setItem('mc-request', JSON.stringify(info)); } catch (x) {}
-        HTMLFormElement.prototype.submit.call(form);
+      var fail = function () {
+        btn.disabled = false; btn.textContent = label;
+        err.textContent = form.dataset.errSend; err.hidden = false;
+        err.scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
       var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); fallback(); }, 12000);
-      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined
-      }).then(function (r) { return r.json(); })
-        .then(function (res) {
-          clearTimeout(timer);
-          if (done) return;
-          if (String(res.success) === 'true') { done = true; goThanks(); }
-          else fallback();
-        })
-        .catch(function () { clearTimeout(timer); fallback(); });
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      // Netlify Forms: URL-gecodeerd naar de site zelf sturen
+      fetch('/', {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(), signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) { clearTimeout(timer); if (r.ok) goThanks(); else fail(); })
+        .catch(function () { clearTimeout(timer); fail(); });
     });
   }
 
