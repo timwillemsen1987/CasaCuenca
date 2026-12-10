@@ -6,7 +6,7 @@
 <title>Rates &amp; availability · Mirador Cuenca</title>
 <meta name="description" content="$80 per night · For the whole house, up to 6 guests">
 <link rel="alternate" hreflang="en" href="../en/book.html"><link rel="alternate" hreflang="es" href="../es/book.html"><link rel="alternate" hreflang="nl" href="../nl/book.html">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=4">
 </head>
 <body class="page-book">
 <header class="top">
@@ -19,21 +19,57 @@
 </header>
 <main>
 <section class="page-head" style="background-image:url('../images/huis-tuin.jpg')"><h1>Rates & availability</h1></section>
-<section class="wrap book">
-  <div class="price-card">
-    <p class="price"><span>$80</span> per night</p>
-    <ul><li>For the whole house, up to 6 guests</li><li>3 bedrooms and 2 bathrooms</li><li>One-time cleaning fee: $20</li><li>Minimum stay: 2 nights</li><li>Price in US dollars (Ecuador's currency)</li><li>Airport pick-up available: just ask in your request</li></ul>
-  </div>
-  <div class="cal-wrap">
-    <h2>Availability</h2>
-    <p class="cal-help">Click your arrival day and then your departure day; the dates will be filled in on the form below.</p>
+<section class="wrap form-wrap exp-wrap"><form class="booking-form exp-form book-form" name="boeking-en" action="/en/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-sending="Sending…" data-err-send="Sending didn&#x27;t work. Please try again, or email us at timwillemsen1987@hotmail.com." data-price="80" data-cleaning="20" data-min="2" data-incl="incl. cleaning" data-err-min="The minimum stay is 2 nights." data-err-dates="The departure date must be after the arrival date." data-err-busy="The house is (partly) booked during this period."
+      data-labels="{&quot;title&quot;: &quot;Your estimate&quot;, &quot;stay&quot;: &quot;{n} nights + cleaning&quot;, &quot;pickup&quot;: &quot;Pick-up and transfers&quot;, &quot;fridge&quot;: &quot;Breakfast basics&quot;, &quot;tours&quot;: &quot;Tours ({g} people)&quot;, &quot;english&quot;: &quot;English-speaking guide&quot;, &quot;cocktail&quot;: &quot;Cocktail evening ({g} people)&quot;, &quot;total&quot;: &quot;Estimated total&quot;, &quot;request&quot;: &quot;Fully stocked fridge: price on request&quot;, &quot;empty&quot;: &quot;Choose your dates and options to see an estimate.&quot;, &quot;fine&quot;: &quot;Entrance fees and meals not included. Final price confirmed by email.&quot;}" data-pickup="15" data-bf="25" data-bf-extra="10"
+      data-en-pp="10" data-cocktail="45" data-autoscroll="1">
+  <input type="hidden" name="form-name" value="boeking-en">
+  <input type="hidden" name="subject" value="Mirador Cuenca – booking request (EN)">
+  <input type="hidden" name="Geschatte prijs" class="est-field" value="">
+  <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off">
+  <div class="exp-layout">
+  <div class="exp-steps">
+  <fieldset class="dates-step"><legend><span class="step">1</span>📅 Your dates</legend>
+    <p class="cal-help">Click your arrival day, then your departure day. You can then request your booking straight away.</p>
     <div class="calendar" data-lang="en" data-prev="Previous" data-next="Next"
       data-pick-arrive="Click your arrival day." data-pick-depart="Now pick your departure day."
       data-nights="nights" data-clear="Clear"></div>
     <p class="cal-sum" aria-live="polite"></p>
     <p class="legend"><span class="lg free"></span>Available <span class="lg busy"></span>Booked <span class="lg sel"></span>Your selection</p>
+    <div class="row three">
+      <label>Arrival<input type="date" name="aankomst" id="f-arrive" required></label>
+      <label>Departure<input type="date" name="vertrek" id="f-depart" required></label>
+      <label>Number of guests<select name="gasten"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    </div>
+    <p class="total" hidden data-label="nights · total"></p>
+    <p class="form-error" role="alert" hidden></p>
+  </fieldset>
+  <div class="after-dates">
+  <p class="gate-note">🔒 First choose your arrival and departure dates in the calendar above.</p>
+  <fieldset class="gated mode-step"><legend><span class="step">2</span>How would you like to book?</legend>
+    <div class="mode-cards"><label class="mode-card"><input type="radio" name="Soort boeking" value="Alleen het huis" data-long="0" checked><span class="mode-ico" aria-hidden="true">🏡</span><span><strong>Just the house</strong><small>Quick and simple: your dates, your details, done.</small></span></label><label class="mode-card"><input type="radio" name="Soort boeking" value="Huis met extra's" data-long="1"><span class="mode-ico" aria-hidden="true">✨</span><span><strong>House with extras</strong><small>Pick-up, a stocked fridge, guided excursions or a cocktail evening.</small></span></label></div></fieldset>
+  <fieldset class="gated extra"><legend><span class="step plus">+</span>🚐 Pick-up</legend>
+    <div class="opts"><label class="opt"><input type="radio" name="Ophalen" value="Nee, ik kom zelf" data-fix="0" checked><span>No, I'll get there myself</span></label><label class="opt"><input type="radio" name="Ophalen" value="Ja, in het centrum van Cuenca ($15)" data-fix="15"><span>Yes, in Cuenca city centre ($15)</span></label><label class="opt"><input type="radio" name="Ophalen" value="Ja, op het vliegveld van Cuenca ($15)" data-fix="15"><span>Yes, at Cuenca airport ($15)</span></label></div><div class="opts"><label class="opt"><input type="checkbox" name="Terugbrengen" value="ja" data-fix="15" class="ret"><span>Take me back at the end too ($15)</span></label></div><p class="hint">Price per trip for the whole group.</p></fieldset>
+  <fieldset class="gated extra"><legend><span class="step plus">+</span>🧺 Stock the fridge</legend><div class="opts"><label class="opt"><input type="radio" name="Koelkast" value="Nee, dank je" data-fridge="0" checked><span>No, thank you</span></label><label class="opt"><input type="radio" name="Koelkast" value="Ontbijtpakket: brood, eieren, fruit, koffie, sap ($25 voor 2 personen, +$10 per extra persoon)" data-fridge="1"><span>Breakfast basics: bread, eggs, fruit, coffee, juice ($25 for 2 people, +$10 per extra person)</span></label><label class="opt"><input type="radio" name="Koelkast" value="Volledig gevuld: ontbijt, lunch en ingrediënten voor het diner (prijs op aanvraag)" data-fridge="2"><span>Fully stocked: breakfast, lunch and dinner ingredients (price on request)</span></label></div>
+    <label>Dietary wishes or allergies? <small>(optional)</small><input type="text" name="Dieetwensen"></label></fieldset>
+  <fieldset class="gated extra"><legend><span class="step plus">+</span>🗺️ Private guided tours</legend>
+    <p class="hint">Private tours for your group only, starting at the house, with private transport and a guide. Prices per person for 2 or more guests. Entrance fees and meals not included. Travelling alone? Price on request.</p><div class="exp-cards"><label class="exp-card"><input type="checkbox" name="Tour: Historisch centrum van Cuenca" value="ja" data-id="centre" data-pp="45" data-kind="tour"><span class="exp-ico" aria-hidden="true">⛪</span><span class="exp-body"><strong>Cuenca historic centre</strong><span class="exp-dur">3 hours</span></span><span class="exp-price">$45 <small>per person</small></span></label><label class="exp-card"><input type="checkbox" name="Tour: Mirador de Turi" value="ja" data-id="turi" data-pp="25" data-kind="tour"><span class="exp-ico" aria-hidden="true">🌄</span><span class="exp-body"><strong>Mirador de Turi</strong><span class="exp-dur">2 hours</span></span><span class="exp-price">$25 <small>per person</small></span></label><label class="exp-card"><input type="checkbox" name="Tour: Historisch centrum + Turi samen" value="ja" data-id="combo" data-pp="60" data-kind="tour"><span class="exp-ico" aria-hidden="true">🏙️</span><span class="exp-body"><strong>Historic centre + Turi combined</strong><span class="exp-dur">4–5 hours</span></span><span class="exp-price">$60 <small>per person</small></span></label><label class="exp-card"><input type="checkbox" name="Tour: Nationaal Park Cajas" value="ja" data-id="cajas" data-pp="65" data-kind="tour"><span class="exp-ico" aria-hidden="true">🏞️</span><span class="exp-body"><strong>Cajas National Park</strong><span class="exp-dur">Half day (~5 hours)</span></span><span class="exp-price">$65 <small>per person</small></span></label><label class="exp-card addon"><input type="checkbox" name="Tour: + Forelvissen in Cajas (materiaal inbegrepen)" value="ja" data-id="fishing" data-pp="25" data-kind="addon"><span class="exp-ico" aria-hidden="true">🎣</span><span class="exp-body"><strong>+ Trout fishing in Cajas (gear included)</strong><span class="exp-dur">+ ~2 hours</span></span><span class="exp-price">+ $25 <small>per person</small></span></label><label class="exp-card"><input type="checkbox" name="Tour: Waterval van Girón" value="ja" data-id="giron" data-pp="60" data-kind="tour"><span class="exp-ico" aria-hidden="true">💧</span><span class="exp-body"><strong>Girón waterfall</strong><span class="exp-dur">Half day (~5 hours)</span></span><span class="exp-price">$60 <small>per person</small></span></label><label class="exp-card"><input type="checkbox" name="Tour: Warmwaterbronnen van Baños" value="ja" data-id="banos" data-pp="30" data-kind="tour"><span class="exp-ico" aria-hidden="true">♨️</span><span class="exp-body"><strong>Baños hot springs</strong><span class="exp-dur">3 hours</span></span><span class="exp-price">$30 <small>per person</small> <small>+ entrance</small></span></label><label class="exp-card"><input type="checkbox" name="Tour: Luxe spadag: Piedra de Agua (spacircuit inbegrepen)" value="ja" data-id="piedra" data-pp="70" data-kind="tour"><span class="exp-ico" aria-hidden="true">🛁</span><span class="exp-body"><strong>Luxury spa day: Piedra de Agua (spa circuit included)</strong><span class="exp-dur">3–4 hours</span></span><span class="exp-price">$70 <small>per person</small></span></label><label class="exp-card"><input type="checkbox" name="Tour: Gualaceo en Chordeleg" value="ja" data-id="gualaceo" data-pp="50" data-kind="tour"><span class="exp-ico" aria-hidden="true">💍</span><span class="exp-body"><strong>Gualaceo & Chordeleg</strong><span class="exp-dur">Half day (~5 hours)</span></span><span class="exp-price">$50 <small>per person</small></span></label><label class="exp-card"><input type="checkbox" name="Tour: Paute" value="ja" data-id="paute" data-pp="45" data-kind="tour"><span class="exp-ico" aria-hidden="true">🌸</span><span class="exp-body"><strong>Paute</strong><span class="exp-dur">Half day (~4 hours)</span></span><span class="exp-price">$45 <small>per person</small></span></label><label class="exp-card"><input type="checkbox" name="Tour: Inca-ruïnes van Ingapirca" value="ja" data-id="ingapirca" data-pp="80" data-kind="tour"><span class="exp-ico" aria-hidden="true">🏛️</span><span class="exp-body"><strong>Ingapirca Inca ruins</strong><span class="exp-dur">Full day (~9 hours)</span></span><span class="exp-price">$80 <small>per person</small> <small>+ entrance</small></span></label></div></fieldset>
+  <fieldset class="gated extra"><legend><span class="step plus">+</span>🗣️ Guide language</legend><div class="opts"><label class="opt"><input type="radio" name="Gids" value="Spaans" data-en="0" checked><span>Spanish-speaking guide (included)</span></label><label class="opt"><input type="radio" name="Gids" value="Engels" data-en="1"><span>English-speaking guide (+$10 per person per tour)</span></label></div></fieldset>
+  <fieldset class="gated extra"><legend><span class="step plus">+</span>🍹 Andean cocktail evening</legend><p class="hint">A bartender from Cuenca comes to the house and mixes cocktails and drinks from Andean ingredients: naranjilla, uvilla, tree tomato, warm canelazo with local cane spirit, and more. About 2 to 3 hours on the terrace, with a few small snacks.</p>
+    <div class="opts"><label class="opt"><input type="checkbox" name="Cocktailavond" value="ja" class="cocktail"><span>Yes, I'd love a cocktail evening at the house ($45 per person, minimum 2)</span></label></div></fieldset>
+  <fieldset class="gated"><legend><span class="step">3</span>✍️ Your details</legend>
+    <div class="row">
+      <label>Name<input type="text" name="naam" required autocomplete="name"></label>
+      <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <div class="opts"><label class="opt"><input type="checkbox" name="Extra: Vroeg inchecken of laat uitchecken" value="ja"><span>Early check-in or late check-out</span></label><label class="opt"><input type="checkbox" name="Extra: Iets te vieren (bloemen, taart of een fles wijn)" value="ja"><span>Something to celebrate (flowers, cake or a bottle of wine)</span></label></div>
+    <label>Message <small>(optional)</small><textarea name="bericht" rows="3"></textarea></label></fieldset>
   </div>
-</section>
+  </div>
+  <aside class="estimate" aria-live="polite"><div class="est-price"><p class="price"><span>$80</span> per night</p><ul><li>For the whole house, up to 6 guests</li><li>3 bedrooms and 2 bathrooms</li><li>One-time cleaning fee: $20</li><li>Minimum stay: 2 nights</li></ul></div><h3>Your estimate</h3><div class="est-lines"></div>
+    <button class="btn" type="submit">Request a booking</button>
+    <p class="form-note">A request is not yet a booking: we'll confirm your stay by email. By sending, you agree to our <a href="privacy.html">privacy statement</a>.</p></aside>
+  </div>
+</form></section>
 <section class="wrap tight">
   <h2>Good to know before you book</h2>
   <div class="trips"><article class="trip">
@@ -56,34 +92,12 @@
   <div><h3>House rules</h3><p>No smoking in the house, and sorry, no pets.</p></div>
 </article></div>
 </section>
-<section class="wrap tight"><p class="exp-line">✨ Want to add private tours, a stocked fridge or an Andean cocktail evening? <a href="weekend.html">Build your Cuenca experience →</a></p></section>
-<section class="wrap form-wrap"><form class="booking-form" name="boeking-en" action="/en/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field"
-      data-sending="Sending…" data-err-send="Sending didn&#x27;t work. Please try again, or email us at timwillemsen1987@hotmail.com." data-price="80" data-cleaning="20" data-min="2" data-incl="incl. cleaning" data-err-min="The minimum stay is 2 nights." data-err-dates="The departure date must be after the arrival date." data-err-busy="The house is (partly) booked during this period.">
-  <input type="hidden" name="form-name" value="boeking-en">
-  <h2>Request a booking or ask a question</h2>
-  <input type="hidden" name="subject" value="Mirador Cuenca – nieuw bericht via de website (EN)">
-  <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off">
-  <div class="row">
-    <label>Name<input type="text" name="naam" required autocomplete="name"></label>
-    <label>Email address<input type="email" name="email" required autocomplete="email"></label>
-  </div>
-  <div class="row three">
-    <label>Arrival <small>(optional)</small><input type="date" name="aankomst" id="f-arrive"></label>
-    <label>Departure <small>(optional)</small><input type="date" name="vertrek" id="f-depart"></label>
-    <label>Number of guests<select name="gasten"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-  </div>
-  <p class="total" aria-live="polite" data-label="nights · total"></p>
-  <p class="form-error" role="alert" hidden></p>
-  <label>Message<textarea name="bericht" rows="5"></textarea></label>
-  <button class="btn" type="submit">Send</button>
-  <p class="form-note">A request is not yet a booking: we'll confirm your stay by email. By sending, you agree to our <a href="privacy.html">privacy statement</a>.</p>
-</form></section>
 </main>
 <footer class="foot">
   <p>Mirador Cuenca · Cuenca area, Azuay province, Ecuador · <a href="privacy.html">Privacy</a></p>
 </footer>
 <a class="wa-btn" href="https://wa.me/31644144811?text=Hello%21%20I%20have%20a%20question%20about%20Mirador%20Cuenca." target="_blank" rel="noopener" aria-label="Send us a WhatsApp message" title="Send us a WhatsApp message"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 <div class="lightbox" hidden><button class="lb-close" aria-label="Close">×</button><img alt=""><p class="lb-cap"></p></div>
-<script src="../assets/site.js?v=3"></script>
+<script src="../assets/site.js?v=4"></script>
 </body>
 </html>

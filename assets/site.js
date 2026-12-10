@@ -9,7 +9,7 @@ if (btn) btn.addEventListener('click', function () {
 var lb = document.querySelector('.lightbox');
 if (lb) {
   var img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap');
-  document.querySelectorAll('.gallery a').forEach(function (a) {
+  document.querySelectorAll('.gallery a, a.trip-img').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       img.src = a.getAttribute('href');
@@ -115,6 +115,11 @@ if (lb) {
       if (!arrive || depart || k <= arrive || rangeBusy(arrive, k)) { arrive = busy[k] ? null : k; depart = null; }
       else depart = k;
       syncFields(); render(); update();
+      // Data gekozen? Dan meteen door naar het boeken
+      if (form && form.dataset.autoscroll && arrive && depart && !datesProblem(arrive, depart)) {
+        var next = form.querySelector('.after-dates');
+        if (next) setTimeout(function () { next.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+      }
     });
     // Voorproefje van de periode tijdens het kiezen van de vertrekdag
     cal.addEventListener('mouseover', function (e) {
@@ -138,6 +143,12 @@ if (lb) {
   var total = form && form.querySelector('.total');
   var err = form && form.querySelector('.form-error');
   var isExp = form && form.classList.contains('exp-form');
+  // Prijzen-pagina: "alleen het huis" of "huis met extra's"
+  function longMode() {
+    if (!form || !form.querySelector('.mode-step')) return true;
+    var m = form.querySelector('input[name="Soort boeking"]:checked');
+    return !!(m && m.dataset.long === '1');
+  }
   function datesProblem(a, b) {
     if (!a && !b) return isExp ? 'empty' : '';
     if (!(a && b && b > a)) return form.dataset.errDates;
@@ -146,7 +157,7 @@ if (lb) {
     return '';
   }
   function update() {
-    if (!form) return;
+    if (!form || !fA) return;
     var a = fA.value, b = fD.value, problem = datesProblem(a, b);
     // Toon een foutmelding pas als beide data gekozen zijn
     if (a && b && problem && problem !== 'empty') { err.textContent = problem; err.hidden = false; }
@@ -158,7 +169,9 @@ if (lb) {
     } else total.textContent = '';
     if (isExp) {   // eerst de data, dan pas de ervaring
       var ok = !problem;
-      form.querySelectorAll('fieldset.gated').forEach(function (fs) { fs.disabled = !ok; });
+      var lm = longMode();
+      form.classList.toggle('long', lm);
+      form.querySelectorAll('fieldset.gated').forEach(function (fs) { fs.disabled = !ok || (fs.classList.contains('extra') && !lm); });
       form.querySelector('.estimate button[type=submit]').disabled = !ok;
       form.classList.toggle('locked', !ok);
     }
@@ -172,9 +185,10 @@ if (lb) {
     if (fA) { fA.min = today; fA.addEventListener('change', onDate); }
     if (fD) { fD.min = today; fD.addEventListener('change', onDate); }
 
+    form.addEventListener('change', function (e) { if (e.target.name === 'Soort boeking') update(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var problem = datesProblem(fA.value, fD.value);
+      var problem = fA ? datesProblem(fA.value, fD.value) : '';
       if (problem) {
         err.textContent = problem === 'empty' ? form.dataset.errDates : problem; err.hidden = false;
         (cal || err).scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -183,7 +197,7 @@ if (lb) {
       var btn = form.querySelector('button[type=submit]'), label = btn.textContent;
       btn.disabled = true; btn.textContent = form.dataset.sending;
       var data = new FormData(form);
-      var info = { exp: !!isExp, a: fA.value, b: fD.value, g: data.get('gasten') || '', est: data.get('Geschatte prijs') || '' };
+      var info = { exp: !!isExp && longMode(), a: fA ? fA.value : '', b: fD ? fD.value : '', g: data.get('gasten') || '', est: data.get('Geschatte prijs') || '' };
       var next = form.getAttribute('action');
       var goThanks = function () {
         try { sessionStorage.setItem('mc-request', JSON.stringify(info)); } catch (x) {}
@@ -261,11 +275,14 @@ if (lb) {
   var num = function (v) { return Number(v) || 0; };
   var q = function (s) { return f.querySelector(s); }, qa = function (s) { return f.querySelectorAll(s); };
   var byId = function (id) { return q('input[data-id="' + id + '"]'); };
+  var mode = f.querySelector('.mode-step');
   function calc() {
     var g = num(f.gasten.value) || 2, gp = Math.max(g, 2), lines = [], sum = 0;
+    var m = mode && f.querySelector('input[name="Soort boeking"]:checked'), long = !mode || !!(m && m.dataset.long === '1');
     var a = f.aankomst.value, b = f.vertrek.value, n = 0;
     if (a && b && b > a) n = Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
     if (n > 0) { var st = n * num(f.dataset.price) + num(f.dataset.cleaning); lines.push([L.stay.replace('{n}', n), st]); sum += st; }
+    if (!long) return finish(lines, sum, '', true);
     var pu = q('input[name="Ophalen"]:checked'), ret = q('input.ret'), pk = num(pu && pu.dataset.fix);
     ret.disabled = !pk; if (!pk) ret.checked = false;
     if (ret.checked) pk += num(ret.dataset.fix);
@@ -279,11 +296,14 @@ if (lb) {
     var en = q('input[name="Gids"]:checked');
     if (en && en.dataset.en === '1' && tours) { var e = tours * gp * num(f.dataset.enPp); lines.push([L.english, e]); sum += e; }
     if (q('input.cocktail').checked) { var c = gp * num(f.dataset.cocktail); lines.push([L.cocktail.replace('{g}', gp), c]); sum += c; }
+    finish(lines, sum, note);
+  }
+  function finish(lines, sum, note, short) {
     var html = lines.map(function (l) { return '<p><span>' + l[0] + '</span><span>$' + l[1] + '</span></p>'; }).join('');
     if (!lines.length) html = '<p class="est-empty">' + L.empty + '</p>';
     else html += '<p class="est-total"><span>' + L.total + '</span><span>$' + sum + '</span></p>';
     if (note) html += '<p class="est-note">' + note + '</p>';
-    html += '<p class="est-fine">' + L.fine + '</p>';
+    if (!short) html += '<p class="est-fine">' + L.fine + '</p>';
     box.innerHTML = html;
     field.value = lines.length ? '$' + sum + (note ? ' + ' + note : '') : '';
   }

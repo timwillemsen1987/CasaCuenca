@@ -407,3 +407,28 @@ h1,h2{letter-spacing:.01em}
 .thanks-sum p{display:flex;justify-content:space-between;gap:1rem;margin:.35rem 0}
 .thanks-sum p span{color:var(--muted)}
 .thanks-sum .thanks-exp{display:block;color:var(--muted);font-size:.9rem;margin-top:.8rem}
+
+/* Prijzen: direct boeken, kort of uitgebreid */
+.after-dates,#slaapkamers,#cajas{scroll-margin-top:90px}
+.mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.9rem}
+.booking-form label.mode-card{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:start;gap:.6rem;margin:0;padding:1rem;border:2px solid var(--line,#e4d9c8);background:var(--cream);color:var(--ink);font-weight:400;cursor:pointer;transition:border-color .15s,background .15s}
+.booking-form label.mode-card:hover{border-color:var(--terracotta)}
+.booking-form label.mode-card:has(input:checked){border-color:var(--terracotta);background:#fdeee6}
+.booking-form label.mode-card input{width:auto;margin:.3rem 0 0;accent-color:var(--terracotta)}
+.mode-ico{font-size:1.5rem;line-height:1}
+.mode-card strong{display:block;color:var(--sky);font-size:1.05rem}
+.mode-card small{display:block;margin-top:.2rem;font-size:.86rem}
+.book-form:not(.long) fieldset.extra{display:none}
+.booking-form .step.plus{background:var(--sky)}
+.est-price{border-bottom:1px solid var(--line,#e4d9c8);margin:0 0 1rem;padding-bottom:.8rem}
+.est-price .price{margin:0 0 .4rem}
+.est-price .price span{font-size:2.4rem}
+.est-price ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.88rem}
+.est-price li{margin:.15rem 0}
+@media (max-width:640px){.mode-cards{grid-template-columns:1fr}}
+
+/* Kaartjes met foto (bijv. gerechten) */
+.trip.has-img{display:block;padding:0;overflow:hidden}
+.trip.has-img .trip-img img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.trip.has-img>div{padding:1.2rem 1.4rem}
+.gallery.beds img{aspect-ratio:4/3}

@@ -6,7 +6,7 @@
 <title>Contacto · Mirador Cuenca</title>
 <meta name="description" content="¿Preguntas sobre la casa o la zona? No dude en escribirnos.">
 <link rel="alternate" hreflang="en" href="../en/contact.html"><link rel="alternate" hreflang="es" href="../es/contact.html"><link rel="alternate" hreflang="nl" href="../nl/contact.html">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=4">
 </head>
 <body class="page-contact">
 <header class="top">
@@ -26,26 +26,20 @@
     <dt>WhatsApp</dt><dd><a href="https://wa.me/31644144811" target="_blank" rel="noopener">+31644144811</a></dd>
     <dt>Ubicación</dt><dd>Alrededores de Cuenca, provincia del Azuay, Ecuador</dd>
   </dl>
-  <form class="booking-form" name="boeking-es" action="/es/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field"
+  <form class="booking-form question-form" name="vraag-es" action="/es/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field"
       data-sending="Enviando…" data-err-send="No se pudo enviar. Inténtelo de nuevo o escríbanos a timwillemsen1987@hotmail.com." data-price="80" data-cleaning="20" data-min="2" data-incl="incl. limpieza" data-err-min="La estadía mínima es de 2 noches." data-err-dates="La fecha de salida debe ser posterior a la de llegada." data-err-busy="La casa está (parcialmente) ocupada en estas fechas.">
-  <input type="hidden" name="form-name" value="boeking-es">
-  <h2>Solicitar una reserva o hacer una pregunta</h2>
-  <input type="hidden" name="subject" value="Mirador Cuenca – nieuw bericht via de website (ES)">
+  <input type="hidden" name="form-name" value="vraag-es">
+  <h2>Haga una pregunta</h2>
+  <input type="hidden" name="subject" value="Mirador Cuenca – nieuwe vraag via de website (ES)">
   <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off">
   <div class="row">
     <label>Nombre<input type="text" name="naam" required autocomplete="name"></label>
     <label>Correo electrónico<input type="email" name="email" required autocomplete="email"></label>
   </div>
-  <div class="row three">
-    <label>Llegada <small>(opcional)</small><input type="date" name="aankomst" id="f-arrive"></label>
-    <label>Salida <small>(opcional)</small><input type="date" name="vertrek" id="f-depart"></label>
-    <label>Número de huéspedes<select name="gasten"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-  </div>
-  <p class="total" aria-live="polite" data-label="noches · total"></p>
+  <label>Mensaje<textarea name="bericht" rows="6" required></textarea></label>
   <p class="form-error" role="alert" hidden></p>
-  <label>Mensaje<textarea name="bericht" rows="5"></textarea></label>
   <button class="btn" type="submit">Enviar</button>
-  <p class="form-note">Una solicitud aún no es una reserva: confirmaremos su estadía por correo. Al enviar, acepta nuestra <a href="privacy.html">política de privacidad</a>.</p>
+  <p class="form-note">¿Quiere reservar? Puede hacerlo en la página de <a href="book.html">Precios</a>. Al enviar, acepta nuestra <a href="privacy.html">política de privacidad</a>.</p>
 </form>
 </section>
 </main>
@@ -54,6 +48,6 @@
 </footer>
 <a class="wa-btn" href="https://wa.me/31644144811?text=%C2%A1Hola%21%20Tengo%20una%20pregunta%20sobre%20Mirador%20Cuenca." target="_blank" rel="noopener" aria-label="Envíenos un WhatsApp" title="Envíenos un WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 <div class="lightbox" hidden><button class="lb-close" aria-label="Cerrar">×</button><img alt=""><p class="lb-cap"></p></div>
-<script src="../assets/site.js?v=3"></script>
+<script src="../assets/site.js?v=4"></script>
 </body>
 </html>

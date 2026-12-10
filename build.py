@@ -33,13 +33,30 @@ GALLERY = [
     ("huis-avond", {"nl": "Het huis bij avondlicht", "en": "The house in the evening light", "es": "La casa al atardecer"}),
     ("woonkamer-raam", {"nl": "De woonkamer met het grote raam", "en": "The living room and its big picture window", "es": "La sala con su gran ventanal"}),
     ("woonkamer", {"nl": "Woon- en eetkamer", "en": "Living and dining room", "es": "Sala y comedor"}),
-    ("slaapkamer-twee", {"nl": "Slaapkamer met twee bedden", "en": "Bedroom with two beds", "es": "Dormitorio con dos camas"}),
+    ("keuken", {"nl": "De keuken met kookeiland", "en": "The kitchen with its island", "es": "La cocina con isla"}),
+    ("badkamer", {"nl": "Badkamer met inloopdouche", "en": "Bathroom with walk-in shower", "es": "Baño con ducha"}),
+    ("huis-terras", {"nl": "Het huis met het overdekte terras", "en": "The house and its covered terrace", "es": "La casa con su terraza cubierta"}),
     ("terras-balken", {"nl": "Het overdekte terras onder de houten balken", "en": "The covered terrace beneath the wooden beams", "es": "La terraza cubierta bajo las vigas de madera"}),
     ("terras", {"nl": "Uitzicht vanaf het overdekte terras", "en": "The view from the covered terrace", "es": "La vista desde la terraza cubierta"}),
+    ("tuin-voetbal", {"nl": "De tuin, met plek om te voetballen", "en": "The garden, with room for football", "es": "El jardín, con espacio para jugar fútbol"}),
     ("huis-vallei", {"nl": "Het huis boven de vallei", "en": "The house above the valley", "es": "La casa sobre el valle"}),
     ("huis-zijkant", {"nl": "Het huis tussen de bergen", "en": "The house among the mountains", "es": "La casa entre montañas"}),
     ("zonsondergang", {"nl": "Zonsondergang vanuit de tuin", "en": "Sunset from the garden", "es": "Atardecer desde el jardín"}),
 ]
+
+# Foto's van de slaapkamers en bedden (pagina Het huis)
+BEDROOMS = [
+    ("slaapkamer", {"nl": "Slaapkamer met uitzicht over de bergen", "en": "Bedroom with a view of the mountains", "es": "Dormitorio con vista a las montañas"}),
+    ("slaapkamer-bedden", {"nl": "Slaapkamer met een tweepersoonsbed en een eenpersoonsbed", "en": "Bedroom with a double bed and a single bed", "es": "Dormitorio con una cama doble y una individual"}),
+    ("slaapkamer-twee", {"nl": "Het eenpersoonsbed bij het raam", "en": "The single bed by the window", "es": "La cama individual junto a la ventana"}),
+    ("slaapkamer-dubbel", {"nl": "Tweepersoonsbed met gestoffeerd hoofdbord", "en": "Double bed with upholstered headboard", "es": "Cama doble con cabecera tapizada"}),
+]
+BEDROOMS_TITLE = {"nl": "De slaapkamers en bedden", "en": "The bedrooms and beds", "es": "Los dormitorios y las camas"}
+BEDROOMS_INTRO = {
+    "nl": f"Drie slaapkamers met plek voor maximaal {MAX_GUESTS} gasten. Beddengoed en handdoeken liggen voor je klaar.",
+    "en": f"Three bedrooms with room for up to {MAX_GUESTS} guests. Bed linen and towels are ready for you.",
+    "es": f"Tres dormitorios con espacio para hasta {MAX_GUESTS} huéspedes. La ropa de cama y las toallas están listas para usted.",
+}
 
 TRIPS = [
     {"icon": "⛪", "time": {"nl": "In de stad", "en": "In the city", "es": "En la ciudad"},
@@ -49,13 +66,13 @@ TRIPS = [
         "en": "The colonial centre has been a UNESCO World Heritage Site since 1999. See the blue domes of the New Cathedral, browse the flower market and stroll along the Tomebamba river.",
         "es": "El centro colonial es Patrimonio Cultural de la Humanidad de la UNESCO desde 1999. Visite las cúpulas azules de la Catedral Nueva, el mercado de flores y pasee junto al río Tomebamba."}},
     {"icon": "🎩", "time": {"nl": "In de stad", "en": "In the city", "es": "En la ciudad"},
-     "title": {"nl": "Panamahoeden", "en": "Panama hats", "es": "Sombreros de paja toquilla"},
+     "title": {"nl": "Werkplaats van panamahoeden", "en": "Panama hat workshop", "es": "Taller de sombreros de paja toquilla"},
      "text": {
         "nl": "De beroemde 'panamahoed' komt eigenlijk uit Ecuador, en Cuenca is het centrum van het vlechten. In de werkplaatsen en musea in de stad zie je hoe de hoeden van toquilla-stro worden gemaakt.",
         "en": "The famous 'Panama hat' actually comes from Ecuador, and Cuenca is the centre of its weaving. Workshops and museums in town show how the toquilla straw hats are made.",
         "es": "El famoso 'Panama hat' es en realidad ecuatoriano, y Cuenca es el centro de su tejido. En talleres y museos de la ciudad se puede ver cómo se elaboran los sombreros de paja toquilla."}},
     {"icon": "🌄", "time": {"nl": "± 15 min", "en": "± 15 min", "es": "± 15 min"},
-     "title": {"nl": "Mirador de Turi", "en": "Mirador de Turi", "es": "Mirador de Turi"},
+     "title": {"nl": "Zonsondergang bij de Mirador de Turi", "en": "Sunset at the Mirador de Turi", "es": "Atardecer en el Mirador de Turi"},
      "text": {
         "nl": "Uitkijkpunt bij een kerkje op een heuvel, met een weids uitzicht over de hele stad. Vooral mooi bij zonsondergang en 's avonds als de lichtjes aangaan.",
         "en": "A lookout by a small hilltop church with a sweeping view over the whole city. Especially beautiful at sunset and in the evening when the lights come on.",
@@ -208,7 +225,12 @@ T = {
     "cal_sel": {"nl": "Jouw selectie", "en": "Your selection", "es": "Su selección"},
     "prev": {"nl": "Vorige", "en": "Previous", "es": "Anterior"},
     "next": {"nl": "Volgende", "en": "Next", "es": "Siguiente"},
-    "form_title": {"nl": "Reservering aanvragen of vraag stellen", "en": "Request a booking or ask a question", "es": "Solicitar una reserva o hacer una pregunta"},
+    "form_title": {"nl": "Stel een vraag", "en": "Ask a question", "es": "Haga una pregunta"},
+    "q_note": {
+        "nl": "Wil je boeken? Dat doe je op de pagina <a href=\"book.html\">Prijzen</a>.",
+        "en": "Want to book? You can do that on the <a href=\"book.html\">Rates</a> page.",
+        "es": "¿Quiere reservar? Puede hacerlo en la página de <a href=\"book.html\">Precios</a>.",
+    },
     "f_name": {"nl": "Naam", "en": "Name", "es": "Nombre"},
     "f_email": {"nl": "E-mailadres", "en": "Email address", "es": "Correo electrónico"},
     "f_arrive": {"nl": "Aankomst", "en": "Arrival", "es": "Llegada"},
@@ -307,7 +329,7 @@ def page_shell(lang, page, title, body, desc):
 <title>{escape(full_title)}</title>
 <meta name="description" content="{escape(desc)}">
 {alts}
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=4">
 </head>
 <body class="page-{page}">
 {nav(lang, page)}
@@ -319,7 +341,7 @@ def page_shell(lang, page, title, body, desc):
 </footer>
 {whatsapp_button(lang)}
 <div class="lightbox" hidden><button class="lb-close" aria-label="{T["close"][lang]}">×</button><img alt=""><p class="lb-cap"></p></div>
-<script src="../assets/site.js?v=3"></script>
+<script src="../assets/site.js?v=4"></script>
 </body>
 </html>
 '''
@@ -355,26 +377,20 @@ def calendar_block(lang, help_text):
 def contact_form(lang):
     if not EMAIL:
         return ""
-    return f'''<form class="booking-form" name="boeking-{lang}" action="/{lang}/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field"
+    return f'''<form class="booking-form question-form" name="vraag-{lang}" action="/{lang}/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field"
       {form_data_attrs(lang)}>
-  <input type="hidden" name="form-name" value="boeking-{lang}">
+  <input type="hidden" name="form-name" value="vraag-{lang}">
   <h2>{T["form_title"][lang]}</h2>
-  <input type="hidden" name="subject" value="Mirador Cuenca – nieuw bericht via de website ({lang.upper()})">
+  <input type="hidden" name="subject" value="Mirador Cuenca – nieuwe vraag via de website ({lang.upper()})">
   <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off">
   <div class="row">
     <label>{T["f_name"][lang]}<input type="text" name="naam" required autocomplete="name"></label>
     <label>{T["f_email"][lang]}<input type="email" name="email" required autocomplete="email"></label>
   </div>
-  <div class="row three">
-    <label>{T["f_arrive"][lang]} <small>({T["f_optional"][lang]})</small><input type="date" name="aankomst" id="f-arrive"></label>
-    <label>{T["f_depart"][lang]} <small>({T["f_optional"][lang]})</small><input type="date" name="vertrek" id="f-depart"></label>
-    <label>{T["f_guests"][lang]}<select name="gasten">{"".join(f"<option>{i}</option>" for i in range(1, MAX_GUESTS + 1))}</select></label>
-  </div>
-  <p class="total" aria-live="polite" data-label="{T["f_total"][lang]}"></p>
+  <label>{T["f_msg"][lang]}<textarea name="bericht" rows="6" required></textarea></label>
   <p class="form-error" role="alert" hidden></p>
-  <label>{T["f_msg"][lang]}<textarea name="bericht" rows="5"></textarea></label>
   <button class="btn" type="submit">{T["f_send"][lang]}</button>
-  <p class="form-note">{T["f_note"][lang]} {PRIVACY["form_consent"][lang]}</p>
+  <p class="form-note">{T["q_note"][lang]} {PRIVACY["form_consent"][lang]}</p>
 </form>'''
 
 
@@ -396,10 +412,19 @@ def reviews_section(lang):
 
 
 def trip_cards(lang, trips):
-    return "".join(f'''<article class="trip">
+    def card(t):
+        img = t.get("img")
+        if img and (ROOT / "images" / f"{img}.jpg").exists():
+            klein = f"{img}-klein" if (ROOT / "images" / f"{img}-klein.jpg").exists() else img
+            return f'''<article class="trip has-img">
+  <a class="trip-img" href="../images/{img}.jpg" data-caption="{escape(t["title"][lang])}"><img src="../images/{klein}.jpg" alt="{escape(t["title"][lang])}" loading="lazy"></a>
+  <div><p class="trip-time">{t["time"][lang]}</p><h3>{t["title"][lang]}</h3><p>{t["text"][lang]}</p></div>
+</article>'''
+        return f'''<article class="trip">
   <div class="trip-icon" aria-hidden="true">{t["icon"]}</div>
   <div><p class="trip-time">{t["time"][lang]}</p><h3>{t["title"][lang]}</h3><p>{t["text"][lang]}</p></div>
-</article>''' for t in trips)
+</article>'''
+    return "".join(card(t) for t in trips)
 
 
 STATS = {
@@ -448,51 +473,51 @@ HOME = {
 THEMES = [
     {"id": "natuur", "img": "cajas-meer", "icon": "🏞️",
      "eyebrow": {"nl": "Natuur & wandelen", "en": "Nature & hiking", "es": "Naturaleza y caminatas"},
-     "title": {"nl": "Hoog in de Andes", "en": "High in the Andes", "es": "En lo alto de los Andes"},
-     "text": {"nl": "Trek je wandelschoenen aan: rond Cuenca vind je ruige hoogvlaktes, glasheldere meren en watervallen, op korte afstand van het huis.",
-              "en": "Lace up your boots: around Cuenca you'll find rugged highlands, crystal-clear lakes and waterfalls, all within a short drive of the house.",
-              "es": "Póngase las botas: alrededor de Cuenca hay páramos, lagunas cristalinas y cascadas, a poca distancia de la casa."},
-     "items": {"nl": ["Wandelen langs de meren van Nationaal Park Cajas", "De waterval El Chorro de Girón", "Zonsondergang bij de Mirador de Turi"],
-               "en": ["Hiking among the lakes of Cajas National Park", "The El Chorro de Girón waterfall", "Sunset at the Mirador de Turi"],
-               "es": ["Caminatas entre las lagunas del Parque Nacional Cajas", "La cascada El Chorro de Girón", "Atardecer en el Mirador de Turi"]}},
-    {"id": "cultuur", "img": None, "icon": "⛪", "tone": "sky",
+     "title": {"nl": "Nationaal Park Cajas", "en": "Cajas National Park", "es": "Parque Nacional Cajas"},
+     "text": {"nl": "Op zo'n 45 minuten van Cuenca ligt Cajas: ruig hooggebergte met honderden heldere meren, mos en páramo, op 3.100 tot 4.450 meter hoogte. Neem warme kleren en regenkleding mee: het weer verandert er snel.",
+              "en": "About 45 minutes from Cuenca lies Cajas: rugged highlands with hundreds of clear lakes, moss and páramo, at 3,100 to 4,450 metres. Bring warm clothes and rain gear: the weather changes quickly.",
+              "es": "A unos 45 minutos de Cuenca está el Cajas: páramo andino con cientos de lagunas cristalinas y musgos, entre 3.100 y 4.450 metros. Lleve ropa abrigada e impermeable: el clima cambia rápido."},
+     "items": {"nl": ["Wandelen langs de meren, voor elk niveau", "Forelvissen in een van de meren", "Lunchen met uitzicht onderweg"],
+               "en": ["Hiking along the lakes, for every level", "Trout fishing in one of the lakes", "Lunch with a view along the way"],
+               "es": ["Caminatas junto a las lagunas, para todos los niveles", "Pesca de truchas en una de las lagunas", "Almuerzo con vista en el camino"]},
+     "link": ("#cajas", {"nl": "Bekijk de foto's uit Cajas", "en": "See the photos from Cajas", "es": "Ver las fotos del Cajas"})},
+    {"id": "cultuur", "img": "kathedraal", "icon": "⛪",
      "eyebrow": {"nl": "Cultuur & geschiedenis", "en": "Culture & history", "es": "Cultura e historia"},
-     "title": {"nl": "Koloniale pracht en Inca-erfgoed", "en": "Colonial splendour and Inca heritage", "es": "Esplendor colonial y herencia inca"},
-     "text": {"nl": "Van de blauwe koepels van de kathedraal tot de Zonnetempel van Ingapirca: de geschiedenis van Ecuador ligt hier voor het oprapen.",
-              "en": "From the cathedral's blue domes to the Temple of the Sun at Ingapirca: Ecuador's history is all around you here.",
-              "es": "De las cúpulas azules de la catedral al Templo del Sol de Ingapirca: la historia del Ecuador está por todas partes."},
-     "items": {"nl": ["Het historische centrum van Cuenca (UNESCO-werelderfgoed)", "De Inca-ruïnes van Ingapirca", "Een werkplaats van panamahoeden bezoeken"],
-               "en": ["Cuenca's historic centre (UNESCO World Heritage)", "The Inca ruins of Ingapirca", "Visiting a Panama hat workshop"],
-               "es": ["El centro histórico de Cuenca (Patrimonio de la Humanidad)", "Las ruinas incas de Ingapirca", "Visitar un taller de sombreros de paja toquilla"]}},
-    {"id": "proeven", "img": None, "icon": "🌽", "tone": "terracotta",
-     "eyebrow": {"nl": "Markten & proeven", "en": "Markets & flavours", "es": "Mercados y sabores"},
+     "title": {"nl": "Koloniale pracht in Cuenca", "en": "Colonial splendour in Cuenca", "es": "Esplendor colonial en Cuenca"},
+     "text": {"nl": "Het historische centrum van Cuenca staat sinds 1999 op de UNESCO-werelderfgoedlijst. Blikvanger is de Nieuwe Kathedraal, met haar bakstenen torens en blauwe koepels, omringd door witte koloniale gebouwen.",
+              "en": "Cuenca's historic centre has been a UNESCO World Heritage Site since 1999. Its centrepiece is the New Cathedral, with its brick towers and blue domes, surrounded by white colonial buildings.",
+              "es": "El centro histórico de Cuenca es Patrimonio Cultural de la Humanidad desde 1999. Su joya es la Catedral Nueva, con sus torres de ladrillo y cúpulas azules, rodeada de edificios coloniales blancos."},
+     "items": {"nl": ["De Nieuwe Kathedraal en haar blauwe koepels", "Wandelen door de koloniale straten van het centrum"],
+               "en": ["The New Cathedral and its blue domes", "Strolling the colonial streets of the centre"],
+               "es": ["La Catedral Nueva y sus cúpulas azules", "Pasear por las calles coloniales del centro"]}},
+    {"id": "proeven", "img": "eten-samen", "icon": "🌽",
+     "eyebrow": {"nl": "Proeven", "en": "Flavours", "es": "Sabores"},
      "title": {"nl": "Eten zoals de locals", "en": "Eat like a local", "es": "Comer como un local"},
-     "text": {"nl": "Geroosterd varken op de markt, mote pillo bij het ontbijt en verse sappen van vruchten die je nog nooit hebt geproefd.",
-              "en": "Roast pork at the market, mote pillo for breakfast and fresh juices from fruits you've never tasted before.",
-              "es": "Hornado en el mercado, mote pillo en el desayuno y jugos de frutas que nunca ha probado."},
-     "items": {"nl": ["De markten in het centrum van Cuenca", "Ambachten en zilverwerk in Gualaceo en Chordeleg", "Tien gerechten die je moet proeven"],
-               "en": ["The markets in central Cuenca", "Crafts and silverwork in Gualaceo and Chordeleg", "Ten dishes you have to try"],
-               "es": ["Los mercados del centro de Cuenca", "Artesanías y filigrana en Gualaceo y Chordeleg", "Diez platos que debe probar"]},
+     "text": {"nl": "Een grote schaal om te delen: ceviche, patacones, gebakken vis en zeevruchten. Ecuadoraans eten is gezellig, royaal en betaalbaar.",
+              "en": "A big platter to share: ceviche, patacones, fried fish and seafood. Ecuadorian food is sociable, generous and affordable.",
+              "es": "Una gran bandeja para compartir: ceviche, patacones, pescado frito y mariscos. La comida ecuatoriana es generosa, para compartir y económica."},
+     "items": {"nl": ["Tien gerechten die je moet proeven"], "en": ["Ten dishes you have to try"], "es": ["Diez platos que debe probar"]},
      "link": ("food.html", {"nl": "Naar de eetgids", "en": "To the food guide", "es": "Ver la guía gastronómica"})},
-    {"id": "ontspannen", "img": "zonsondergang", "icon": "♨️",
+    {"id": "ontspannen", "img": "zonsondergang", "icon": "🌅",
      "eyebrow": {"nl": "Ontspannen", "en": "Relax", "es": "Relajarse"},
      "title": {"nl": "Langzaam aan", "en": "Slow down", "es": "Sin prisa"},
-     "text": {"nl": "Soms is niets doen het mooiste uitstapje. Een boek op het terras, de wolken die over de bergen trekken, en 's middags een warm bad in Baños.",
-              "en": "Sometimes doing nothing is the best outing. A book on the terrace, clouds drifting over the mountains, and an afternoon in the warm pools of Baños.",
-              "es": "A veces no hacer nada es la mejor excursión. Un libro en la terraza, las nubes sobre las montañas y una tarde en las aguas termales de Baños."},
-     "items": {"nl": ["De warmwaterbronnen van Baños", "Lezen op het overdekte terras", "Een warme canelazo bij zonsondergang"],
-               "en": ["The hot springs of Baños", "Reading on the covered terrace", "A warm canelazo at sunset"],
-               "es": ["Las aguas termales de Baños", "Leer en la terraza cubierta", "Un canelazo caliente al atardecer"]}},
-    {"id": "kinderen", "img": "huis-tuin", "icon": "⚽",
+     "text": {"nl": "Soms is niets doen het mooiste uitstapje. Een boek op het terras, en 's avonds kijken hoe de zon achter de bergen zakt.",
+              "en": "Sometimes doing nothing is the best outing. A book on the terrace, and in the evening watching the sun go down behind the mountains.",
+              "es": "A veces no hacer nada es la mejor excursión. Un libro en la terraza y, al atardecer, ver cómo el sol se esconde tras las montañas."},
+     "items": {"nl": ["Lezen op het overdekte terras", "Een warme canelazo bij zonsondergang"],
+               "en": ["Reading on the covered terrace", "A warm canelazo at sunset"],
+               "es": ["Leer en la terraza cubierta", "Un canelazo caliente al atardecer"]}},
+    {"id": "kinderen", "img": "tuin-voetbal", "icon": "⚽",
      "eyebrow": {"nl": "Met kinderen", "en": "With children", "es": "Con niños"},
      "title": {"nl": "Ruimte om te spelen", "en": "Room to play", "es": "Espacio para jugar"},
-     "text": {"nl": "Een grote grastuin om te voetballen, en uitstapjes die ook voor kleine beentjes te doen zijn.",
-              "en": "A big lawn for football, and outings that little legs can manage too.",
-              "es": "Un gran jardín para jugar al fútbol y paseos aptos también para los más pequeños."},
-     "items": {"nl": ["Voetballen en spelen in de tuin", "Een korte wandeling naar de waterval van Girón", "Spetteren in de warme baden van Baños"],
-               "en": ["Football and games in the garden", "A short walk to the Girón waterfall", "Splashing in the warm pools of Baños"],
-               "es": ["Fútbol y juegos en el jardín", "Una caminata corta a la cascada de Girón", "Chapotear en las piscinas termales de Baños"]}},
+     "text": {"nl": "Een grote, omheinde grastuin met een voetbaldoeltje, en de bergen als achtergrond.",
+              "en": "A big, fenced lawn with a football goal, and the mountains as a backdrop.",
+              "es": "Un gran jardín cercado con un arco de fútbol, y las montañas de fondo."},
+     "items": {"nl": ["Voetballen en spelen in de tuin"], "en": ["Football and games in the garden"], "es": ["Fútbol y juegos en el jardín"]}},
 ]
+
+# Andere ervaringen (zonder eigen foto), los vermeld op de pagina Ervaringen
+OTHER_TRIPS = ["Ingapirca", "Panama hat workshop", "Girón waterfall", "Sunset at the Mirador de Turi", "Hot springs of Baños", "Gualaceo and Chordeleg", "Paute"]
 
 TRIPS_PAGE = {
     "title": {"nl": "Ervaringen", "en": "Experiences", "es": "Experiencias"},
@@ -501,8 +526,8 @@ TRIPS_PAGE = {
         "en": "Whether you come for nature, culture, food or simply the peace and quiet: from Mirador Cuenca it's all within reach. A few ideas to fill your stay.",
         "es": "Ya sea por la naturaleza, la cultura, la comida o simplemente la tranquilidad: desde Mirador Cuenca todo está al alcance. Algunas ideas para su estadía.",
     },
-    "all_eyebrow": {"nl": "Overzicht", "en": "Overview", "es": "Resumen"},
-    "all_title": {"nl": "Alle uitstapjes op een rij", "en": "All trips at a glance", "es": "Todas las excursiones"},
+    "all_eyebrow": {"nl": "Nog meer te doen", "en": "Even more to do", "es": "Aún más por hacer"},
+    "all_title": {"nl": "Andere ervaringen", "en": "Other experiences", "es": "Otras experiencias"},
 }
 
 HOUSE_STORIES = [
@@ -512,13 +537,13 @@ HOUSE_STORIES = [
      "text": {"nl": "Onder een plafond van houten balken eet je aan de lange tafel, en zit je 's avonds samen in de zithoek. Grote glazen deuren zetten de woonkamer open naar het terras en het uitzicht.",
               "en": "Beneath a ceiling of wooden beams you dine at the long table and gather in the lounge in the evening. Large glass doors open the living room onto the terrace and the view.",
               "es": "Bajo un techo de vigas de madera se come en la mesa larga y por la noche se reúne en la sala. Grandes puertas de vidrio abren la sala a la terraza y a la vista."}},
-    {"img": "slaapkamer-twee",
+    {"img": "slaapkamer-bedden", "link": ("#slaapkamers", {"nl": "Bekijk alle bedden", "en": "See all the beds", "es": "Ver todas las camas"}),
      "eyebrow": {"nl": "Slapen", "en": "Sleeping", "es": "Dormir"},
      "title": {"nl": "Drie slaapkamers, twee badkamers", "en": "Three bedrooms, two bathrooms", "es": "Tres dormitorios, dos baños"},
      "text": {"nl": f"Er is plek voor maximaal {MAX_GUESTS} gasten, verdeeld over drie slaapkamers. Door de grote ramen kijk je ook vanuit bed over de bergen. De nachten zijn hier koel: ideaal om onder een warm dekbed te slapen.",
               "en": f"There's room for up to {MAX_GUESTS} guests across three bedrooms. Thanks to the large windows you can see the mountains even from bed. Nights here are cool: perfect for sleeping under a warm duvet.",
               "es": f"Hay espacio para hasta {MAX_GUESTS} huéspedes en tres dormitorios. Gracias a los grandes ventanales se ven las montañas incluso desde la cama. Las noches son frescas: ideales para dormir bien abrigado."}},
-    {"img": "terras-balken",
+    {"img": "terras-zon",
      "eyebrow": {"nl": "Buiten", "en": "Outdoors", "es": "Afuera"},
      "title": {"nl": "Terras, tuin en ruimte", "en": "Terrace, garden and space", "es": "Terraza, jardín y espacio"},
      "text": {"nl": "Het overdekte terras is de mooiste plek van het huis, ook als er een bui overtrekt. Daarvoor ligt een grote grastuin, en je parkeert de auto op eigen terrein.",
@@ -585,12 +610,18 @@ def build_index(lang):
     return page_shell(lang, "index", "Mirador Cuenca", body, HOME["hero_text"][lang])
 
 
+def gallery_html(lang, items):
+    return "".join(f'<figure><a href="../images/{n}.jpg" data-caption="{escape(c[lang])}"><img src="../images/{n}-klein.jpg" alt="{escape(c[lang])}" loading="lazy"></a><figcaption>{c[lang]}</figcaption></figure>'
+                   for n, c in items)
+
+
 def build_house(lang):
     feats = "".join(f"<li>{f}</li>" for f in T["house_features"][lang])
     gal = "".join(f'<figure><a href="../images/{n}.jpg" data-caption="{escape(c[lang])}"><img src="../images/{n}-klein.jpg" alt="{escape(c[lang])}" loading="lazy"></a><figcaption>{c[lang]}</figcaption></figure>'
                   for n, c in GALLERY)
-    stories = "".join(story(lang, st["eyebrow"][lang], st["title"][lang], st["text"][lang], img=st["img"], reverse=i % 2 == 1)
+    stories = "".join(story(lang, st["eyebrow"][lang], st["title"][lang], st["text"][lang], img=st["img"], link=st.get("link"), reverse=i % 2 == 1)
                       for i, st in enumerate(HOUSE_STORIES))
+    beds = gallery_html(lang, BEDROOMS)
     body = f"""<section class="page-head" style="background-image:url('../images/huis-zijkant.jpg')"><div><p class="eyebrow light">Mirador Cuenca</p><h1>{T["house_title"][lang]}</h1></div></section>
 <div class="stats-band">{stats_row(lang)}</div>
 <section class="wrap narrow"><p class="lead">{T["house_intro"][lang]}</p></section>
@@ -601,6 +632,12 @@ def build_house(lang):
 <section class="wrap tight">
   <p class="eyebrow">{T["gallery_title"][lang]}</p>
   <div class="gallery">{gal}</div>
+</section>
+<section class="wrap tight" id="slaapkamers">
+  <p class="eyebrow">{T["house_title"][lang]}</p>
+  <h2>{BEDROOMS_TITLE[lang]}</h2>
+  <p>{BEDROOMS_INTRO[lang]}</p>
+  <div class="gallery beds">{beds}</div>
 </section>"""
     return page_shell(lang, "house", T["house_title"][lang], body, T["house_intro"][lang][:155])
 
@@ -617,6 +654,8 @@ CAJAS_GALLERY_TITLE = {"nl": "Foto's uit Cajas", "en": "Photos from Cajas", "es"
 
 
 def build_trips(lang):
+    by_title = {t["title"]["en"]: t for t in TRIPS}
+    other = [by_title[x] for x in OTHER_TRIPS]
     cajas_gal = "".join(f'<figure><a href="../images/{n}.jpg" data-caption="{escape(c[lang])}"><img src="../images/{n}-klein.jpg" alt="{escape(c[lang])}" loading="lazy"></a><figcaption>{c[lang]}</figcaption></figure>'
                         for n, c in CAJAS_GALLERY)
     stories = "".join(
@@ -635,7 +674,7 @@ def build_trips(lang):
   <p class="eyebrow">{TRIPS_PAGE["all_eyebrow"][lang]}</p>
   <h2>{TRIPS_PAGE["all_title"][lang]}</h2>
   <p>{T["trips_intro"][lang]}</p>
-  <div class="trips">{trip_cards(lang, TRIPS)}</div>
+  <div class="trips">{trip_cards(lang, other)}</div>
 </section>"""
     return page_shell(lang, "trips", TRIPS_PAGE["title"][lang], body, TRIPS_PAGE["intro"][lang][:155])
 
@@ -658,26 +697,13 @@ def build_contact(lang):
 
 
 def build_book(lang):
-    notes = "".join(f"<li>{n}</li>" for n in T["price_notes"][lang])
     body = f'''<section class="page-head" style="background-image:url('../images/huis-tuin.jpg')"><h1>{T["book_title"][lang]}</h1></section>
-<section class="wrap book">
-  <div class="price-card">
-    <p class="price"><span>${PRICE_PER_NIGHT}</span> {T["per_night"][lang]}</p>
-    <ul>{notes}</ul>
-  </div>
-  <div class="cal-wrap">
-    <h2>{T["cal_title"][lang]}</h2>
-    {calendar_block(lang, T["cal_help"][lang])}
-  </div>
-</section>
+<section class="wrap form-wrap exp-wrap">{exp_form(lang, "book")}</section>
 <section class="wrap tight">
   <h2>{T["rules_title"][lang]}</h2>
   <div class="trips">{info_cards(T["rules"][lang])}</div>
-</section>
-<section class="wrap tight"><p class="exp-line">✨ {EXP["book_line"][lang]} <a href="weekend.html">{EXP["title"][lang]} →</a></p></section>
-<section class="wrap form-wrap">{contact_form(lang)}</section>'''
+</section>'''
     return page_shell(lang, "book", T["book_title"][lang], body, f"${PRICE_PER_NIGHT} {T['per_night'][lang]} · {T['price_notes'][lang][0]}")
-
 
 
 FOOD_INTRO = {
@@ -716,12 +742,12 @@ FOOD = [
      "text": {"nl": "Grote, luchtige gefrituurde empanadas met kaas, bestrooid met suiker. Zoet en zout tegelijk, en heerlijk met warme chocolademelk.",
               "en": "Large, puffy fried empanadas filled with cheese and sprinkled with sugar. Sweet and salty at once, and great with hot chocolate.",
               "es": "Empanadas grandes y esponjosas, fritas, rellenas de queso y espolvoreadas con azúcar. Dulces y saladas a la vez."}},
-    {"icon": "🦐", "time": {"nl": "Van de kust", "en": "From the coast", "es": "De la costa"},
+    {"icon": "🦐", "img": "ceviche", "time": {"nl": "Van de kust", "en": "From the coast", "es": "De la costa"},
      "title": {"nl": "Ceviche", "en": "Ceviche", "es": "Ceviche"},
      "text": {"nl": "De Ecuadoraanse versie is anders dan de Peruaanse: garnalen in een frisse saus van limoen en tomaat, gegeten met popcorn of bakbanaanchips.",
               "en": "The Ecuadorian version differs from Peru's: shrimp in a fresh lime and tomato sauce, eaten with popcorn or plantain chips.",
               "es": "El ceviche ecuatoriano: camarones en una salsa fresca de limón y tomate, servido con canguil o chifles."}},
-    {"icon": "🐹", "time": {"nl": "Voor de durfal", "en": "For the adventurous", "es": "Para los valientes"},
+    {"icon": "🐹", "img": "cuy", "time": {"nl": "Voor de durfal", "en": "For the adventurous", "es": "Para los valientes"},
      "title": {"nl": "Cuy", "en": "Cuy", "es": "Cuy asado"},
      "text": {"nl": "Geroosterde cavia: een eeuwenoude feestdelicatesse in de Andes. Niet voor iedereen, maar wel echt Ecuadoraans.",
               "en": "Roasted guinea pig: a centuries-old festive delicacy in the Andes. Not for everyone, but truly Ecuadorian.",
@@ -766,20 +792,14 @@ LOC = {
     "getting_title": {"nl": "Zo kom je er", "en": "Getting here", "es": "Cómo llegar"},
     "getting": {
         "nl": [
-            ("✈️", "Vlieg naar Quito of Guayaquil", "Internationale vluchten landen in Quito of Guayaquil. Het vliegveld van Cuenca (Mariscal Lamar) heeft rechtstreekse binnenlandse vluchten vanuit beide steden."),
-            ("🛬", "Door naar Cuenca", "Vanuit Quito is het ongeveer een uur vliegen, vanuit Guayaquil zo'n 50 minuten. Vanuit Guayaquil kun je ook met de bus, een gedeelde shuttlebus of een privéchauffeur rijden: reken op 3,5 à 4 uur, via een prachtige route door de bergen."),
             ("🚐", "Wij halen je op", "Het vliegveld van Cuenca ligt aan de oostkant van de stad, aan onze kant, op ongeveer 20 tot 30 minuten rijden van het huis. We halen je graag op van het vliegveld: geef je vluchtgegevens door bij je boeking, dan staan we klaar als je landt."),
             ("🚗", "Een auto huren?", "Voor de uitstapjes in de omgeving is een huurauto handig. Die kun je ophalen op het vliegveld van Cuenca. Voor de stad zelf zijn taxi's goedkoop en makkelijk."),
         ],
         "en": [
-            ("✈️", "Fly to Quito or Guayaquil", "International flights land in Quito or Guayaquil. Cuenca's airport (Mariscal Lamar) has direct domestic flights from both cities."),
-            ("🛬", "On to Cuenca", "From Quito it's about an hour's flight, from Guayaquil about 50 minutes. From Guayaquil you can also go by bus, shared shuttle van or private driver: allow 3.5 to 4 hours on a beautiful mountain route."),
             ("🚐", "We'll pick you up", "Cuenca's airport is on the east side of the city, our side, about a 20 to 30 minute drive from the house. We're happy to pick you up at the airport: share your flight details when you book and we'll be there when you land."),
             ("🚗", "Renting a car?", "A rental car is handy for trips in the area; you can pick one up at Cuenca airport. In the city itself, taxis are cheap and easy."),
         ],
         "es": [
-            ("✈️", "Vuele a Quito o Guayaquil", "Los vuelos internacionales llegan a Quito o Guayaquil. El aeropuerto de Cuenca (Mariscal Lamar) tiene vuelos nacionales directos desde ambas ciudades."),
-            ("🛬", "Hacia Cuenca", "Desde Quito el vuelo dura aproximadamente una hora, desde Guayaquil unos 50 minutos. Desde Guayaquil también puede ir en bus, furgoneta compartida o chofer privado: cuente con 3,5 a 4 horas por una ruta de montaña preciosa."),
             ("🚐", "Lo recogemos", "El aeropuerto de Cuenca está en el lado este de la ciudad, nuestro lado, a unos 20 a 30 minutos en auto de la casa. Con gusto lo recogemos en el aeropuerto: indíquenos los datos de su vuelo al reservar y lo estaremos esperando."),
             ("🚗", "¿Alquilar un auto?", "Para las excursiones conviene un auto de alquiler, que puede recoger en el aeropuerto de Cuenca. En la ciudad, los taxis son baratos y prácticos."),
         ],
@@ -938,8 +958,19 @@ def build_privacy(lang):
     return page_shell(lang, "privacy", PRIVACY["title"][lang], body, PRIVACY["title"][lang] + " · Mirador Cuenca")
 
 
+FOOD_STORY = {
+    "eyebrow": {"nl": "Aan tafel", "en": "At the table", "es": "A la mesa"},
+    "title": {"nl": "Samen delen, zoals in Ecuador", "en": "Sharing, the Ecuadorian way", "es": "Compartir, al estilo ecuatoriano"},
+    "text": {"nl": "Zo eten wij het liefst: met z'n allen aan een lange tafel, met een grote schaal in het midden. Hier ceviche, patacones (gebakken groene bakbanaan), gebakken vis, rijst en zeevruchten, met een koud drankje erbij.",
+             "en": "This is how we love to eat: everyone around a long table, with a big platter in the middle. Here: ceviche, patacones (fried green plantain), fried fish, rice and seafood, with a cold drink on the side.",
+             "es": "Así nos gusta comer: todos alrededor de una mesa larga, con una gran bandeja al centro. Aquí: ceviche, patacones, pescado frito, arroz y mariscos, con una bebida fría."},
+}
+
+
 def build_food(lang):
-    body = f'''<section class="page-head" style="background-image:url('../images/woonkamer.jpg')"><h1>{T["nav"][lang]["food"]}</h1></section>
+    F = FOOD_STORY
+    body = f'''<section class="page-head" style="background-image:url('../images/keuken.jpg')"><h1>{T["nav"][lang]["food"]}</h1></section>
+<div class="stories">{story(lang, F["eyebrow"][lang], F["title"][lang], F["text"][lang], img="eten-samen")}</div>
 <section class="wrap">
   <p class="lead">{FOOD_INTRO[lang]}</p>
   <div class="trips">{trip_cards(lang, FOOD)}</div>
@@ -1122,8 +1153,8 @@ def exp_card(lang, e):
             f'<span class="exp-price">{price_txt}</span></label>')
 
 
-def build_weekend(lang):
-    import json
+def extras_fieldsets(lang, numbered=True):
+    """Ophalen, koelkast, tours, gids en cocktailavond: gedeeld door Weekendje weg en Prijzen."""
     X = EXP
     pickup = "".join(opt("radio", "Ophalen", X["pickup"]["nl"][i], X["pickup"][lang][i], i == 0,
                          f' data-fix="{0 if i == 0 else PICKUP_PRICE}"') for i in range(3))
@@ -1132,19 +1163,55 @@ def build_weekend(lang):
     cards = "".join(exp_card(lang, e) for e in EXPERIENCES)
     guide = "".join(opt("radio", "Gids", ["Spaans", "Engels"][i], X["guide"][lang][i], i == 0,
                         f' data-en="{i}"') for i in range(2))
+    cls = "gated" if numbered else "gated extra"
+    step = (lambda n: f'<span class="step">{n}</span>') if numbered else (lambda n: '<span class="step plus">+</span>')
+    return f'''<fieldset class="{cls}"><legend>{step(2)}🚐 {X["s2"][lang]}</legend>
+    <div class="opts">{pickup}</div><div class="opts">{ret}</div><p class="hint">{X["pickup_note"][lang]}</p></fieldset>
+  <fieldset class="{cls}"><legend>{step(3)}🧺 {X["s3"][lang]}</legend><div class="opts">{fridge}</div>
+    <label>{X["diet"][lang]} <small>({T["f_optional"][lang]})</small><input type="text" name="Dieetwensen"></label></fieldset>
+  <fieldset class="{cls}"><legend>{step(4)}🗺️ {X["s4"][lang]}</legend>
+    <p class="hint">{X["tours_note"][lang]}</p><div class="exp-cards">{cards}</div></fieldset>
+  <fieldset class="{cls}"><legend>{step(5)}🗣️ {X["s5"][lang]}</legend><div class="opts">{guide}</div></fieldset>
+  <fieldset class="{cls}"><legend>{step(6)}🍹 {X["s6"][lang]}</legend><p class="hint">{X["cocktail_text"][lang]}</p>
+    <div class="opts">{opt("checkbox", "Cocktailavond", "ja", X["cocktail"][lang], attrs=' class="cocktail"')}</div></fieldset>'''
+
+
+def exp_form(lang, kind):
+    """kind = "weekend" (alles stap voor stap) of "book" (snel boeken, extra's met één klik erbij)."""
+    import json
+    X = EXP
+    book = kind == "book"
     extras = "".join(opt("checkbox", f"Extra: {X['extras']['nl'][i]}", "ja", X["extras"][lang][i]) for i in range(2))
     labels = escape(json.dumps(X["labels"][lang], ensure_ascii=False))
-    form = f'''<form class="booking-form exp-form" name="ervaring-{lang}" action="/{lang}/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field" {form_data_attrs(lang)}
+    name = f"boeking-{lang}" if book else f"ervaring-{lang}"
+    subject = "booking request" if book else "experience request"
+    if book:
+        modes = "".join(
+            f'<label class="mode-card"><input type="radio" name="Soort boeking" value="{v}" data-long="{i}"{" checked" if i == 0 else ""}>'
+            f'<span class="mode-ico" aria-hidden="true">{ico}</span><span><strong>{BOOK["mode"][lang][i][0]}</strong>'
+            f'<small>{BOOK["mode"][lang][i][1]}</small></span></label>'
+            for i, (v, ico) in enumerate([("Alleen het huis", "🏡"), ("Huis met extra's", "✨")]))
+        middle = f'''<fieldset class="gated mode-step"><legend><span class="step">2</span>{BOOK["mode_title"][lang]}</legend>
+    <div class="mode-cards">{modes}</div></fieldset>
+  {extras_fieldsets(lang, numbered=False)}'''
+        details_no, help_txt = 3, BOOK["cal_help"][lang]
+        price = (f'<div class="est-price"><p class="price"><span>${PRICE_PER_NIGHT}</span> {T["per_night"][lang]}</p>'
+                 f'<ul>{"".join(f"<li>{n}</li>" for n in T["price_notes"][lang][:4])}</ul></div>')
+        send, note = BOOK["send"][lang], T["f_note"][lang]
+    else:
+        middle, details_no, help_txt, price = extras_fieldsets(lang), 7, X["cal_help"][lang], ""
+        send, note = X["send"][lang], X["note"][lang]
+    return f'''<form class="booking-form exp-form{" book-form" if book else ""}" name="{name}" action="/{lang}/thanks.html" method="POST" data-netlify="true" netlify-honeypot="bot-field" {form_data_attrs(lang)}
       data-labels="{labels}" data-pickup="{PICKUP_PRICE}" data-bf="{BREAKFAST_PRICE}" data-bf-extra="{BREAKFAST_EXTRA_PP}"
-      data-en-pp="{ENGLISH_GUIDE_PP}" data-cocktail="{COCKTAIL_PP}">
-  <input type="hidden" name="form-name" value="ervaring-{lang}">
-  <input type="hidden" name="subject" value="Mirador Cuenca – experience request ({lang.upper()})">
+      data-en-pp="{ENGLISH_GUIDE_PP}" data-cocktail="{COCKTAIL_PP}"{' data-autoscroll="1"' if book else ""}>
+  <input type="hidden" name="form-name" value="{name}">
+  <input type="hidden" name="subject" value="Mirador Cuenca – {subject} ({lang.upper()})">
   <input type="hidden" name="Geschatte prijs" class="est-field" value="">
   <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off">
   <div class="exp-layout">
   <div class="exp-steps">
   <fieldset class="dates-step"><legend><span class="step">1</span>📅 {X["s1"][lang]}</legend>
-    {calendar_block(lang, X["cal_help"][lang])}
+    {calendar_block(lang, help_txt)}
     <div class="row three">
       <label>{T["f_arrive"][lang]}<input type="date" name="aankomst" id="f-arrive" required></label>
       <label>{T["f_depart"][lang]}<input type="date" name="vertrek" id="f-depart" required></label>
@@ -1153,17 +1220,10 @@ def build_weekend(lang):
     <p class="total" hidden data-label="{T["f_total"][lang]}"></p>
     <p class="form-error" role="alert" hidden></p>
   </fieldset>
-  <p class="gate-note">{X["gate"][lang]}</p>
-  <fieldset class="gated"><legend><span class="step">2</span>🚐 {X["s2"][lang]}</legend>
-    <div class="opts">{pickup}</div><div class="opts">{ret}</div><p class="hint">{X["pickup_note"][lang]}</p></fieldset>
-  <fieldset class="gated"><legend><span class="step">3</span>🧺 {X["s3"][lang]}</legend><div class="opts">{fridge}</div>
-    <label>{X["diet"][lang]} <small>({T["f_optional"][lang]})</small><input type="text" name="Dieetwensen"></label></fieldset>
-  <fieldset class="gated"><legend><span class="step">4</span>🗺️ {X["s4"][lang]}</legend>
-    <p class="hint">{X["tours_note"][lang]}</p><div class="exp-cards">{cards}</div></fieldset>
-  <fieldset class="gated"><legend><span class="step">5</span>🗣️ {X["s5"][lang]}</legend><div class="opts">{guide}</div></fieldset>
-  <fieldset class="gated"><legend><span class="step">6</span>🍹 {X["s6"][lang]}</legend><p class="hint">{X["cocktail_text"][lang]}</p>
-    <div class="opts">{opt("checkbox", "Cocktailavond", "ja", X["cocktail"][lang], attrs=' class="cocktail"')}</div></fieldset>
-  <fieldset class="gated"><legend><span class="step">7</span>✨ {X["s7"][lang]}</legend>
+  <div class="after-dates">
+  <p class="gate-note">{BOOK["gate"][lang] if book else X["gate"][lang]}</p>
+  {middle}
+  <fieldset class="gated"><legend><span class="step">{details_no}</span>✍️ {X["s7"][lang] if not book else BOOK["details"][lang]}</legend>
     <div class="row">
       <label>{T["f_name"][lang]}<input type="text" name="naam" required autocomplete="name"></label>
       <label>{T["f_email"][lang]}<input type="email" name="email" required autocomplete="email"></label>
@@ -1171,15 +1231,45 @@ def build_weekend(lang):
     <div class="opts">{extras}</div>
     <label>{T["f_msg"][lang]} <small>({T["f_optional"][lang]})</small><textarea name="bericht" rows="3"></textarea></label></fieldset>
   </div>
-  <aside class="estimate" aria-live="polite"><h3>{X["labels"][lang]["title"]}</h3><div class="est-lines"></div>
-    <button class="btn" type="submit">{X["send"][lang]}</button>
-    <p class="form-note">{X["note"][lang]} {PRIVACY["form_consent"][lang]}</p></aside>
+  </div>
+  <aside class="estimate" aria-live="polite">{price}<h3>{X["labels"][lang]["title"]}</h3><div class="est-lines"></div>
+    <button class="btn" type="submit">{send}</button>
+    <p class="form-note">{note} {PRIVACY["form_consent"][lang]}</p></aside>
   </div>
 </form>'''
+
+
+def build_weekend(lang):
+    X = EXP
     body = f'''<section class="page-head" style="background-image:url('../images/uitzicht.jpg')"><div><p class="eyebrow light">{X["eyebrow"][lang]}</p><h1>{X["title"][lang]}</h1></div></section>
 <section class="wrap narrow"><p class="lead">{X["intro"][lang]}</p></section>
-<section class="wrap form-wrap exp-wrap">{form}</section>'''
+<section class="wrap form-wrap exp-wrap">{exp_form(lang, "weekend")}</section>'''
     return page_shell(lang, "weekend", X["title"][lang], body, X["band"][lang])
+
+
+BOOK = {
+    "cal_help": {
+        "nl": "Klik op je aankomstdag en daarna op je vertrekdag. Daarna kun je meteen je boeking aanvragen.",
+        "en": "Click your arrival day, then your departure day. You can then request your booking straight away.",
+        "es": "Haga clic en su día de llegada y luego en el de salida. Después podrá solicitar su reserva de inmediato.",
+    },
+    "gate": {
+        "nl": "🔒 Kies eerst je aankomst- en vertrekdatum in de kalender hierboven.",
+        "en": "🔒 First choose your arrival and departure dates in the calendar above.",
+        "es": "🔒 Primero elija sus fechas de llegada y salida en el calendario de arriba.",
+    },
+    "mode_title": {"nl": "Hoe wil je boeken?", "en": "How would you like to book?", "es": "¿Cómo desea reservar?"},
+    "mode": {
+        "nl": [("Alleen het huis", "Snel en simpel: je data, je gegevens, klaar."),
+               ("Huis met extra's", "Ophalen, een gevulde koelkast, excursies met gids of een cocktailavond.")],
+        "en": [("Just the house", "Quick and simple: your dates, your details, done."),
+               ("House with extras", "Pick-up, a stocked fridge, guided excursions or a cocktail evening.")],
+        "es": [("Solo la casa", "Rápido y sencillo: sus fechas, sus datos, listo."),
+               ("Casa con extras", "Recogida, la refrigeradora llena, excursiones con guía o una noche de cócteles.")],
+    },
+    "details": {"nl": "Je gegevens", "en": "Your details", "es": "Sus datos"},
+    "send": {"nl": "Boeking aanvragen", "en": "Request a booking", "es": "Solicitar reserva"},
+}
 
 
 def exp_band(lang):
@@ -1291,7 +1381,7 @@ ROOT_INDEX = '''<!DOCTYPE html>
 <title>Mirador Cuenca</title>
 <link rel="alternate" hreflang="nl" href="nl/index.html"><link rel="alternate" hreflang="en" href="en/index.html"><link rel="alternate" hreflang="es" href="es/index.html">
 <meta http-equiv="refresh" content="0; url=en/index.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body class="chooser">
 <h1>Mirador Cuenca</h1>
