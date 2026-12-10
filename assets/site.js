@@ -30,50 +30,82 @@ if (lb) {
 
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var day = function (k) { return new Date(k + 'T12:00:00'); };
+  var nightsBetween = function (a, b) { return Math.round((day(b) - day(a)) / 864e5); };
   var today = iso(new Date());
   var busy = {};          // 'YYYY-MM-DD' -> true (nachten die bezet zijn)
   var arrive = null, depart = null;
   var fA = document.getElementById('f-arrive'), fD = document.getElementById('f-depart');
+  var minN = form ? Number(form.dataset.min || 1) : 1;
 
   function markRange(from, to) {   // bezet vanaf 'from' t/m de nacht vóór 'to'
-    var d = new Date(from + 'T12:00:00'), end = new Date(to + 'T12:00:00');
+    var d = day(from), end = day(to);
     while (d < end) { busy[iso(d)] = true; d.setDate(d.getDate() + 1); }
   }
   function rangeBusy(a, b) {
-    var d = new Date(a + 'T12:00:00'), end = new Date(b + 'T12:00:00');
+    var d = day(a), end = day(b);
     while (d < end) { if (busy[iso(d)]) return true; d.setDate(d.getDate() + 1); }
     return false;
   }
+  function fmt(k) {
+    return day(k).toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  }
 
   // ---- kalender ----
-  var lang = cal ? cal.dataset.lang : 'nl';
+  var lang = cal ? cal.dataset.lang : (document.documentElement.lang || 'nl');
+  var sum = document.querySelector('.cal-sum');
   var view = new Date(); view.setDate(1);
+  var months = 1;
   function render() {
     if (!cal) return;
-    var months = window.innerWidth > 760 ? 2 : 1, html = '';
-    html += '<div class="cal-nav"><button type="button" data-step="-1" aria-label="' + cal.dataset.prev + '">‹</button>' +
-            '<button type="button" data-step="1" aria-label="' + cal.dataset.next + '">›</button></div><div class="cal-months">';
+    var w = cal.clientWidth || window.innerWidth;
+    months = w > 600 ? 2 : 1;
+    var html = '<div class="cal-nav"><button type="button" data-step="-1" aria-label="' + cal.dataset.prev + '">‹</button>' +
+               '<button type="button" data-step="1" aria-label="' + cal.dataset.next + '">›</button></div><div class="cal-months">';
     var wd = [];
     for (var i = 0; i < 7; i++) wd.push(new Date(2024, 0, 1 + i).toLocaleDateString(lang, { weekday: 'short' })); // 1 jan 2024 = maandag
     for (var m = 0; m < months; m++) {
       var first = new Date(view.getFullYear(), view.getMonth() + m, 1);
       var title = first.toLocaleDateString(lang, { month: 'long', year: 'numeric' });
       html += '<div class="cal-month"><h3>' + title + '</h3><div class="cal-grid">';
-      wd.forEach(function (w) { html += '<span class="wd">' + w + '</span>'; });
+      wd.forEach(function (x) { html += '<span class="wd">' + x + '</span>'; });
       var offset = (first.getDay() + 6) % 7;
       for (var e = 0; e < offset; e++) html += '<span></span>';
       var days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
       for (var d = 1; d <= days; d++) {
         var key = first.getFullYear() + '-' + pad(first.getMonth() + 1) + '-' + pad(d);
         var cls = key < today ? 'past' : busy[key] ? 'busy' : 'free';
-        if (arrive && key === arrive) cls += ' sel';
-        if (arrive && depart && key > arrive && key <= depart) cls += ' sel';
-        var dis = key < today || busy[key] && !(arrive && !depart && key > arrive);
+        if (arrive && key === arrive) cls += ' sel start';
+        else if (arrive && depart && key === depart) cls += ' sel end';
+        else if (arrive && depart && key > arrive && key < depart) cls += ' sel in';
+        // vertrekken mag op een dag waarop een volgende gast aankomt
+        var dis = key < today || (busy[key] && !(arrive && !depart && key > arrive && !rangeBusy(arrive, key)));
         html += '<button type="button" class="day ' + cls + '" data-date="' + key + '"' + (dis ? ' disabled' : '') + '>' + d + '</button>';
       }
       html += '</div></div>';
     }
     cal.innerHTML = html + '</div>';
+    cal.classList.toggle('picking', !!(arrive && !depart));
+    summary();
+  }
+  function summary() {
+    if (!sum || !cal) return;
+    if (!arrive) { sum.innerHTML = '<span class="cal-hint">' + cal.dataset.pickArrive + '</span>'; return; }
+    var txt = '<strong>' + fmt(arrive) + '</strong> → ';
+    if (!depart) txt += '<span class="cal-hint">' + cal.dataset.pickDepart + '</span>';
+    else txt += '<strong>' + fmt(depart) + '</strong> · ' + nightsBetween(arrive, depart) + ' ' + cal.dataset.nights;
+    sum.innerHTML = txt + ' <button type="button" class="cal-clear">' + cal.dataset.clear + '</button>';
+  }
+  // Zorg dat de gekozen aankomstdatum in beeld is
+  function showMonthOf(k) {
+    if (!k) return;
+    var d = day(k), start = view.getFullYear() * 12 + view.getMonth(), t = d.getFullYear() * 12 + d.getMonth();
+    if (t < start || t >= start + months) { view = new Date(d.getFullYear(), d.getMonth(), 1); }
+  }
+  function syncFields() {
+    if (fA) fA.value = arrive || '';
+    if (fD) fD.value = depart || '';
+    if (fD) fD.dispatchEvent(new Event('input', { bubbles: true }));  // prijsschatting bijwerken
   }
   if (cal) {
     cal.addEventListener('click', function (e) {
@@ -82,36 +114,93 @@ if (lb) {
       var k = b.dataset.date;
       if (!arrive || depart || k <= arrive || rangeBusy(arrive, k)) { arrive = busy[k] ? null : k; depart = null; }
       else depart = k;
-      if (fA) fA.value = arrive || '';
-      if (fD) fD.value = depart || '';
-      render(); update();
+      syncFields(); render(); update();
     });
-    window.addEventListener('resize', render);
+    // Voorproefje van de periode tijdens het kiezen van de vertrekdag
+    cal.addEventListener('mouseover', function (e) {
+      if (!arrive || depart) return;
+      var b = e.target.closest('.day'); var k = b && b.dataset.date;
+      cal.querySelectorAll('.day').forEach(function (x) {
+        var dk = x.dataset.date;
+        x.classList.toggle('pre', !!k && !x.disabled && k > arrive && dk > arrive && dk <= k && !rangeBusy(arrive, k));
+      });
+    });
+    cal.addEventListener('mouseleave', function () { cal.querySelectorAll('.day.pre').forEach(function (x) { x.classList.remove('pre'); }); });
+    if (sum) sum.addEventListener('click', function (e) {
+      if (!e.target.closest('.cal-clear')) return;
+      arrive = depart = null; syncFields(); render(); update();
+    });
+    var lastW = window.innerWidth;
+    window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; render(); } });
   }
 
   // ---- formulier ----
   var total = form && form.querySelector('.total');
   var err = form && form.querySelector('.form-error');
+  var isExp = form && form.classList.contains('exp-form');
+  function datesProblem(a, b) {
+    if (!a && !b) return isExp ? 'empty' : '';
+    if (!(a && b && b > a)) return form.dataset.errDates;
+    if (nightsBetween(a, b) < minN) return form.dataset.errMin;
+    if (rangeBusy(a, b)) return form.dataset.errBusy;
+    return '';
+  }
   function update() {
     if (!form) return;
-    err.hidden = true;
-    var a = fA.value, b = fD.value;
+    var a = fA.value, b = fD.value, problem = datesProblem(a, b);
+    // Toon een foutmelding pas als beide data gekozen zijn
+    if (a && b && problem && problem !== 'empty') { err.textContent = problem; err.hidden = false; }
+    else err.hidden = true;
     if (a && b && b > a) {
-      var n = Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
-      var clean = Number(form.dataset.cleaning || 0);
+      var n = nightsBetween(a, b), clean = Number(form.dataset.cleaning || 0);
       total.textContent = n + ' ' + total.dataset.label + ' $' + (n * Number(form.dataset.price) + clean) +
         (clean ? ' (' + form.dataset.incl + ')' : '');
     } else total.textContent = '';
+    if (isExp) {   // eerst de data, dan pas de ervaring
+      var ok = !problem;
+      form.querySelectorAll('fieldset.gated').forEach(function (fs) { fs.disabled = !ok; });
+      form.querySelector('.estimate button[type=submit]').disabled = !ok;
+      form.classList.toggle('locked', !ok);
+    }
   }
   if (form) {
-    if (fA) { fA.min = today; fA.addEventListener('change', function () { arrive = fA.value || null; update(); render(); }); }
-    if (fD) { fD.min = today; fD.addEventListener('change', function () { depart = fD.value || null; update(); render(); }); }
+    var onDate = function () {
+      arrive = fA.value || null; depart = fD.value || null;
+      if (arrive && depart && depart <= arrive) depart = null;
+      showMonthOf(arrive); update(); render();
+    };
+    if (fA) { fA.min = today; fA.addEventListener('change', onDate); }
+    if (fD) { fD.min = today; fD.addEventListener('change', onDate); }
+
     form.addEventListener('submit', function (e) {
-      var a = fA.value, b = fD.value, msg = '';
-      if ((a || b) && !(a && b && b > a)) msg = form.dataset.errDates;
-      else if (a && b && Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5) < Number(form.dataset.min || 1)) msg = form.dataset.errMin;
-      else if (a && b && rangeBusy(a, b)) msg = form.dataset.errBusy;
-      if (msg) { e.preventDefault(); err.textContent = msg; err.hidden = false; }
+      e.preventDefault();
+      var problem = datesProblem(fA.value, fD.value);
+      if (problem) {
+        err.textContent = problem === 'empty' ? form.dataset.errDates : problem; err.hidden = false;
+        (cal || err).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      var btn = form.querySelector('button[type=submit]'), label = btn.textContent;
+      btn.disabled = true; btn.textContent = form.dataset.sending;
+      var data = new FormData(form);
+      var info = { exp: !!isExp, a: fA.value, b: fD.value, g: data.get('gasten') || '', est: data.get('Geschatte prijs') || '' };
+      var next = form.querySelector('input[name="_next"]').value;
+      var goThanks = function () {
+        try { sessionStorage.setItem('mc-request', JSON.stringify(info)); } catch (x) {}
+        location.href = next.replace(/^https?:\/\/[^/]+/, '');   // altijd op hetzelfde domein blijven
+      };
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', body: data, headers: { Accept: 'application/json' }
+      }).then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (String(res.success) === 'true') goThanks();
+          else throw new Error(res.message || 'error');
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = label;
+          err.textContent = form.dataset.errSend; err.hidden = false;
+          err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
     });
   }
 
@@ -119,7 +208,26 @@ if (lb) {
     .then(function (r) { return r.json(); })
     .then(function (list) { list.forEach(function (x) { markRange(x.van, x.tot); }); })
     .catch(function () {})
-    .then(render);
+    .then(function () { render(); update(); });
+  update();
+})();
+
+// ---------- Bedankpagina: samenvatting van de aanvraag ----------
+(function () {
+  var box = document.querySelector('.thanks-sum');
+  if (!box) return;
+  var info = null;
+  try { info = JSON.parse(sessionStorage.getItem('mc-request') || 'null'); } catch (x) {}
+  if (!info || !info.a || !info.b) return;
+  var D = box.dataset, l = D.lang;
+  var f = function (k) { return new Date(k + 'T12:00:00').toLocaleDateString(l, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }); };
+  var n = Math.round((new Date(info.b + 'T12:00:00') - new Date(info.a + 'T12:00:00')) / 864e5);
+  var row = function (k, v) { return '<p><span>' + k + '</span><strong>' + v + '</strong></p>'; };
+  var html = '<h2>' + D.title + '</h2>' + row(D.arrive, f(info.a)) + row(D.depart, f(info.b) + ' · ' + n + ' ' + D.nights);
+  if (info.g) html += row(D.guests, info.g);
+  if (info.est) html += row(D.est, info.est.replace(/</g, '&lt;'));
+  if (info.exp) html += '<p class="thanks-exp">' + D.exp + '</p>';
+  box.innerHTML = html; box.hidden = false;
 })();
 
 // ---------- Kaart (Leaflet + OpenStreetMap) ----------

@@ -233,6 +233,23 @@ T = {
         "en": "Your message has been sent. We'll get back to you as soon as possible.",
         "es": "Su mensaje ha sido enviado. Le responderemos lo antes posible.",
     },
+    "cal_pick_arrive": {"nl": "Klik op je aankomstdag.", "en": "Click your arrival day.", "es": "Haga clic en su día de llegada."},
+    "cal_pick_depart": {"nl": "Kies nu je vertrekdag.", "en": "Now pick your departure day.", "es": "Ahora elija su día de salida."},
+    "cal_clear": {"nl": "Wissen", "en": "Clear", "es": "Borrar"},
+    "nights": {"nl": "nachten", "en": "nights", "es": "noches"},
+    "f_sending": {"nl": "Bezig met versturen…", "en": "Sending…", "es": "Enviando…"},
+    "f_err_send": {
+        "nl": f"Het versturen is niet gelukt. Probeer het nog eens, of mail ons op {EMAIL}.",
+        "en": f"Sending didn't work. Please try again, or email us at {EMAIL}.",
+        "es": f"No se pudo enviar. Inténtelo de nuevo o escríbanos a {EMAIL}.",
+    },
+    "thanks_sum": {"nl": "Je aanvraag", "en": "Your request", "es": "Su solicitud"},
+    "thanks_est": {"nl": "Geschatte prijs", "en": "Estimated price", "es": "Precio estimado"},
+    "thanks_exp": {
+        "nl": "We checken of de gidsen beschikbaar zijn en sturen je per e-mail de definitieve prijs en de bevestiging.",
+        "en": "We'll check the guides' availability and email you the final price and confirmation.",
+        "es": "Comprobaremos la disponibilidad de los guías y le enviaremos por correo el precio final y la confirmación.",
+    },
     "thanks_back": {"nl": "Terug naar de homepage", "en": "Back to the homepage", "es": "Volver al inicio"},
     "reviews_title": {"nl": "Ervaringen van gasten", "en": "Guest reviews", "es": "Opiniones de huéspedes"},
     "reviews_empty": {
@@ -322,9 +339,19 @@ def whatsapp_button(lang):
 
 
 def form_data_attrs(lang):
-    return (f'data-price="{PRICE_PER_NIGHT}" data-cleaning="{CLEANING_FEE}" data-min="{MIN_NIGHTS}" '
+    return (f'data-sending="{escape(T["f_sending"][lang])}" data-err-send="{escape(T["f_err_send"][lang])}" '
+            f'data-price="{PRICE_PER_NIGHT}" data-cleaning="{CLEANING_FEE}" data-min="{MIN_NIGHTS}" '
             f'data-incl="{escape(T["f_incl_clean"][lang])}" data-err-min="{escape(T["f_err_min"][lang])}" '
             f'data-err-dates="{escape(T["f_err_dates"][lang])}" data-err-busy="{escape(T["f_err_busy"][lang])}"')
+
+
+def calendar_block(lang, help_text):
+    return f'''<p class="cal-help">{help_text}</p>
+    <div class="calendar" data-lang="{lang}" data-prev="{T["prev"][lang]}" data-next="{T["next"][lang]}"
+      data-pick-arrive="{escape(T["cal_pick_arrive"][lang])}" data-pick-depart="{escape(T["cal_pick_depart"][lang])}"
+      data-nights="{T["nights"][lang]}" data-clear="{T["cal_clear"][lang]}"></div>
+    <p class="cal-sum" aria-live="polite"></p>
+    <p class="legend"><span class="lg free"></span>{T["cal_free"][lang]} <span class="lg busy"></span>{T["cal_busy"][lang]} <span class="lg sel"></span>{T["cal_sel"][lang]}</p>'''
 
 
 def contact_form(lang):
@@ -643,9 +670,7 @@ def build_book(lang):
   </div>
   <div class="cal-wrap">
     <h2>{T["cal_title"][lang]}</h2>
-    <p class="cal-help">{T["cal_help"][lang]}</p>
-    <div class="calendar" data-lang="{lang}" data-prev="{T["prev"][lang]}" data-next="{T["next"][lang]}"></div>
-    <p class="legend"><span class="lg free"></span>{T["cal_free"][lang]} <span class="lg busy"></span>{T["cal_busy"][lang]} <span class="lg sel"></span>{T["cal_sel"][lang]}</p>
+    {calendar_block(lang, T["cal_help"][lang])}
   </div>
 </section>
 <section class="wrap tight">
@@ -929,6 +954,9 @@ def build_thanks(lang):
     body = f'''<section class="wrap thanks">
   <h1>{T["thanks_title"][lang]}</h1>
   <p class="lead">{T["thanks_text"][lang]}</p>
+  <div class="thanks-sum" hidden data-title="{T["thanks_sum"][lang]}" data-arrive="{T["f_arrive"][lang]}"
+    data-depart="{T["f_depart"][lang]}" data-guests="{T["f_guests"][lang]}" data-est="{T["thanks_est"][lang]}"
+    data-nights="{T["nights"][lang]}" data-lang="{lang}" data-exp="{escape(T["thanks_exp"][lang])}"></div>
   <a class="btn" href="index.html">{T["thanks_back"][lang]}</a>
 </section>'''
     return page_shell(lang, "thanks", T["thanks_title"][lang], body, T["thanks_text"][lang])
@@ -1000,7 +1028,17 @@ EXP = {
     "s4": {"en": "Private guided tours", "es": "Tours privados con guía", "nl": "Privétours met gids"},
     "s5": {"en": "Guide language", "es": "Idioma del guía", "nl": "Taal van de gids"},
     "s6": {"en": "Andean cocktail evening", "es": "Noche de cócteles andinos", "nl": "Andes-cocktailavond"},
-    "s7": {"en": "Anything else?", "es": "¿Algo más?", "nl": "Nog iets?"},
+    "s7": {"en": "Your details & extras", "es": "Sus datos y extras", "nl": "Je gegevens & extra's"},
+    "cal_help": {
+        "en": "Start here: click your arrival day in the calendar, then your departure day.",
+        "es": "Empiece aquí: haga clic en el calendario en su día de llegada y luego en el de salida.",
+        "nl": "Begin hier: klik in de kalender op je aankomstdag en daarna op je vertrekdag.",
+    },
+    "gate": {
+        "en": "🔒 First choose your arrival and departure dates (step 1); then you can build your experience.",
+        "es": "🔒 Primero elija sus fechas de llegada y salida (paso 1); después podrá armar su experiencia.",
+        "nl": "🔒 Kies eerst je aankomst- en vertrekdatum (stap 1); daarna kun je je ervaring samenstellen.",
+    },
     "pickup": {
         "en": ["No, I'll get there myself", f"Yes, in Cuenca city centre (${PICKUP_PRICE})", f"Yes, at Cuenca airport (${PICKUP_PRICE})"],
         "es": ["No, llego por mi cuenta", f"Sí, en el centro de Cuenca (${PICKUP_PRICE})", f"Sí, en el aeropuerto de Cuenca (${PICKUP_PRICE})"],
@@ -1109,11 +1147,8 @@ def build_weekend(lang):
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
   <div class="exp-layout">
   <div class="exp-steps">
-  <fieldset><legend><span class="step">1</span>{X["s1"][lang]}</legend>
-    <div class="row">
-      <label>{T["f_name"][lang]}<input type="text" name="naam" required autocomplete="name"></label>
-      <label>{T["f_email"][lang]}<input type="email" name="email" required autocomplete="email"></label>
-    </div>
+  <fieldset class="dates-step"><legend><span class="step">1</span>📅 {X["s1"][lang]}</legend>
+    {calendar_block(lang, X["cal_help"][lang])}
     <div class="row three">
       <label>{T["f_arrive"][lang]}<input type="date" name="aankomst" id="f-arrive" required></label>
       <label>{T["f_depart"][lang]}<input type="date" name="vertrek" id="f-depart" required></label>
@@ -1122,16 +1157,22 @@ def build_weekend(lang):
     <p class="total" hidden data-label="{T["f_total"][lang]}"></p>
     <p class="form-error" role="alert" hidden></p>
   </fieldset>
-  <fieldset><legend><span class="step">2</span>🚐 {X["s2"][lang]}</legend>
+  <p class="gate-note">{X["gate"][lang]}</p>
+  <fieldset class="gated"><legend><span class="step">2</span>🚐 {X["s2"][lang]}</legend>
     <div class="opts">{pickup}</div><div class="opts">{ret}</div><p class="hint">{X["pickup_note"][lang]}</p></fieldset>
-  <fieldset><legend><span class="step">3</span>🧺 {X["s3"][lang]}</legend><div class="opts">{fridge}</div>
+  <fieldset class="gated"><legend><span class="step">3</span>🧺 {X["s3"][lang]}</legend><div class="opts">{fridge}</div>
     <label>{X["diet"][lang]} <small>({T["f_optional"][lang]})</small><input type="text" name="Dieetwensen"></label></fieldset>
-  <fieldset><legend><span class="step">4</span>🗺️ {X["s4"][lang]}</legend>
+  <fieldset class="gated"><legend><span class="step">4</span>🗺️ {X["s4"][lang]}</legend>
     <p class="hint">{X["tours_note"][lang]}</p><div class="exp-cards">{cards}</div></fieldset>
-  <fieldset><legend><span class="step">5</span>🗣️ {X["s5"][lang]}</legend><div class="opts">{guide}</div></fieldset>
-  <fieldset><legend><span class="step">6</span>🍹 {X["s6"][lang]}</legend><p class="hint">{X["cocktail_text"][lang]}</p>
+  <fieldset class="gated"><legend><span class="step">5</span>🗣️ {X["s5"][lang]}</legend><div class="opts">{guide}</div></fieldset>
+  <fieldset class="gated"><legend><span class="step">6</span>🍹 {X["s6"][lang]}</legend><p class="hint">{X["cocktail_text"][lang]}</p>
     <div class="opts">{opt("checkbox", "Cocktailavond", "ja", X["cocktail"][lang], attrs=' class="cocktail"')}</div></fieldset>
-  <fieldset><legend><span class="step">7</span>✨ {X["s7"][lang]}</legend><div class="opts">{extras}</div>
+  <fieldset class="gated"><legend><span class="step">7</span>✨ {X["s7"][lang]}</legend>
+    <div class="row">
+      <label>{T["f_name"][lang]}<input type="text" name="naam" required autocomplete="name"></label>
+      <label>{T["f_email"][lang]}<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <div class="opts">{extras}</div>
     <label>{T["f_msg"][lang]} <small>({T["f_optional"][lang]})</small><textarea name="bericht" rows="3"></textarea></label></fieldset>
   </div>
   <aside class="estimate" aria-live="polite"><h3>{X["labels"][lang]["title"]}</h3><div class="est-lines"></div>

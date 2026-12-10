@@ -378,3 +378,32 @@ h1,h2{letter-spacing:.01em}
 .about-val p{margin:0;color:#4a433c}
 @media (max-width:760px){.about-vals{grid-template-columns:1fr}}
 .about-why .wrap.narrow{padding-bottom:clamp(3rem,7vw,5.5rem)}.about-why .center,.about-timeline .center{margin-top:0}
+
+/* Kalender: van–tot-selectie direct zichtbaar */
+.day.sel.start,.day.sel.end{background:var(--terracotta);color:#fff;font-weight:700}
+.day.sel.in{background:#f2c9b4;color:#7a3416;border-radius:0}
+.day.sel.start{border-radius:8px 0 0 8px}
+.day.sel.end{border-radius:0 8px 8px 0}
+.calendar.picking .day.sel.start{border-radius:8px;box-shadow:0 0 0 3px #f2c9b4}
+.day.pre{background:#f7ddd0!important;color:#7a3416!important}
+.day:disabled{cursor:default}
+.cal-sum{margin:.8rem 0 .2rem;font-size:.98rem;min-height:1.6em;color:var(--sky)}
+.cal-sum .cal-hint{color:var(--terracotta);font-weight:600}
+.cal-clear{margin-left:.5rem;border:1px solid var(--line,#e4d9c8)!important;background:#fff;color:var(--muted);border-radius:999px;padding:.15rem .7rem;font-size:.82rem!important;font-weight:400!important;cursor:pointer}
+.dates-step .calendar{box-shadow:none;border:1px solid var(--line,#e4d9c8);padding:1rem .8rem;margin-bottom:.4rem}
+.dates-step .cal-help{margin:.2rem 0 .8rem;font-weight:500;color:var(--sky)}
+.dates-step .legend{font-size:.85rem;margin:0 0 1rem}
+
+/* Weekendformulier: eerst data kiezen */
+.gate-note{display:none;background:#fff6ec;border:1px dashed var(--terracotta);color:#8f3f1e;padding:.8rem 1rem;margin:0 0 1.2rem;font-weight:500}
+.exp-form.locked .gate-note{display:block}
+.booking-form fieldset:disabled{opacity:.45;filter:grayscale(.6)}
+.booking-form fieldset:disabled *{cursor:not-allowed}
+.booking-form button[type=submit]:disabled{opacity:.5;cursor:not-allowed}
+
+/* Bedankpagina */
+.thanks-sum{max-width:460px;margin:1.5rem auto 2rem;text-align:left;background:#fff;border:1px solid var(--line,#e4d9c8);padding:1.2rem 1.4rem}
+.thanks-sum h2{font-size:1.2rem;margin:0 0 .6rem}
+.thanks-sum p{display:flex;justify-content:space-between;gap:1rem;margin:.35rem 0}
+.thanks-sum p span{color:var(--muted)}
+.thanks-sum .thanks-exp{display:block;color:var(--muted);font-size:.9rem;margin-top:.8rem}
